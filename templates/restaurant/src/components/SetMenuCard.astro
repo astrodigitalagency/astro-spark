@@ -1,0 +1,22 @@
+---
+// FigCraft "Restaurant/Set menu card". Cards in one row are equally high, with the price at the bottom.
+import Photo from './Photo.astro';
+
+interface Props {
+  name: string;
+  text: string;
+  price: string;
+  unit: string;
+  photo: { file: string; alt: string };
+}
+const { name, text, price, unit, photo } = Astro.props;
+---
+
+<li class="flex flex-col gap-[18px] lg:gap-[22px] min-[120rem]:gap-[26px]">
+  <Photo photo={photo} sizes="(min-width: 64rem) 30vw, 290px" widths={[300, 450, 600, 900, 1200]} class="h-[330px] lg:h-[460px] min-[120rem]:h-[600px]" />
+  <div class="flex flex-col gap-1.5 lg:gap-2">
+    <h3 class="type-h3 text-green">{name}</h3>
+    <p class="type-body text-pretty text-mute">{text}</p>
+  </div>
+  <p class="mt-auto flex items-baseline gap-2.5"><span class="type-label">{price}</span><span class="type-body text-mute">{unit}</span></p>
+</li>

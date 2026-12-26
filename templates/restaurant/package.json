@@ -1,0 +1,25 @@
+{
+  "name": "restaurant",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4320",
+    "build": "astro check && astro build",
+    "test": "node --test test/*.test.ts",
+    "preview": "astro preview --port 4320"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "spark-core": "workspace:*",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
+  }
+}

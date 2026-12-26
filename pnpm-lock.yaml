@@ -17,6 +17,40 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
 
+  templates/restaurant:
+    dependencies:
+      '@fontsource-variable/cormorant-garamond':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/manrope':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      astro:
+        specifier: ^7.5.3
+        version: 7.5.3(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.8)
+      spark-core:
+        specifier: workspace:*
+        version: link:../../packages/spark-core
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+    devDependencies:
+      '@astrojs/check':
+        specifier: ^0.9.12
+        version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
+      '@types/node':
+        specifier: ^22.20.8
+        version: 22.20.8
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   templates/villa:
     dependencies:
       '@fontsource-variable/hanken-grotesk':
@@ -304,8 +338,14 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
+  '@fontsource-variable/cormorant-garamond@6.0.0':
+    resolution: {integrity: sha512-jifNsQ0XmbxFXe2EfXI1HeG0guLUHkfgphxnokdWElnI65j6udTHHWkrTeUYQTs/34jhfUNbczqc5Qfk9NBKSQ==}
+
   '@fontsource-variable/hanken-grotesk@5.3.1':
     resolution: {integrity: sha512-ySeVPck2WO9F12RQchVM102SIfKWVR7mnP0cMBMO9XN2hKduqluDJkZ3mCVKRcWP9YaZj4ZZ9gKNitzGc9izFA==}
+
+  '@fontsource-variable/manrope@6.0.0':
+    resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
 
   '@fontsource/instrument-serif@5.3.1':
     resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
@@ -2167,7 +2207,11 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
+  '@fontsource-variable/cormorant-garamond@6.0.0': {}
+
   '@fontsource-variable/hanken-grotesk@5.3.1': {}
+
+  '@fontsource-variable/manrope@6.0.0': {}
 
   '@fontsource/instrument-serif@5.3.1': {}
 

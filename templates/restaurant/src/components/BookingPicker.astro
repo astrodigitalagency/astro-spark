@@ -1,0 +1,97 @@
+---
+// FigCraft "Restaurant/Booking picker": day, guests, meal and time become a WhatsApp message.
+import { bali, days, free, message, pick, showDay, showTime, times, whatsappLink, type Rules } from '../booking';
+import { outside } from '../site';
+import { words } from '../words';
+import Button from './Button.astro';
+import ChoiceField from './ChoiceField.astro';
+import MealCard from './MealCard.astro';
+import Time from './Time.astro';
+import WhatsAppMessage from './WhatsAppMessage.astro';
+
+interface Props {
+  rules: Rules;
+  /** Text with {guests}, {day} and {time}. */
+  text: string;
+  whatsapp: string;
+  guests: number;
+  most: number;
+}
+const { rules, text, whatsapp, guests, most } = Astro.props;
+// The day of the build. The script below brings the days up to date for each visitor.
+const now = bali();
+const list = days(rules, now);
+const table = pick(rules, { day: list[0] }, now);
+const said = message(text, { ...table, guests: String(guests) });
+---
+
+<form class="flex flex-col gap-6 lg:gap-8 min-[120rem]:gap-9" data-booking={JSON.stringify({ rules, text, whatsapp })} autocomplete="off">
+  <div class="grid gap-[22px] lg:grid-cols-2 lg:gap-4">
+    <ChoiceField label={words.booking.day} name="day">{list.map((day) => <option value={day}>{showDay(day)}</option>)}</ChoiceField>
+    <ChoiceField label={words.booking.guests} name="guests">
+      {Array.from({ length: most }, (_, i) => i + 1).map((n) => <option value={n} selected={n === guests}>{n === 1 ? words.booking.one : words.booking.more.replace('{n}', String(n))}</option>)}
+    </ChoiceField>
+  </div>
+  <fieldset>
+    <legend class="sr-only">{words.booking.meal}</legend>
+    <div class="grid auto-cols-fr grid-flow-col gap-3 lg:gap-4">
+      {rules.meals.map((meal) => <MealCard name="meal" value={meal.name} hours={`${showTime(meal.from)} to ${showTime(meal.until)}`} checked={meal.name === table.meal} disabled={!free(meal, table.day, now).length} />)}
+    </div>
+  </fieldset>
+  {
+    rules.meals.map((meal) => (
+      <fieldset data-times={meal.name} hidden={meal.name !== table.meal}>
+        <legend class="sr-only">{words.booking.time}</legend>
+        <div class="grid grid-cols-4 gap-2 lg:gap-4">
+          {times(meal).map((clock) => <Time name="time" value={clock} checked={meal.name === table.meal && clock === table.time} />)}
+        </div>
+      </fieldset>
+    ))
+  }
+  <WhatsAppMessage message={said} note={words.ready} />
+  <Button whatsapp href={whatsappLink(whatsapp, said)} class="self-start" {...outside} data-booking-link>{words.send}</Button>
+</form>
+
+<script>
+  import { bali, days, free, message, pick, showDay, whatsappLink, type Rules } from '../booking';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-booking]')) {
+    const { rules, text, whatsapp } = JSON.parse(form.dataset.booking!) as { rules: Rules; text: string; whatsapp: string };
+    const day = form.elements.namedItem('day') as HTMLSelectElement;
+    const guests = form.elements.namedItem('guests') as HTMLSelectElement;
+    const radios = (name: string) => form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`);
+
+    const show = () => {
+      const now = bali();
+      const list = days(rules, now);
+      const old = [...day.options].map(({ value }) => value);
+      if (list.join() !== old.join()) {
+        const chosen = day.value;
+        // Until the visitor picks a day, the first one is chosen.
+        day.replaceChildren(...list.map((date) => new Option(showDay(date), date)));
+        if (list.includes(chosen)) day.value = chosen;
+      }
+      const wish = { day: day.value, meal: [...radios('meal')].find(({ checked }) => checked)?.value, time: [...radios('time')].find(({ checked }) => checked)?.value };
+      const table = pick(rules, wish, now);
+      for (const input of radios('meal')) {
+        input.checked = input.value === table.meal;
+        input.disabled = !free(rules.meals.find(({ name }) => name === input.value)!, table.day, now).length;
+      }
+      for (const group of form.querySelectorAll<HTMLElement>('[data-times]')) {
+        const shown = group.dataset.times === table.meal;
+        const left = free(rules.meals.find(({ name }) => name === group.dataset.times)!, table.day, now);
+        group.hidden = !shown;
+        for (const input of group.querySelectorAll('input')) {
+          input.disabled = !shown || !left.includes(input.value);
+          input.checked = shown && input.value === table.time;
+        }
+      }
+      const said = message(text, { ...table, guests: guests.value });
+      form.querySelector('[data-booking-message]')!.textContent = said;
+      form.querySelector<HTMLAnchorElement>('[data-booking-link]')!.href = whatsappLink(whatsapp, said);
+    };
+    form.addEventListener('change', show);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    show();
+  }
+</script>

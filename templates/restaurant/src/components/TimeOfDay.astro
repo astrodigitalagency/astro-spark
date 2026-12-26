@@ -1,0 +1,13 @@
+---
+// FigCraft "Restaurant/Time of day".
+interface Props {
+  time: string;
+  text: string;
+}
+const { time, text } = Astro.props;
+---
+
+<li class="flex flex-col gap-3 border-t border-white pt-3 text-white lg:gap-4 lg:pt-4 min-[120rem]:gap-[18px] min-[120rem]:pt-[18px]">
+  <p class="type-lead">{time}</p>
+  <p class="type-body text-pretty">{text}</p>
+</li>

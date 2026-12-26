@@ -4,6 +4,7 @@
   "packageManager": "pnpm@11.24.0",
   "scripts": {
     "villa": "pnpm --filter villa dev",
+    "restaurant": "pnpm --filter restaurant dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test"
   }

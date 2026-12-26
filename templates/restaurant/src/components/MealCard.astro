@@ -1,0 +1,41 @@
+---
+// FigCraft "Restaurant/Meal card": Free and Picked. A radio button, so it works with the keyboard too.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'input'> {
+  name: string;
+  value: string;
+  hours: string;
+}
+const { hours, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={['pick', className]}>
+  <input type="radio" class="sr-only" {...rest} />
+  <span class="type-h3">{rest.value}</span>
+  <span class="type-body hours">{hours}</span>
+</label>
+
+<style>
+  .pick {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px;
+    border: 1px solid var(--color-white);
+    @media (min-width: 64rem) {
+      gap: 8px;
+      padding: 24px 28px;
+    }
+    @media (min-width: 120rem) {
+      padding: 30px 34px;
+    }
+  }
+  .hours {
+    color: var(--color-pale-green);
+  }
+  .pick:has(:checked) .hours {
+    color: var(--color-ink);
+  }
+</style>

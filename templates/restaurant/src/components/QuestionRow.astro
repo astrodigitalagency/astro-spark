@@ -1,0 +1,53 @@
+---
+// FigCraft "Restaurant/Question row". Rows with the same `group` close each other.
+import Icon from './Icon.astro';
+
+interface Props {
+  question: string;
+  answer: string;
+  open?: boolean;
+  group?: string;
+  class?: string;
+}
+const { question, answer, open = false, group, class: className } = Astro.props;
+---
+
+<details class="row border-t border-line" name={group} open={open}>
+  <summary class:list={['flex items-center justify-between gap-3 pt-[18px] pb-5 lg:pt-6 lg:pb-[26px]', className]}>
+    <h3 class="type-h3 text-green">{question}</h3>
+    <span class="grid text-green">
+      <Icon name="plus" size={22} class="plus" />
+      <Icon name="minus" size={22} class="minus" />
+    </span>
+  </summary>
+  <p class="type-body -mt-2.5 pb-5 lg:-mt-3.5 lg:pb-[26px]">{answer}</p>
+</details>
+
+<style>
+  summary {
+    cursor: pointer;
+    list-style: none;
+    transition: opacity 200ms ease-out;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &.is-hover {
+      opacity: 0.75;
+    }
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+    &:is(:active, .is-pressed) {
+      opacity: 0.6;
+    }
+  }
+  .row :global(:is(.plus, .minus)) {
+    grid-area: 1 / 1;
+  }
+  .row[open] :global(.plus),
+  .row:not([open]) :global(.minus) {
+    visibility: hidden;
+  }
+</style>

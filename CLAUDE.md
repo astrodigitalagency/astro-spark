@@ -11,10 +11,12 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
   - Fields: `src/fields.ts`. Content: `src/content/en/`, one file per section, and `villas/`: every file there is a page of its own. Fixed words: `src/words.ts`, the privacy text: `src/privacy.ts`.
   - What pages share (villa, contact, links): `src/site.ts`. Every page is `Site.astro` with `Menu.astro` in it.
 
+- `templates/restaurant` (work item ADV3-102, being built): same FigCraft file, components in `Spark Restaurant · Components`. Now: tokens, components, `/kit` and the booking logic (`src/booking.ts`). No fields, content or pages yet: the texts on `/kit` are the sample texts of the design.
+
 ## Rules
-- Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Check before every commit: `pnpm build` and `pnpm test`.
+- Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Restaurant: `pnpm restaurant`, http://localhost:4320/kit. Check before every commit: `pnpm build` and `pnpm test`.
 - Colours and text sizes: `src/styles/tokens.css`, same names as in FigCraft. One Astro component per FigCraft component. Change the token or the component, never one page.
-- Phone text styles (`M`) grow to the desktop ones between 390 and 1440 px; the headline grows on to 1920 (`L Display`).
+- Phone text styles (`M`) grow to the desktop ones between 390 and 1440 px; the headline grows on to 1920 (`L Display`). In Restaurant all text grows on to 1920 (`L` styles).
 - `/kit` (all components) and `/fields` (everything an owner can edit) are in `src/review/`: dev only, never in a finished build.
 - The live address is `address` in `astro.config.mjs`: a domain, or a folder of a domain. Links go through `path()` in `src/site.ts`. To test a client site at the root of a domain: `ADDRESS=https://example.com pnpm build`.
 - `demo` in `astro.config.mjs` is only for our own demo: shared links advertise Spark, and search engines stay out. A client site has no `demo`.

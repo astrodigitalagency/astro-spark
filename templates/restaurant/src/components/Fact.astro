@@ -1,0 +1,13 @@
+---
+// FigCraft "Restaurant/Fact".
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<div class="flex flex-col gap-1">
+  <dt class="type-label text-green">{title}</dt>
+  <dd class="type-body text-mute">{text}</dd>
+</div>

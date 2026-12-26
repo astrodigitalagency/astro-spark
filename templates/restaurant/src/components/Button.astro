@@ -1,0 +1,97 @@
+---
+// FigCraft "Restaurant/Button" and, with whatsapp, "Restaurant/Button WhatsApp". On phones every button is as wide as the text, except the one in the header.
+// White: on photos and green. Outline green: on white and stone. Outline white: next to White. Green, only in the cookie notice: not in FigCraft.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  look?: 'white' | 'green' | 'outline-green' | 'outline-white';
+  header?: boolean;
+  whatsapp?: boolean;
+  /** A real button instead of a link. */
+  type?: 'button';
+}
+const { look = 'white', header = false, whatsapp = false, type, class: className, ...rest } = Astro.props;
+const Tag = type ? 'button' : 'a';
+---
+
+<Tag class:list={['button type-label', look, { header, whatsapp }, className]} type={type} {...rest}>{whatsapp && <Icon name="whatsapp" />}<slot /></Tag>
+
+<style>
+  .button {
+    --ground: var(--color-white);
+    --text: var(--color-green);
+    --over: var(--color-stone);
+    --over-text: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 20px 32px;
+    background: var(--ground);
+    color: var(--text);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-calm),
+      color 250ms var(--ease-calm),
+      scale 250ms var(--ease-calm);
+    &.is-hover {
+      background: var(--over);
+      color: var(--over-text);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: var(--over);
+        color: var(--over-text);
+      }
+    }
+    &:is(:active, .is-pressed) {
+      background: var(--color-pale-green);
+      color: var(--color-green);
+      scale: 0.98;
+    }
+    @media (min-width: 64rem) {
+      width: auto;
+      padding: 18px 28px;
+    }
+    @media (min-width: 120rem) {
+      padding: 20px 32px;
+    }
+  }
+  .green {
+    --ground: var(--color-green);
+    --text: var(--color-white);
+    --over: var(--color-deep-green);
+  }
+  .outline-green {
+    --ground: transparent;
+    --over: var(--color-green);
+    --over-text: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-green);
+  }
+  .outline-white {
+    --ground: transparent;
+    --text: var(--color-white);
+    --over: var(--color-white);
+    --over-text: var(--color-green);
+    box-shadow: inset 0 0 0 1px var(--color-white);
+  }
+  /* The lines above are shadows, so the focus ring comes on top of them. */
+  .button:is(:focus-visible, .is-focus) {
+    outline-offset: 3px;
+  }
+  .header {
+    width: auto;
+    padding: 15px 24px;
+  }
+  .whatsapp {
+    @media (min-width: 64rem) {
+      padding: 21px 32px;
+    }
+    @media (min-width: 120rem) {
+      padding: 24px 36px;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// FigCraft "Restaurant/Time": Free and Picked. A radio button.
+import type { HTMLAttributes } from 'astro/types';
+import { showTime } from '../booking';
+
+interface Props extends HTMLAttributes<'input'> {
+  name: string;
+  value: string;
+}
+const { class: className, ...rest } = Astro.props;
+---
+
+<label class:list={['pick time type-label', className]}><input type="radio" class="sr-only" {...rest} />{showTime(rest.value)}</label>
+
+<style>
+  .time {
+    position: relative;
+    padding: 15px 0;
+    border: 1px solid var(--color-white);
+    text-align: center;
+    @media (min-width: 64rem) {
+      padding-block: 17px;
+    }
+    @media (min-width: 120rem) {
+      padding-block: 21px;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+// Cards in a row that slides, all as high as the tallest one. How it moves: spark-core/slider.
+// The section around it needs --edge as its side padding.
+import 'spark-core/slider.css';
+
+interface Props {
+  id: string;
+  label: string;
+  class?: string;
+}
+const { id, label, class: className } = Astro.props;
+---
+
+<ul id={id} class:list={['slider', className]} tabindex="0" aria-label={label} data-swipe><slot /></ul>
+
+<style>
+  .slider {
+    --card: 290px;
+    gap: 12px;
+    @media (min-width: 64rem) {
+      --card: 426px;
+      gap: 24px;
+    }
+    @media (min-width: 120rem) {
+      --card: 560px;
+    }
+  }
+</style>
+
+<script>
+  import 'spark-core/slider';
+</script>

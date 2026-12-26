@@ -1,0 +1,14 @@
+---
+// FigCraft "Restaurant/Detail row". The value can be a link.
+interface Props {
+  label: string;
+  value: string;
+  href?: string;
+}
+const { label, value, href } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-6 border-t border-line-dark py-[15px] lg:py-4">
+  <dt class="type-body text-pale-green">{label}</dt>
+  <dd class="type-label text-right text-white">{href ? <a class="quiet" href={href}>{value}</a> : value}</dd>
+</div>

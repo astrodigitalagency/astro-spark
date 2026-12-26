@@ -1,0 +1,28 @@
+---
+// A photo of the content files that fills its box. `sizes` = how wide it shows.
+import { Picture } from 'astro:assets';
+import { photo } from '../photos';
+
+interface Props {
+  photo: { file: string; alt: string };
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  /** On the screen from the start: loads at once. */
+  first?: boolean;
+}
+const { photo: { file, alt }, sizes, widths = [400, 700, 1000, 1300], class: className, first = false } = Astro.props;
+const src = photo(file);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={[...new Set(widths.map((width) => Math.min(width, src.width)))]}
+  sizes={sizes}
+  loading={first ? 'eager' : 'lazy'}
+  fetchpriority={first ? 'high' : undefined}
+  class="h-full w-full object-cover"
+  pictureAttributes={{ class: `block overflow-hidden ${className ?? ''}` }}
+/>

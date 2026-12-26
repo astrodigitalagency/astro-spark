@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond/index.css';
+@import '@fontsource-variable/manrope/index.css';
+@import './tokens.css';
+
+/* Space between the content and the screen edge. */
+:root {
+  --edge: 24px;
+  @media (min-width: 64rem) {
+    --edge: 56px;
+  }
+  @media (min-width: 120rem) {
+    --edge: 96px;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Two rings, dark and white, so focus shows on every ground colour. */
+  :focus-visible,
+  .is-focus {
+    outline: 2px solid var(--color-deep-green);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-white);
+  }
+  .on-dark :focus-visible,
+  .on-dark .is-focus {
+    outline-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-deep-green);
+  }
+}
+
+/* Text styles, same names as in FigCraft. */
+@layer components {
+  .type-display,
+  .type-h2,
+  .type-lead,
+  .type-h3 {
+    font-family: var(--font-serif);
+    /* Prices, times and dates stand on the line. */
+    font-variant-numeric: lining-nums;
+  }
+  .type-display {
+    font-size: var(--text-display);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    @media (min-width: 64rem) {
+      line-height: 0.98;
+    }
+  }
+  .type-h2 {
+    font-size: var(--text-h2);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+  .type-lead {
+    font-size: var(--text-lead);
+    font-weight: 400;
+    line-height: 1.16;
+  }
+  .type-h3 {
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .type-body-l {
+    font-size: var(--text-body-l);
+    line-height: 1.55;
+    @media (min-width: 64rem) {
+      line-height: 1.6;
+    }
+  }
+  .type-body {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    @media (min-width: 64rem) {
+      line-height: 1.55;
+    }
+  }
+  .type-label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .type-caption {
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* A link without a button around it: header, menu, footer. A line shows under the mouse and under the page we are on. */
+  .quiet {
+    position: relative;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 200ms ease-out;
+    /* Room to tap. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -5px 0;
+    }
+    &:is([aria-current], .is-hover) {
+      text-decoration-color: currentColor;
+    }
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+    &:is(:active, .is-pressed) {
+      opacity: 0.7;
+    }
+  }
+}
+
+@layer components {
+  /* A meal or a time in the booking part: a radio button without the round. */
+  .pick {
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color 200ms ease-out;
+    &.is-hover {
+      background-color: rgb(255 255 255 / 0.12);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background-color: rgb(255 255 255 / 0.12);
+      }
+    }
+    &:is(:active, .is-pressed) {
+      background-color: rgb(255 255 255 / 0.24);
+    }
+    &:has(:checked) {
+      background-color: var(--color-white);
+      color: var(--color-green);
+    }
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-white);
+      outline-offset: 3px;
+    }
+    /* Passed today. */
+    &:has(:disabled) {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+}

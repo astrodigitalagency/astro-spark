@@ -1,0 +1,110 @@
+---
+// FigCraft "Restaurant/Map". The drawing is the same neutral one on every Spark site: no sea, no place names. Google's map loads only after a tap, so nothing of Google is on the page before that.
+import Drawing from '../assets/map.svg';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  /** What Google Maps searches for. */
+  place: string;
+  show?: string;
+}
+const { name, place, show = 'Show map' } = Astro.props;
+const src = `https://www.google.com/maps?${new URLSearchParams({ q: place, z: '15', output: 'embed' })}`;
+---
+
+<div class="map" data-map={src} data-title={name}>
+  <div class="drawing" aria-hidden="true">
+    <Drawing width={860} height={600} />
+    <span class="pin type-label"><Icon name="pin" />{name}</span>
+  </div>
+  <button type="button" class="type-label"><span>{show}</span></button>
+</div>
+
+<style>
+  .map {
+    position: relative;
+    height: 336px;
+    overflow: hidden;
+    background: #edebe4;
+    @media (min-width: 64rem) {
+      height: 560px;
+    }
+    @media (min-width: 120rem) {
+      height: 722px;
+    }
+    & :global(iframe) {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+  /* 860 x 600, held by the pin, which stands a little left of the middle. In a wider box the whole drawing grows. */
+  .drawing {
+    position: absolute;
+    left: calc(50% - 421px);
+    top: -90px;
+    width: 860px;
+    height: 600px;
+    @media (min-width: 64rem) {
+      left: 50%;
+      top: 0;
+      width: max(860px, 100%);
+      height: auto;
+      translate: -50% 0;
+    }
+  }
+  .drawing > :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pin {
+    position: absolute;
+    left: 39.07%;
+    top: 34.67%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px 12px 16px;
+    background: var(--color-green);
+    color: var(--color-white);
+    white-space: nowrap;
+  }
+  /* The whole drawing can be tapped. */
+  button {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    padding: 16px;
+    cursor: pointer;
+    outline-offset: -4px;
+    & span {
+      padding: 12px 20px;
+        background: var(--color-white);
+      color: var(--color-green);
+      transition:
+        background-color 250ms var(--ease-calm),
+        color 250ms var(--ease-calm);
+    }
+    &:is(:hover, :active) span {
+      background: var(--color-deep-green);
+      color: var(--color-white);
+    }
+  }
+</style>
+
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    map.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = map.dataset.map!;
+      frame.title = map.dataset.title!;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      map.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>

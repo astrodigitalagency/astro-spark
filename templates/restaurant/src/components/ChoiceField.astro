@@ -1,0 +1,75 @@
+---
+// FigCraft "Restaurant/Choice field": a list to choose from. The options go in the slot.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'select'> {
+  label: string;
+}
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class="field">
+  <span class="type-label text-pale-green">{label}</span>
+  <span class="value">
+    <select class:list={['type-h3', className]} {...rest}><slot /></select>
+    <Icon name="caret-down" class="pointer-events-none" />
+  </span>
+</label>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: var(--color-white);
+    @media (min-width: 120rem) {
+      gap: 10px;
+    }
+  }
+  .value {
+    display: grid;
+    align-items: center;
+    & > :global(*) {
+      grid-area: 1 / 1;
+    }
+    & > :global(svg) {
+      justify-self: end;
+    }
+  }
+  select {
+    appearance: none;
+    width: 100%;
+    /* Browsers ignore the line height of a select: one line, 8 or 10 under it, and the line itself. */
+    height: calc(1.15em + 9px);
+    padding: 0 32px 8px 0;
+    border-bottom: 1px solid var(--color-pale-green);
+    background: none;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: border-color 200ms ease-out;
+    @media (min-width: 120rem) {
+      height: calc(1.15em + 11px);
+      padding-bottom: 10px;
+    }
+    &.is-hover {
+      border-color: var(--color-white);
+      box-shadow: 0 1px 0 var(--color-white);
+    }
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-white);
+        box-shadow: 0 1px 0 var(--color-white);
+      }
+    }
+    &:is(:active, .is-pressed) {
+      opacity: 0.7;
+    }
+    /* The open list has the colours of the browser. */
+    & :global(option) {
+      color: var(--color-ink);
+      font: 400 1rem var(--font-sans);
+    }
+  }
+</style>

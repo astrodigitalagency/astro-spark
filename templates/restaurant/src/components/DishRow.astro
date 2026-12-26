@@ -1,0 +1,17 @@
+---
+// FigCraft "Restaurant/Dish row".
+interface Props {
+  name: string;
+  text?: string;
+  price: string;
+}
+const { name, text, price } = Astro.props;
+---
+
+<li class="flex items-center justify-between gap-6 border-t border-line py-[18px] lg:py-[22px]">
+  <div class="flex flex-col gap-1 lg:gap-1.5">
+    <h3 class="type-h3 text-green">{name}</h3>
+    {text && <p class="type-body text-pretty text-mute">{text}</p>}
+  </div>
+  <p class="type-label whitespace-nowrap">{price}</p>
+</li>

@@ -1,0 +1,26 @@
+// The fixed words of the site: not for the owner to edit. A second language is a second list here.
+export const words = {
+  menu: 'Menu',
+  setMenus: 'Set menus',
+  privateDinners: 'Private dinners',
+  findUs: 'Find us',
+  questions: 'Questions',
+  eat: 'Eat',
+  visit: 'Visit',
+  talk: 'Talk',
+  bookTable: 'Book a table',
+  whatsapp: 'WhatsApp',
+  instagram: 'Instagram',
+  privacy: 'Privacy',
+  send: 'Send on WhatsApp',
+  ready: 'Your message, ready to send',
+  booking: { day: 'Day', guests: 'Guests', meal: 'Meal', time: 'Time', one: '1 person', more: '{n} people' },
+  header: { menu: 'Main menu', open: 'Open menu', close: 'Close menu' },
+  cookies: {
+    title: 'Can we count your visit?',
+    text: 'Google Analytics shows us which pages people use. It saves cookies, so it only starts if you say yes.',
+    yes: 'That’s fine',
+    no: 'No, thanks',
+    change: 'Change my cookie choice',
+  },
+};

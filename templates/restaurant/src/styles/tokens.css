@@ -1,0 +1,38 @@
+/* Restaurant design tokens, from FigCraft: collection "Spark restaurant" and the text styles "Restaurant/...".
+   Text grows from the "M" style at 390 px wide to the desktop style at 1440 px, and on to the "L" style at 1920 px. */
+@theme static {
+  --color-white: #ffffff;
+  --color-stone: #f4f2eb;
+  --color-green: #3f5a4d;
+  --color-deep-green: #1e2a24;
+  --color-ink: #33403a;
+  --color-mute: #5b645f;
+  --color-pale-green: #c9d3cb;
+  --color-line: #cfcfc4;
+  --color-line-dark: #4c5c53;
+  --color-message: #ddf3e4; /* the WhatsApp bubble, no variable in FigCraft */
+
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
+
+  --text-display: clamp(3.125rem, 2.15rem + 4vw, 5.75rem);
+  --text-h2: clamp(2.625rem, 2.2071rem + 1.7143vw, 3.75rem);
+  --text-lead: clamp(1.875rem, 1.6429rem + 0.9524vw, 2.5rem);
+  --text-h3: clamp(1.6875rem, 1.5946rem + 0.381vw, 1.9375rem);
+  --text-body-l: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem);
+  --text-body: 1rem;
+  --text-label: 1rem;
+  --text-caption: 0.875rem;
+}
+@media (min-width: 90rem) {
+  :root {
+    --text-display: clamp(5.75rem, 1.25rem + 5vw, 7.25rem);
+    --text-h2: clamp(3.75rem, 1.5rem + 2.5vw, 4.5rem);
+    --text-lead: clamp(2.5rem, 1.375rem + 1.25vw, 2.875rem);
+    --text-h3: clamp(1.9375rem, 1rem + 1.0417vw, 2.25rem);
+    --text-body-l: clamp(1.125rem, 0.5625rem + 0.625vw, 1.3125rem);
+    --text-body: clamp(1rem, 0.625rem + 0.4167vw, 1.125rem);
+    --text-label: clamp(1rem, 0.625rem + 0.4167vw, 1.125rem);
+    --text-caption: clamp(0.875rem, 0.5rem + 0.4167vw, 1rem);
+  }
+}

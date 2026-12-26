@@ -1,0 +1,234 @@
+---
+// Every component of the restaurant design, with the sample texts of the design. For review only.
+// The texts move to the content files once the fields are there.
+import serif from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import sans from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import BookingPicker from '../components/BookingPicker.astro';
+import Button from '../components/Button.astro';
+import ChoiceField from '../components/ChoiceField.astro';
+import CookieNotice from '../components/CookieNotice.astro';
+import DetailRow from '../components/DetailRow.astro';
+import DishRow from '../components/DishRow.astro';
+import Fact from '../components/Fact.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Map from '../components/Map.astro';
+import MealCard from '../components/MealCard.astro';
+import MenuTab from '../components/MenuTab.astro';
+import Photo from '../components/Photo.astro';
+import QuestionRow from '../components/QuestionRow.astro';
+import ReviewRow from '../components/ReviewRow.astro';
+import SetMenuCard from '../components/SetMenuCard.astro';
+import Slider from '../components/Slider.astro';
+import Time from '../components/Time.astro';
+import TimeOfDay from '../components/TimeOfDay.astro';
+import { words } from '../words';
+
+const name = 'Bara Laut';
+const link = (label: string) => ({ label, href: '#' });
+const states = [
+  ['Normal', ''],
+  ['Hover', 'is-hover'],
+  ['Focus', 'is-focus'],
+  ['Pressed', 'is-pressed'],
+];
+const colours = ['white', 'stone', 'green', 'deep-green', 'ink', 'mute', 'pale-green', 'line', 'line-dark', 'message'];
+const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'caption'];
+// NOTE: invented, check: the last time to book for lunch.
+const rules = {
+  meals: [
+    { name: 'Lunch', from: '12:00', until: '15:00', last: '14:00' },
+    { name: 'Dinner', from: '17:30', until: '22:30', last: '21:00' },
+  ],
+  closed: [1],
+};
+const cards = [
+  { name: 'Platter for two', text: 'Langoustines, prawns, squid and a small snapper on one plate, with rice and greens.', price: 'Rp 650.000', unit: 'for two', photo: { file: 'platter.jpg', alt: 'A plate with langoustines and prawns' } },
+  { name: 'Two fish for four', text: 'One with Jimbaran spice paste, one with only salt and lime. Four side dishes.', price: 'Rp 980.000', unit: 'for four', photo: { file: 'whole-fish-grill.jpg', alt: 'Whole fish on the grill' } },
+  { name: 'Under the tree', text: 'A private dinner outside for 10 to 24 people. Drinks and candles are included.', price: 'Rp 550.000', unit: 'per person', photo: { file: 'tree-tables.jpg', alt: 'Tables under a large tree' } },
+];
+---
+
+<Base title="Restaurant components" description="The parts of the restaurant design, for review." siteName={name} fonts={[serif, sans]} noindex>
+  <h1 class="kit-title">Restaurant/Header (on a small screen the button opens the phone menu)</h1>
+  <div class="relative h-[360px] overflow-hidden lg:h-[480px]">
+    <Photo photo={{ file: 'long-table.jpg', alt: '' }} sizes="100vw" widths={[800, 1400, 1920]} class="absolute inset-0" first />
+    <div class="absolute inset-0 bg-deep-green/40"></div>
+    <div class="relative"><Header name={name} links={[words.menu, words.setMenus, words.privateDinners, words.findUs].map(link)} current={words.menu} button={link(words.bookTable)} /></div>
+  </div>
+
+  <main class="kit">
+    <section>
+      <h2>Colours</h2>
+      <ul class="flex flex-wrap gap-3">
+        {colours.map((colour) => <li class="type-caption"><span class="mb-1 block h-16 w-24 border border-line" style={`background: var(--color-${colour})`} />{colour}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Text styles</h2>
+      {types.map((type) => <p class={`type-${type} mb-3 text-green`}>{type}: caught this morning, 19.00</p>)}
+    </section>
+
+    <section class="on-dark bg-deep-green text-white">
+      <h2>Restaurant/Button: White, Outline white, Header, and Restaurant/Button WhatsApp</h2>
+      {
+        states.map(([label, state]) => (
+          <div class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <p class="type-caption w-full lg:w-16">{label}</p>
+            <Button href="#" class={state}>Book a table</Button>
+            <Button href="#" class={state} look="outline-white">See the menu</Button>
+            <Button href="#" class={state} header>Book a table</Button>
+            <Button href="#" class={state} whatsapp>Send on WhatsApp</Button>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="bg-stone">
+      <h2>Restaurant/Button: Outline green</h2>
+      {
+        states.map(([label, state]) => (
+          <div class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <p class="type-caption w-full lg:w-16">{label}</p>
+            <Button href="#" class={state} look="outline-green">See the lunch menu</Button>
+          </div>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>Restaurant/Menu tab: Active, Other</h2>
+      {
+        states.map(([label, state]) => (
+          <div class="mb-6 flex flex-wrap items-center gap-x-8 gap-y-4" role="tablist" aria-label={label}>
+            <p class="type-caption w-full lg:w-16" role="presentation">{label}</p>
+            <MenuTab active class={state}>From the grill</MenuTab>
+            <MenuTab class={state}>Raw and cold</MenuTab>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="on-dark bg-deep-green text-white">
+      <h2>Restaurant/Choice field, Restaurant/Meal card, Restaurant/Time: Free, Picked</h2>
+      {
+        states.map(([label, state]) => (
+          <div class="mb-8 grid items-center gap-4 lg:grid-cols-[64px_292px_200px_200px_138px_138px]">
+            <p class="type-caption">{label}</p>
+            <ChoiceField label="Day" class={state}><option>Friday 12 March</option></ChoiceField>
+            <MealCard name={`meal-${label}`} value="Lunch" hours="12.00 to 15.00" class={state} />
+            <MealCard name={`meal-${label}`} value="Dinner" hours="17.30 to 22.30" class={state} checked />
+            <Time name={`time-${label}`} value="17:30" class={state} />
+            <Time name={`time-${label}`} value="19:00" class={state} checked />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="on-dark bg-deep-green text-white">
+      <h2>Restaurant/Booking picker with Restaurant/WhatsApp message (try it: the message follows)</h2>
+      <div class="lg:w-[600px] min-[120rem]:w-[800px]">
+        <BookingPicker rules={rules} text="Hi Bara Laut, can we have a table for {guests} on {day} at {time}?" whatsapp="+62 812 0000 0000" guests={4} most={12} />
+      </div>
+    </section>
+
+    <section>
+      <h2>Restaurant/Fact</h2>
+      <dl class="grid grid-cols-2 gap-x-4 gap-y-6 lg:flex lg:gap-16">
+        <Fact title="Lunch" text="12.00 to 15.00" />
+        <Fact title="Dinner" text="17.30 to 22.30" />
+        <Fact title="Monday" text="Closed" />
+        <Fact title="Jl. Pantai Kedonganan" text="Free parking behind the kitchen" />
+      </dl>
+    </section>
+
+    <section>
+      <h2>Restaurant/Dish row</h2>
+      <ul class="lg:w-[620px] min-[120rem]:w-[800px]">
+        <DishRow name="Whole snapper" text="Jimbaran spice paste, sambal matah, rice" price="Rp 185.000" />
+        <DishRow name="Sardines" text="Straight off the grill, lime, chilli salt" price="Rp 75.000" />
+      </ul>
+    </section>
+
+    <section class="bg-stone">
+      <h2>Restaurant/Question row: Open, Closed</h2>
+      <div class="lg:w-[640px] min-[120rem]:w-[832px]">
+        <QuestionRow open question="Do I need to book?" answer="For dinner on Friday and Saturday, yes. On other days we keep half the tables for people who walk in." />
+        <QuestionRow question="How do I pay?" answer="Cash, card or QRIS. We only ask for a deposit for groups of ten or more." />
+      </div>
+    </section>
+
+    <section>
+      <h2>Restaurant/Review row</h2>
+      <ul class="lg:w-[880px] min-[120rem]:w-[1160px]">
+        <ReviewRow quote="We came for one dinner and booked the next two from the table." guest="Olivia, Perth" />
+      </ul>
+    </section>
+
+    <section class="on-dark bg-deep-green text-white">
+      <h2>Restaurant/Detail row</h2>
+      <dl class="lg:w-[500px] min-[120rem]:w-[640px]">
+        <DetailRow label="Address" value="Jl. Pantai Kedonganan 8" />
+        <DetailRow label="Phone" value="+62 812 0000 0000" href="#" />
+      </dl>
+    </section>
+
+    <section class="on-dark bg-deep-green text-white">
+      <h2>Restaurant/Time of day</h2>
+      <ul class="grid gap-8 lg:grid-cols-3 lg:gap-14">
+        <TimeOfDay time="05.00" text="Made walks to the Kedonganan market and buys what looks best." />
+        <TimeOfDay time="16.00" text="Coconut shells go on the fire. They burn hot and give the fish its smoke." />
+        <TimeOfDay time="22.30" text="The last fish goes out. What we did not sell feeds the team." />
+      </ul>
+    </section>
+
+    <section class="bg-stone">
+      <h2>Restaurant/Set menu card (slides on a phone)</h2>
+      <Slider id="set-menus" label={words.setMenus}>{cards.map((card) => <SetMenuCard {...card} />)}</Slider>
+    </section>
+
+    <section class="bg-stone">
+      <h2>Cookie notice (layout of the villa)</h2>
+      <CookieNotice id="G-0" still />
+    </section>
+
+    <section>
+      <h2>Restaurant/Map</h2>
+      <div class="lg:max-w-[760px] min-[120rem]:max-w-[980px]"><Map name={name} place="-8.7575,115.1675" /></div>
+    </section>
+  </main>
+
+  <h2 class="kit-title">Restaurant/Footer</h2>
+  <Footer
+    name={name}
+    address={['Jl. Pantai Kedonganan 8', 'Jimbaran, Bali 80361']}
+    groups={[
+      { title: words.eat, links: [words.menu, words.setMenus, words.privateDinners].map(link) },
+      { title: words.visit, links: [words.findUs, words.questions, words.bookTable].map(link) },
+      { title: words.talk, links: ['+62 812 0000 0000', words.whatsapp, words.instagram].map(link) },
+    ]}
+    legal={[link(words.privacy)]}
+    copyright={`© ${new Date().getFullYear()} ${name}`}
+  />
+</Base>
+
+<style>
+  .kit > section {
+    padding: 40px var(--edge);
+    @media (min-width: 64rem) {
+      padding-block: 56px;
+    }
+  }
+  .kit > section > h2,
+  .kit-title {
+    margin-bottom: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .kit-title {
+    margin: 40px var(--edge) 24px;
+  }
+</style>

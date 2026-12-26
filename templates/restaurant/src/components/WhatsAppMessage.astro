@@ -1,0 +1,13 @@
+---
+// FigCraft "Restaurant/WhatsApp message". Follows the choices in the booking part (BookingPicker.astro).
+interface Props {
+  message: string;
+  note: string;
+}
+const { message, note } = Astro.props;
+---
+
+<div class="flex flex-col gap-1.5 bg-message px-5 pt-[18px] pb-4 text-ink lg:px-6 lg:pt-5 lg:pb-[18px]">
+  <p class="type-body-l" data-booking-message>{message}</p>
+  <p class="type-body text-mute">{note}</p>
+</div>
