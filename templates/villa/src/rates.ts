@@ -23,10 +23,13 @@ export function stayPrice(seasons: Season[], arrive: string, leave: string) {
 
 export const rupiah = (amount: number) => `Rp ${String(amount).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 
-/** "12 to 16 March, 4 nights: Rp 19.600.000" */
-export function stayText(seasons: Season[], arrive: string, leave: string, lang = 'en-GB') {
-  const date = (day: string, month: boolean) => new Intl.DateTimeFormat(lang, { day: 'numeric', ...(month && { month: 'long' }), timeZone: 'UTC' }).format(Date.parse(day));
+/** "12 to 16 March, 4 nights: Rp 19.600.000", or "Holidays: 5 nights or more" when the stay is too short for a season it touches. */
+export function stayText(seasons: (Season & { name: string; nights: number })[], arrive: string, leave: string, lang = 'en-GB') {
   const count = nights(arrive, leave);
+  const days = Array.from({ length: count }, (_, i) => addDays(arrive, i).slice(5));
+  const strictest = seasons.filter((season) => days.some((day) => covers(season, day))).sort((a, b) => b.nights - a.nights)[0];
+  if (count < strictest.nights) return `${strictest.name}: ${strictest.nights} nights or more`;
+  const date = (day: string, month: boolean) => new Intl.DateTimeFormat(lang, { day: 'numeric', ...(month && { month: 'long' }), timeZone: 'UTC' }).format(Date.parse(day));
   const sameMonth = arrive.slice(0, 7) === leave.slice(0, 7);
   return `${date(arrive, !sameMonth)} to ${date(leave, true)}, ${count} ${count === 1 ? 'night' : 'nights'}: ${rupiah(stayPrice(seasons, arrive, leave))}`;
 }

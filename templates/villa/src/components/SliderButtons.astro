@@ -1,5 +1,6 @@
 ---
 // FigCraft "Villa/Slider buttons". Moves the list with the id in `for` by one card.
+// Full = there is more on that side, outline = the end. Both are gone when all cards fit.
 import Icon from './Icon.astro';
 
 interface Props {
@@ -11,8 +12,8 @@ const { for: list, previous = 'Previous', next = 'Next' } = Astro.props;
 ---
 
 <div class="flex gap-3" data-slider={list}>
-  <button type="button" class="round" data-step="-1" aria-label={previous} aria-controls={list}><Icon name="caret-left" size={22} /></button>
-  <button type="button" class="round full" data-step="1" aria-label={next} aria-controls={list}><Icon name="caret-right" size={22} /></button>
+  <button type="button" class="round" data-step="-1" aria-disabled="true" aria-label={previous} aria-controls={list}><Icon name="caret-left" size={22} /></button>
+  <button type="button" class="round" data-step="1" aria-label={next} aria-controls={list}><Icon name="caret-right" size={22} /></button>
 </div>
 
 <style>
@@ -30,17 +31,20 @@ const { for: list, previous = 'Previous', next = 'Next' } = Astro.props;
       color 250ms var(--ease-calm),
       scale 250ms var(--ease-calm);
   }
-  .full {
+  .round:not([aria-disabled='true']) {
     background: var(--color-brown);
     color: var(--color-white);
   }
   @media (hover: hover) {
-    .round:hover {
+    .round:not([aria-disabled='true']):hover {
       background: var(--color-ink);
       color: var(--color-white);
     }
   }
-  .round:active {
+  .round[aria-disabled='true'] {
+    cursor: default;
+  }
+  .round:not([aria-disabled='true']):active {
     background: var(--color-line-dark);
     color: var(--color-white);
     scale: 0.96;
@@ -50,10 +54,21 @@ const { for: list, previous = 'Previous', next = 'Next' } = Astro.props;
 <script>
   for (const buttons of document.querySelectorAll<HTMLElement>('[data-slider]')) {
     const list = document.getElementById(buttons.dataset.slider!);
+    if (!list) continue;
+    const show = () => {
+      const most = list.scrollWidth - list.clientWidth;
+      buttons.style.visibility = most > 1 ? '' : 'hidden';
+      for (const button of buttons.querySelectorAll<HTMLElement>('[data-step]')) {
+        const end = button.dataset.step === '1' ? list.scrollLeft >= most - 2 : list.scrollLeft <= 2;
+        button.setAttribute('aria-disabled', String(end));
+      }
+    };
+    list.addEventListener('scroll', show, { passive: true });
+    new ResizeObserver(show).observe(list);
     buttons.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLElement>('[data-step]');
-      const [first, second] = list?.children ?? [];
-      if (!list || !button || !second) return;
+      const [first, second] = list.children;
+      if (!button || !second || button.ariaDisabled === 'true') return;
       const card = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       list.scrollBy({ left: card * Number(button.dataset.step), behavior: calm ? 'auto' : 'smooth' });

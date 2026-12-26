@@ -53,7 +53,7 @@ const arrive = '2027-03-12';
 const leave = addDays(arrive, booking.nights);
 const text = message(booking.message, { guests: booking.guests === 1 ? words.booking.one : words.booking.more.replace('{n}', String(booking.guests)), arrive, leave });
 const ask = { href: whatsappLink(contact.whatsapp, text), target: '_blank', rel: 'noopener', 'data-booking-link': true };
-const seasons = rates.seasons.map(({ periods, price }) => ({ periods, price }));
+const seasons = rates.seasons.map(({ name, periods, price, nights }) => ({ name, periods, price, nights }));
 const outside = { target: '_blank', rel: 'noopener' };
 
 const home = new URL('/', Astro.site).href;
