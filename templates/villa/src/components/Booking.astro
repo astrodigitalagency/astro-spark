@@ -1,6 +1,7 @@
 ---
 // FigCraft "Villa/Booking": a sentence that becomes a WhatsApp message.
-// Also on the page: [data-booking-message] shows the message, a[data-booking-link] opens it.
+// Also on the page: [data-booking-message] shows the message, a[data-booking-link] opens it,
+// [data-booking-stay] shows the dates with their price.
 import { addDays, message, showDate, whatsappLink } from '../booking';
 import Button from './Button.astro';
 import Choice from './Choice.astro';
@@ -58,7 +59,14 @@ const link = whatsappLink(whatsapp, message(text, { guests: count(guests), arriv
     align-items: center;
     gap: 10px;
   }
-  /* One line needs about 1100 px. */
+  /* The sentence on one line, the button under it. */
+  @media (min-width: 64rem) {
+    .sentence {
+      flex-direction: row;
+      gap: 12px;
+    }
+  }
+  /* All on one line needs about 1100 px. */
   @media (min-width: 75rem) {
     .booking {
       flex-direction: row;
@@ -66,10 +74,6 @@ const link = whatsappLink(whatsapp, message(text, { guests: count(guests), arriv
       justify-content: space-between;
       min-height: 120px;
       padding: 0 28px 0 40px;
-    }
-    .sentence {
-      flex-direction: row;
-      gap: 12px;
     }
     .part {
       gap: 12px;
@@ -79,6 +83,7 @@ const link = whatsappLink(whatsapp, message(text, { guests: count(guests), arriv
 
 <script>
   import { addDays, keepStay, message, showDate, upcoming, whatsappLink } from '../booking';
+  import { stayText } from '../rates';
 
   const form = document.querySelector<HTMLFormElement>('[data-booking]');
   if (form) {
@@ -99,6 +104,7 @@ const link = whatsappLink(whatsapp, message(text, { guests: count(guests), arriv
       });
       const text = message(form.dataset.text!, { guests: guests.value, ...stay });
       for (const place of document.querySelectorAll('[data-booking-message]')) place.textContent = text;
+      for (const place of document.querySelectorAll<HTMLElement>('[data-booking-stay]')) place.textContent = stayText(JSON.parse(place.dataset.bookingStay!), stay.arrive, stay.leave);
       for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-booking-link]')) link.href = whatsappLink(form.dataset.whatsapp!, text);
     };
 

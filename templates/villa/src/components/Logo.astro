@@ -1,11 +1,23 @@
 ---
-// The logo of the sample villa: half a sun above the water, and the name.
-import Sun from '../assets/icons/sun.svg';
+// The logo in the header: the drawing of the content files, with the name under it unless the drawing has it.
+import { photo } from '../photos';
 
 interface Props {
   name: string;
+  logo: { file: string; withName: boolean };
 }
-const { name } = Astro.props;
+const { name, logo } = Astro.props;
+const { src, width, height } = photo(logo.file);
+const size = { width: Math.round((width / height) * 60), height: 60 };
 ---
 
-<span class="inline-flex flex-col items-center gap-0.5 text-brown lg:gap-1"><Sun width={44} height={20} aria-hidden="true" /><span class="text-[33px] leading-[1.15] tracking-[-0.005em] font-serif">{name}</span></span>
+{
+  logo.withName ? (
+    <span class="inline-flex flex-col items-center gap-0.5 text-brown lg:gap-1">
+      <img src={src} alt="" width={Math.round((width / height) * 20)} height="20" />
+      <span class="text-[33px] leading-[1.15] tracking-[-0.005em] font-serif">{name}</span>
+    </span>
+  ) : (
+    <img src={src} alt={name} {...size} />
+  )
+}

@@ -1,18 +1,21 @@
 ---
 // FigCraft "Villa/Header": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
 // NOTE: invented, check: the open phone menu is not drawn in FigCraft.
+import type { ComponentProps } from 'astro/types';
 import Button from './Button.astro';
 import Logo from './Logo.astro';
 
 interface Props {
   name: string;
+  logo: ComponentProps<typeof Logo>['logo'];
   links: { label: string; href: string }[];
-  button: { label: string; href: string };
+  button: { label: string } & ComponentProps<typeof Button>;
   /** The same page in the other language. Left out on a site in one language: then there is no switch. */
   language?: { now: string; other: string; lang: string; href: string };
   words?: { menu: string; open: string; close: string };
 }
-const { name, links, button, language, words = { menu: 'Main menu', open: 'Open menu', close: 'Close menu' } } = Astro.props;
+const { name, logo, links, button, language, words = { menu: 'Main menu', open: 'Open menu', close: 'Close menu' } } = Astro.props;
+const { label: ask, ...askLink } = button;
 ---
 
 <header class="bar">
@@ -21,17 +24,17 @@ const { name, links, button, language, words = { menu: 'Main menu', open: 'Open 
       {links.map(({ label, href }) => <li><a class="quiet" href={href}>{label}</a></li>)}
     </ul>
   </nav>
-  <a class="logo" href="/"><Logo name={name} /></a>
+  <a class="logo" href="/"><Logo name={name} logo={logo} /></a>
   <div class="hidden items-center justify-end gap-6 text-brown lg:flex">
     {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
-    <Button size="small" href={button.href}>{button.label}</Button>
+    <Button size="small" {...askLink}>{ask}</Button>
   </div>
   <button type="button" class="menu-button opener" data-menu-open aria-label={words.open} aria-haspopup="dialog"><span></span><span></span></button>
 
   <dialog class="menu" aria-label={words.menu}>
     <div class="flex min-h-full flex-col">
       <div class="flex h-[76px] items-center justify-between pr-4 pl-6">
-        <Logo name={name} />
+        <Logo name={name} logo={logo} />
         <button type="button" class="menu-button close" data-menu-close aria-label={words.close}><span></span><span></span></button>
       </div>
       <ul class="flex flex-col gap-2 px-6 pt-10">
@@ -39,7 +42,7 @@ const { name, links, button, language, words = { menu: 'Main menu', open: 'Open 
       </ul>
       <div class="mt-auto flex flex-col gap-6 px-6 pt-10 pb-8 text-brown">
         {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
-        <Button href={button.href}>{button.label}</Button>
+        <Button {...askLink}>{ask}</Button>
       </div>
     </div>
   </dialog>

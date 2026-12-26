@@ -14,10 +14,10 @@ const { title, text, price, photo, alt } = Astro.props;
 ---
 
 <li class="flex flex-col gap-4 pt-6 pb-8 text-white lg:flex-row lg:justify-between lg:gap-8 lg:py-7">
-  <h3 class="type-lead lg:w-[380px]">{title}</h3>
-  <div class="flex flex-col gap-4 lg:w-[400px] lg:gap-5">
+  <h3 class="type-lead lg:w-[380px] min-[120rem]:w-[480px]">{title}</h3>
+  <div class="flex flex-col gap-4 lg:w-[400px] lg:gap-5 min-[120rem]:w-[480px]">
     <p class="type-body-l">{text}</p>
     <p class="type-label text-sand">{price}</p>
   </div>
-  <Picture src={photo} alt={alt} formats={['avif', 'webp']} widths={[342, 436, 684, 872]} sizes="(min-width: 64rem) 436px, calc(100vw - 48px)" class="h-[220px] w-full object-cover lg:h-[300px]" pictureAttributes={{ class: 'order-first lg:order-none lg:w-[436px]' }} />
+  <Picture src={photo} alt={alt} formats={['avif', 'webp']} widths={[342, 436, 684, 872, 1000]} sizes="(min-width: 120rem) 560px, (min-width: 64rem) 436px, calc(100vw - 48px)" class="h-[220px] w-full object-cover lg:h-[300px] min-[120rem]:h-[368px]" pictureAttributes={{ class: 'order-first lg:order-none lg:w-[436px] min-[120rem]:w-[560px]' }} />
 </li>

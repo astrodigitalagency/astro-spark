@@ -1,7 +1,7 @@
-// Finds a photo of the content files. For now they are in this repo; client sites get theirs from R2, and then only this file changes.
+// Finds a photo, logo or icon of the content files. For now they are in this repo; client sites get theirs from R2, and then only this file changes.
 import type { ImageMetadata } from 'astro';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('./assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('./assets/photos/*.{jpg,jpeg,png,webp,avif,svg}', { eager: true });
 
 export function photo(file: string) {
   const found = files[`./assets/photos/${file}`]?.default;

@@ -22,3 +22,11 @@ export function stayPrice(seasons: Season[], arrive: string, leave: string) {
 }
 
 export const rupiah = (amount: number) => `Rp ${String(amount).replace(/\B(?=(\d{3})+$)/g, '.')}`;
+
+/** "12 to 16 March, 4 nights: Rp 19.600.000" */
+export function stayText(seasons: Season[], arrive: string, leave: string, lang = 'en-GB') {
+  const date = (day: string, month: boolean) => new Intl.DateTimeFormat(lang, { day: 'numeric', ...(month && { month: 'long' }), timeZone: 'UTC' }).format(Date.parse(day));
+  const count = nights(arrive, leave);
+  const sameMonth = arrive.slice(0, 7) === leave.slice(0, 7);
+  return `${date(arrive, !sameMonth)} to ${date(leave, true)}, ${count} ${count === 1 ? 'night' : 'nights'}: ${rupiah(stayPrice(seasons, arrive, leave))}`;
+}

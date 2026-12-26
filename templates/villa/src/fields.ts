@@ -2,7 +2,7 @@
 // The site: one YAML file per section, src/content/<language>/<section>.yaml
 // The villas: a list, also when there is only one. One YAML file per villa, src/content/<language>/villas/<address of its page>.yaml
 // The limits come from the design: a longer text would break a line or a card.
-import { count, day, email, filled, group, link, list, paragraph, phone, photo, rupiah, seo, text } from 'spark-core/fields';
+import { count, day, email, filled, group, image, link, list, paragraph, phone, photo, rupiah, seo, text, time, yesNo } from 'spark-core/fields';
 import { z } from 'astro/zod';
 import { everyDayOnce } from './rates.ts';
 
@@ -13,6 +13,12 @@ export const sections = {
   contact: group('Name and contact', {
     name: text('Name of the site', 40, { help: 'The name of the business, also when it has more villas.' }),
     shortName: text('Name in the logo', 16),
+    logo: group('Logo', {
+      file: image('Drawing', ['svg', 'png'], { help: 'With a see-through ground. Dark, because it stands on light colours.' }),
+      withName: yesNo('Name under it', { help: 'No, when the name is already in the drawing.' }),
+    }),
+    icon: image('Site icon', ['png'], { help: 'The small picture in the browser tab and on a phone. Square, 512 px or larger.' }),
+    business: text('Name of the business', 60, { help: 'The official name of the person or company that runs the villa. For the Privacy page.' }),
     whatsapp: phone('WhatsApp number', { help: 'All booking buttons go here.' }),
     email: email('Email'),
     instagram: link('Instagram').optional(),
@@ -60,6 +66,11 @@ export const sections = {
 /** Everything that belongs to one villa. A second villa is a second file with the same fields. */
 export const villa = group('Villa', {
   name: text('Name of the villa', 40, { help: 'As on Google Maps.' }),
+
+  times: group('Check-in and check-out', {
+    arrive: time('Check-in from'),
+    leave: time('Check-out until'),
+  }),
 
   booking: group('Booking sentence', {
     most: count('Most guests', 1, 30),

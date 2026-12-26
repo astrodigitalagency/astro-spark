@@ -1,0 +1,96 @@
+---
+// FigCraft "Hero": the headline in the sky above the photo, the booking sentence on its lower edge.
+import Photo from './Photo.astro';
+
+interface Props {
+  headline: string;
+  photo: { file: string; alt: string };
+}
+const { headline, photo } = Astro.props;
+---
+
+<section class="hero">
+  <div class="view"><div class="photo opening"><Photo photo={photo} first widths={[780, 1100, 1440, 1920, 2400]} sizes="max(100vw, 780px)" class="h-full" /></div></div>
+  <slot name="header" />
+  <h1 class="type-display type-display-l headline">{headline}</h1>
+  <div class="booking-place"><slot /></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 844px;
+    padding-bottom: 12px;
+    background: var(--color-dusk);
+    /* Where the photo starts. Above it is the colour of its sky. */
+    --top: 250px;
+    --blend: 120px;
+    @media (min-width: 64rem) {
+      --top: calc(96px - (100vw - 1440px) / 6);
+      --blend: 130px;
+      --view: calc(96px + 55.8333vw);
+      min-height: calc(var(--view) + 48px);
+      padding-bottom: 0;
+      background: var(--color-light-sand);
+    }
+    @media (min-width: 90rem) {
+      --view: calc(900px + (100vw - 1440px) * 0.225);
+    }
+    @media (min-width: 120rem) {
+      --blend: 170px;
+    }
+  }
+  .view {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--color-dusk);
+    @media (min-width: 64rem) {
+      bottom: auto;
+      height: var(--view);
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: max(0px, var(--top) - 1px) 0 auto;
+      height: var(--blend);
+      background: linear-gradient(var(--color-dusk), rgb(205 181 163 / 0));
+    }
+  }
+  .photo {
+    position: absolute;
+    inset: var(--top) 0 auto;
+    height: 520px;
+    transform-origin: 50% 0;
+    @media (min-width: 64rem) {
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+  }
+  .headline {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    padding-inline: 24px;
+    color: var(--color-brown);
+    text-align: center;
+    @media (min-width: 64rem) {
+      margin-top: 36px;
+      text-wrap: balance;
+    }
+    @media (min-width: 120rem) {
+      max-width: 1400px;
+      margin-top: 16px;
+    }
+  }
+  .booking-place {
+    margin-top: auto;
+    padding: 40px 16px 0;
+    @media (min-width: 64rem) {
+      padding-inline: var(--edge);
+    }
+  }
+</style>

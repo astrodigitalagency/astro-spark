@@ -9,6 +9,7 @@ interface Field {
   description?: string;
   kind?: string;
   shape?: string;
+  endings?: string[];
   width?: number;
   minLength?: number;
   maxLength?: number;
@@ -27,9 +28,12 @@ interface Props {
 }
 const { fields, values, required = [] } = Astro.props;
 
-function limits({ kind, shape, width, minLength = 1, maxLength, minimum, maximum, minItems, maxItems }: Field) {
+function limits({ kind, shape, endings, width, minLength = 1, maxLength, minimum, maximum, minItems, maxItems }: Field) {
   if (kind === 'photo') return `${shape === 'any' ? 'any shape' : shape}, ${width} px wide or more`;
   if (kind === 'list') return `${minItems} to ${maxItems}`;
+  if (kind === 'image') return endings?.join(' or ').toUpperCase();
+  if (kind === 'yesNo') return 'yes or no';
+  if (kind === 'time') return 'hours and minutes';
   if (kind === 'day') return 'day and month';
   if (maxLength) return minLength > 1 ? `${minLength} to ${maxLength} characters` : `up to ${maxLength} characters`;
   if (kind === 'number') return `${minimum} to ${maximum}`;
@@ -54,6 +58,10 @@ function limits({ kind, shape, width, minLength = 1, maxLength, minimum, maximum
                 <Image src={photo(value.file)} alt="" width={96} height={64} fit="cover" />
                 {value.alt}
               </span>
+            ) : field.kind === 'image' ? (
+              <img src={photo(value).src} alt="" class="h-12 w-auto" />
+            ) : field.kind === 'yesNo' ? (
+              value ? 'Yes' : 'No'
             ) : field.kind === 'list' && field.items?.properties && field.items.kind !== 'photo' ? (
               value.map((item: Record<string, unknown>, i: number) => (
                 <details class="border-l-2 border-line pl-3" open={i === 0}>

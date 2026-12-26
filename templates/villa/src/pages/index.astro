@@ -1,0 +1,262 @@
+---
+// Home. FigCraft page "06 Spark designs": "Villa Home · Mobile", "· Desktop" and "· Large desktop".
+import { getCollection, getEntry } from 'astro:content';
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import { addDays, message, whatsappLink } from '../booking';
+import { photo } from '../photos';
+import { rupiah, stayText } from '../rates';
+import { words } from '../words';
+import Booking from '../components/Booking.astro';
+import Button from '../components/Button.astro';
+import DistanceRow from '../components/DistanceRow.astro';
+import ExtraRow from '../components/ExtraRow.astro';
+import FactRow from '../components/FactRow.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import IncludedRow from '../components/IncludedRow.astro';
+import Link from '../components/Link.astro';
+import Map from '../components/Map.astro';
+import Photo from '../components/Photo.astro';
+import QuestionRow from '../components/QuestionRow.astro';
+import RateRow from '../components/RateRow.astro';
+import Rating from '../components/Rating.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Slider from '../components/Slider.astro';
+import SliderButtons from '../components/SliderButtons.astro';
+import WhatsAppMessage from '../components/WhatsAppMessage.astro';
+
+const lang = 'en';
+const data = <T,>(entry: { data: T } | undefined) => {
+  if (!entry) throw new Error(`A file is missing in src/content/${lang}`);
+  return entry.data;
+};
+const contact = data(await getEntry('contact', lang));
+const top = data(await getEntry('top', lang));
+const intro = data(await getEntry('intro', lang));
+const extras = data(await getEntry('extras', lang));
+const questions = data(await getEntry('questions', lang));
+const ending = data(await getEntry('ending', lang));
+const [first] = await getCollection('villas', ({ id }) => id.startsWith(`${lang}/`));
+if (!first) throw new Error(`No villa in src/content/${lang}/villas`);
+const villa = first.data;
+const { booking, house, bedrooms, photos, rates, location, review } = villa;
+const [living, garden, pool, bath, soap, stairs, terrace] = photos.photos;
+
+// The dates of the design. Once they have passed, the script in Booking.astro moves them on by whole weeks.
+const arrive = '2027-03-12';
+const leave = addDays(arrive, booking.nights);
+const text = message(booking.message, { guests: booking.guests === 1 ? words.booking.one : words.booking.more.replace('{n}', String(booking.guests)), arrive, leave });
+const ask = { href: whatsappLink(contact.whatsapp, text), target: '_blank', rel: 'noopener', 'data-booking-link': true };
+const seasons = rates.seasons.map(({ periods, price }) => ({ periods, price }));
+const outside = { target: '_blank', rel: 'noopener' };
+
+const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questions') => ({ label: words[id], href: `#${id}` });
+---
+
+<Base title={top.seo.title} description={top.seo.description} siteName={contact.name} lang={lang} icon={photo(contact.icon)}>
+  <Hero headline={top.headline} photo={top.photo}>
+    <Header slot="header" name={contact.shortName} logo={contact.logo} links={[to('house'), to('bedrooms'), to('rates'), to('location')]} button={{ label: words.askDates, ...ask }} />
+    <Booking words={words.booking} text={booking.message} whatsapp={contact.whatsapp} most={booking.most} guests={booking.guests} arrive={arrive} leave={leave} />
+  </Hero>
+
+  <main>
+    <section class="section flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:py-34 min-[120rem]:py-40">
+      <div class="flex flex-col items-start gap-8 lg:w-[47.62%] lg:max-w-[690px] lg:gap-10" data-reveal>
+        <p class="type-lead text-brown">{intro.lead}</p>
+        <p class="type-body-l max-w-[520px]">{intro.text}</p>
+        <Link href="#house">{words.seeHouse}</Link>
+      </div>
+      <Photo photo={intro.photo} sizes="(min-width: 64rem) 46vw, calc(100vw - 48px)" class="h-[420px] lg:h-[760px] lg:w-[45.7%] min-[120rem]:h-[920px]" />
+    </section>
+
+    <section id="house" class="on-dark flex flex-col-reverse bg-brown lg:min-h-[680px] lg:flex-row min-[120rem]:min-h-[800px]" style="--row-line: var(--color-line-dark)">
+      <div class="flex flex-col gap-6 px-6 py-14 lg:w-1/3 lg:justify-between lg:gap-7 lg:px-12 lg:pt-16 min-[120rem]:pt-22 min-[120rem]:pr-16 min-[120rem]:pb-18 min-[120rem]:pl-24">
+        <h2 class="type-h2 text-white">{house.title}</h2>
+        <dl class="rows">{house.facts.map((fact) => <FactRow {...fact} />)}</dl>
+      </div>
+      <div class="relative h-[280px] lg:h-auto lg:w-2/3">
+        <Photo photo={house.photo} widths={[640, 960, 1280, 1920]} sizes="(min-width: 64rem) 67vw, max(100vw, 420px)" class="absolute inset-0" />
+      </div>
+    </section>
+
+    <section id="bedrooms" class="section bg-light-sand">
+      <div class="flex items-end justify-between" data-reveal>
+        <h2 class="type-h2 max-w-[320px] text-brown lg:max-w-[760px]">{bedrooms.title}</h2>
+        <div class="hidden lg:block"><SliderButtons for="rooms" previous={words.previousRoom} next={words.nextRoom} /></div>
+      </div>
+      <Slider id="rooms" label={words.bedrooms} class="mt-8 lg:mt-12">
+        {bedrooms.rooms.map(({ photo: { file, alt }, ...room }) => <RoomCard {...room} photo={photo(file)} alt={alt} />)}
+      </Slider>
+    </section>
+
+    <section class="section on-dark bg-brown lg:pb-28 min-[120rem]:pb-34" style="--row-line: var(--color-line-dark)">
+      <h2 class="type-h2 text-white" data-reveal>{extras.title}</h2>
+      <ul class="rows mt-10 lg:mt-14">
+        {extras.list.map(({ name, photo: { file, alt }, ...extra }) => <ExtraRow title={name} {...extra} photo={photo(file)} alt={alt} />)}
+      </ul>
+    </section>
+
+    <section id="photos" class="section flex flex-col gap-7 lg:gap-12">
+      <h2 class="type-h2 text-brown lg:mr-40" data-reveal>{photos.title}</h2>
+      <div class="photos" data-reveal>
+        <div>
+          <Photo photo={living} sizes="(min-width: 64rem) 25vw, 45vw" class="order-2 lg:order-none lg:grow-[480]" />
+          <Photo photo={garden} sizes="25vw" class="hidden lg:block lg:grow-[232]" />
+        </div>
+        <div>
+          <Photo photo={pool} sizes="(min-width: 64rem) 47vw, calc(100vw - 48px)" class="order-1 lg:order-none col-span-2 h-[230px] lg:h-auto lg:grow-[440]" />
+          <div class="pair">
+            <Photo photo={bath} sizes="(min-width: 64rem) 28vw, 80vw" class="order-4 lg:order-none lg:grow" />
+            <Photo photo={soap} sizes="28vw" class="hidden lg:block lg:grow" />
+          </div>
+        </div>
+        <div>
+          <Photo photo={stairs} sizes="(min-width: 64rem) 25vw, 45vw" class="order-3 lg:order-none lg:grow-[304]" />
+          <Photo photo={terrace} sizes="(min-width: 64rem) 25vw, 45vw" class="order-5 lg:order-none lg:grow-[408]" />
+        </div>
+      </div>
+      <p class="all"><Link href="/gallery">{words.allPhotos.replace('{n}', String(photos.photos.length))}</Link></p>
+    </section>
+
+    <section id="rates" class="section grid gap-8 bg-light-sand lg:grid-cols-[minmax(0,400px)_58%] lg:grid-rows-[auto_1fr_auto] lg:justify-between lg:gap-y-0" style="--row-line: var(--color-brown)">
+      <h2 class="type-h2 text-brown">{rates.title}</h2>
+      <ul class="rows lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {
+          rates.seasons.map(({ name, when, price, nights }) => (
+            <RateRow season={name} when={when} price={rupiah(price)} terms={[words.perNight, nights > 1 && words.nightsOrMore.replace('{n}', String(nights))].filter(Boolean).join('  ·  ')} />
+          ))
+        }
+      </ul>
+      <ul class="flex flex-col gap-3 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:gap-4">{rates.included.map((item) => <IncludedRow>{item}</IncludedRow>)}</ul>
+      <div class="flex flex-col gap-4 lg:col-start-2 lg:flex-row lg:items-center lg:justify-between lg:pt-7">
+        <p class="type-body-l" data-booking-stay={JSON.stringify(seasons)} aria-live="polite">{stayText(seasons, arrive, leave)}</p>
+        <Button size="medium" class="shrink-0" {...ask}>{words.askTheseDates}</Button>
+      </div>
+    </section>
+
+    <section class="section flex flex-col gap-7 lg:flex-row-reverse lg:items-center lg:justify-between">
+      <div class="flex flex-col gap-7 lg:w-[59%] lg:gap-9" data-reveal>
+        <Rating>{words.rating.replace('{rating}', review.rating.toFixed(1)).replace('{count}', String(review.count))}</Rating>
+        <figure class="flex flex-col gap-7 lg:gap-9">
+          <blockquote class="type-lead text-brown">“{review.quote}”</blockquote>
+          <figcaption class="flex flex-col items-start gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <span class="type-body-l">{review.guest}</span>
+            <Link href={review.link} {...outside}>{words.moreReviews}</Link>
+          </figcaption>
+        </figure>
+      </div>
+      <Photo photo={review.photo} sizes="(min-width: 64rem) 50vw, 540px" class="h-[360px] lg:aspect-[436/520] lg:h-auto lg:w-[32.4%]" />
+    </section>
+
+    <section id="location" class="section grid gap-7 pt-0 lg:grid-cols-[31%_64%] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-y-8 lg:pt-0">
+      <div class="flex flex-col gap-7 lg:gap-8">
+        <h2 class="type-h2 text-brown">{location.title}</h2>
+        <p class="type-body-l">{location.text}</p>
+      </div>
+      <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1"><Map name={villa.name} place={`${location.pin.latitude},${location.pin.longitude}`} /></div>
+      <div class="flex flex-col items-start gap-7 lg:gap-8">
+        <dl class="rows w-full">{location.distances.map((row) => <DistanceRow {...row} />)}</dl>
+        <Link href={location.maps} {...outside}>{words.openMaps}</Link>
+      </div>
+    </section>
+
+    <section id="questions" class="section flex flex-col gap-7 bg-light-sand lg:flex-row lg:justify-between lg:pt-28 min-[120rem]:pt-34" style="--row-line: var(--color-brown)">
+      <h2 class="type-h2 text-brown">{questions.title}</h2>
+      <div class="rows lg:w-[64%]">{questions.list.map((row, i) => <QuestionRow {...row} open={i === 0} />)}</div>
+    </section>
+
+    <section id="dates" class="relative lg:flex lg:min-h-[780px] lg:items-center lg:justify-end lg:px-[var(--edge)] lg:pt-10 lg:pb-[82px] min-[120rem]:min-h-[960px] min-[120rem]:pb-10">
+      <Photo photo={ending.photo} widths={[640, 960, 1440, 1920]} sizes="max(100vw, 450px)" class="h-[300px] lg:absolute lg:inset-0 lg:h-full" />
+      <div class="relative flex flex-col gap-6 bg-white px-6 pt-12 pb-16 lg:w-[560px] lg:gap-7 lg:p-11" data-reveal>
+        <h2 class="type-h2 text-brown">{ending.title}</h2>
+        <WhatsAppMessage message={text} note={words.ready} />
+        <Button {...ask}>{words.send}</Button>
+        <p class="text-mute">{ending.note}</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    name={contact.shortName}
+    address={[location.street, `${location.area} ${location.postcode}`]}
+    groups={[
+      { title: words.look, links: [to('house'), to('bedrooms'), to('photos')] },
+      { title: words.plan, links: [to('rates'), to('location'), to('questions')] },
+      {
+        title: words.talk,
+        links: [
+          { label: contact.whatsapp, href: `tel:${contact.whatsapp.replaceAll(' ', '')}` },
+          { label: contact.email, href: `mailto:${contact.email}` },
+          ...(contact.instagram ? [{ label: 'Instagram', href: contact.instagram }] : []),
+        ],
+      },
+    ]}
+    legal={[
+      { label: words.houseRules, href: '/house-rules' },
+      { label: words.privacy, href: '/privacy' },
+    ]}
+    copyright={`© ${new Date().getFullYear()} ${contact.name}`}
+  />
+</Base>
+
+<style>
+  /* Phones: two columns, without the garden and the soap. From 1024 px: three columns with their own heights. */
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    & > div,
+    & .pair {
+      display: contents;
+    }
+    & :global(picture) {
+      min-width: 0;
+      height: 210px;
+    }
+    & :global(picture.col-span-2) {
+      height: 230px;
+    }
+  }
+  .section {
+    position: relative;
+  }
+  @media (min-width: 64rem) {
+    .photos {
+      grid-template-columns: 1fr calc(50% - 8px) 1fr;
+      gap: 16px;
+      aspect-ratio: 1344 / 728;
+      & > div {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+        min-height: 0;
+      }
+      & .pair {
+        display: flex;
+        flex: 272 1 0;
+        gap: 16px;
+        min-height: 0;
+      }
+      & :global(picture),
+      & :global(picture.col-span-2) {
+        flex-basis: 0;
+        height: auto;
+        min-height: 0;
+      }
+    }
+    /* On the line of the title. */
+    .all {
+      position: absolute;
+      top: 166px;
+      right: var(--edge);
+    }
+  }
+  @media (min-width: 120rem) {
+    .all {
+      top: 190px;
+    }
+  }
+</style>

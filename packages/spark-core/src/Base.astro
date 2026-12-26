@@ -1,5 +1,7 @@
 ---
 // The page around every page of a client site: head, share tags and the script that fades parts in.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import './motion.css';
 
 interface Props {
@@ -8,8 +10,11 @@ interface Props {
   siteName: string;
   lang?: string;
   noindex?: boolean;
+  /** Square, for the browser tab and the home screen of a phone. */
+  icon?: ImageMetadata;
 }
-const { title, description, siteName, lang = 'en', noindex = false } = Astro.props;
+const { title, description, siteName, lang = 'en', noindex = false, icon } = Astro.props;
+const [small, touch] = icon ? await Promise.all([96, 180].map((size) => getImage({ src: icon, width: size, height: size, format: 'png' }))) : [];
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 
@@ -21,6 +26,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     <meta name="description" content={description} />
+    {small && <link rel="icon" type="image/png" sizes="96x96" href={small.src} />}
+    {touch && <link rel="apple-touch-icon" href={touch.src} />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />

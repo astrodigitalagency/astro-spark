@@ -1,5 +1,9 @@
 name: Villa Batu Senja
 shortName: Batu Senja
+logo: { file: logo.svg, withName: true }
+# NOTE: invented, check: the icon is the sun of the logo, the business has the name of the villa.
+icon: icon.png
+business: Villa Batu Senja
 whatsapp: +62 812 0000 0000
 email: halo@batusenja.example
 instagram: https://www.instagram.com/

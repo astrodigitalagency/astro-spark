@@ -49,6 +49,17 @@
     }
   }
 
+  /* The first photo of a page. It shows from the start, so nothing waits for it. */
+  .opening {
+    animation: opening 600ms var(--ease-calm);
+  }
+  @keyframes opening {
+    from {
+      opacity: 0.4;
+      scale: 1.03;
+    }
+  }
+
   /* Parts with data-reveal fade in when they scroll into view. Not in print: there all text must show.
      Only the script in Base.astro sets data-waiting, so without it nothing is hidden. */
   [data-reveal] {

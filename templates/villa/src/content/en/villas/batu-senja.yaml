@@ -1,5 +1,10 @@
 name: Villa Batu Senja
 
+# NOTE: invented, check: the times are not in the design.
+times:
+  arrive: '14:00'
+  leave: '11:00'
+
 booking:
   most: 8
   guests: 4

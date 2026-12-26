@@ -32,6 +32,13 @@ export const link = (title: string, extra: Extra = {}) => z.url({ protocol: /^ht
 /** A day that comes back every year, as MM-DD. */
 export const day = (title: string, extra: Extra = {}) => z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/).meta(about(title, 'day', extra));
 
+/** As 14:00 */
+export const time = (title: string, extra: Extra = {}) => z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).meta(about(title, 'time', extra));
+export const yesNo = (title: string, extra: Extra = {}) => z.boolean().meta(about(title, 'yesNo', extra));
+
+/** A logo or site icon: one file, no text beside it. */
+export const image = (title: string, endings: string[], extra: Extra = {}) => z.string().regex(new RegExp(`^[a-z0-9][a-z0-9/_-]*\\.(${endings.join('|')})$`)).meta({ ...about(title, 'image', extra), endings });
+
 /** `file` is the name in the photo store of the site, `alt` says what is on it. */
 export const photo = (title: string, shape: 'wide' | 'tall' | 'any', width: number, extra: Extra = {}) =>
   z

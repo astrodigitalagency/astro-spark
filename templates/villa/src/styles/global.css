@@ -92,6 +92,16 @@
 }
 
 @layer components {
+  /* A part of a page: space at the sides, above and below. */
+  .section {
+    padding: 80px var(--edge);
+    @media (min-width: 64rem) {
+      padding-block: 128px;
+    }
+    @media (min-width: 120rem) {
+      padding-block: 152px;
+    }
+  }
   /* A list with a thin line above, between and below the rows. */
   .rows {
     border-block: 1px solid var(--row-line, var(--color-line));
