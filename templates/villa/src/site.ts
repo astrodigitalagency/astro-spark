@@ -6,6 +6,9 @@ import { words } from './words';
 export const lang = 'en';
 export const outside = { target: '_blank', rel: 'noopener' };
 
+/** The address of a page or file of this site. A site can live in a folder of a domain: see `address` in astro.config.mjs. */
+export const path = (to: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + to;
+
 /** The content of one section. */
 export async function read<C extends Exclude<CollectionKey, 'villas'>>(section: C): Promise<CollectionEntry<C>['data']> {
   const entry = (await getEntry(section, lang)) as CollectionEntry<C> | undefined;
@@ -19,7 +22,8 @@ export const villas = async () => {
   if (!list.length) throw new Error(`No villa in src/content/${lang}/villas`);
   return list.sort((a, b) => a.id.localeCompare(b.id));
 };
-export const address = (villa: CollectionEntry<'villas'>) => `/${villa.id.split('/')[1]}/`;
+export const slug = (villa: CollectionEntry<'villas'>) => villa.id.split('/')[1];
+export const address = (villa: CollectionEntry<'villas'>) => path(`/${slug(villa)}/`);
 
 /** Without a villa: the first one. */
 export async function site(villa?: CollectionEntry<'villas'>) {
@@ -40,11 +44,11 @@ export async function site(villa?: CollectionEntry<'villas'>) {
     ask: { href: whatsappLink(contact.whatsapp, text), ...outside, 'data-booking-link': true },
     links: {
       house: { label: words.house, href: address(all[0]) },
-      experiences: { label: words.experiences, href: '/experiences/' },
-      gallery: { label: words.gallery, href: '/gallery/' },
-      rates: { label: words.rates, href: '/#rates' },
-      location: { label: words.location, href: '/location/' },
-      questions: { label: words.questions, href: '/#questions' },
+      experiences: { label: words.experiences, href: path('/experiences/') },
+      gallery: { label: words.gallery, href: path('/gallery/') },
+      rates: { label: words.rates, href: path('/#rates') },
+      location: { label: words.location, href: path('/location/') },
+      questions: { label: words.questions, href: path('/#questions') },
     },
   };
 }

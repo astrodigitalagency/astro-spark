@@ -2,6 +2,7 @@
 // FigCraft "Villa/Header" and "Villa/Phone menu": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
 import type { ComponentProps } from 'astro/types';
 import Button from './Button.astro';
+import { path } from '../site';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -27,7 +28,7 @@ const { label: ask, ...askLink } = button;
       {links.map(({ label, href }) => <li><a class="quiet" href={href} aria-current={label === current ? 'page' : undefined}>{label}</a></li>)}
     </ul>
   </nav>
-  <a class="logo" href="/"><Logo name={name} logo={logo} /></a>
+  <a class="logo" href={path('/')}><Logo name={name} logo={logo} /></a>
   <div class="hidden items-center justify-end gap-6 text-brown lg:flex">
     {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
     <Button size="small" {...askLink}>{ask}</Button>

@@ -5,3 +5,4 @@ dist/
 .env*
 # Browser comments of the owner: this repo is public.
 .feedback/
+.wrangler/

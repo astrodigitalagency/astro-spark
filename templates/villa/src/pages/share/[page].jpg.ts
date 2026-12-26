@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
 import { photoPath } from '../../photos';
-import { address, read, villas } from '../../site';
+import { read, slug, villas } from '../../site';
 import { words } from '../../words';
 
 const WIDTH = 1200;
@@ -26,7 +26,7 @@ export async function getStaticPaths() {
     page('gallery', { title: gallery.title, file: gallery.groups[0].photos[0].file }),
     page('location', { title: location.headline, file: location.photo.file }),
     page('privacy', { title: words.privacy, file: top.photo.file }),
-    ...(await villas()).map((villa) => page(address(villa).slice(1, -1), { title: villa.data.page.headline, file: villa.data.page.photo.file })),
+    ...(await villas()).map((villa) => page(slug(villa), { title: villa.data.page.headline, file: villa.data.page.photo.file })),
   ];
 }
 

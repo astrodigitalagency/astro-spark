@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import { business } from '../business';
 import { photo } from '../photos';
 import { rupiah, stayText } from '../rates';
-import { outside, read, site } from '../site';
+import { outside, path, read, site } from '../site';
 import { inWords, words } from '../words';
 import Booking from '../components/Booking.astro';
 import Button from '../components/Button.astro';
@@ -39,7 +39,7 @@ const extras = experiences.list.filter(({ home }) => home).sort((a, b) => a.home
 const { arrive, leave } = stay;
 const seasons = rates.seasons.map(({ name, periods, price, nights }) => ({ name, periods, price, nights }));
 
-const home = new URL('/', Astro.site).href;
+const home = new URL(path('/'), Astro.site).href;
 const pictures = await Promise.all([top.photo, house.photo, pool].map(async ({ file }) => new URL((await getImage({ src: photo(file), width: 1200, format: 'jpeg' })).src, home).href));
 ---
 

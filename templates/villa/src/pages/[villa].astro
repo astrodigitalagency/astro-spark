@@ -11,10 +11,10 @@ import Site from '../components/Site.astro';
 import SpaceRow from '../components/SpaceRow.astro';
 import Top from '../components/Top.astro';
 import { fill } from '../photos';
-import { address, read, site, villas } from '../site';
+import { address, read, site, slug, villas } from '../site';
 import { words } from '../words';
 
-export const getStaticPaths = async () => (await villas()).map((villa) => ({ params: { villa: address(villa).slice(1, -1) }, props: { villa } }));
+export const getStaticPaths = async () => (await villas()).map((villa) => ({ params: { villa: slug(villa) }, props: { villa } }));
 
 const { villa } = Astro.props;
 const { page, bedrooms, living, pool, inside, times, name } = villa.data;

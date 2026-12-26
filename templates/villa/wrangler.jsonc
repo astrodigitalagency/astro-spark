@@ -1,0 +1,10 @@
+// The demo of this template on Cloudflare. Build first: the upload is dist/, with the site in its folder.
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler.schema.json",
+  "name": "spark-villa-design",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "spark.astrodigital.agency", "custom_domain": true }]
+}
