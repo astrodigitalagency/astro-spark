@@ -3,11 +3,13 @@ import { mkdir, readdir, rename, writeFile } from 'node:fs/promises';
 import sitemap from '@astrojs/sitemap';
 
 /** Only what the site uses: its own files, and Google's map after a tap. Styles in the page itself are allowed, scripts are not. */
-const POLICY = [
+/** @param {boolean} analytics Google Analytics, from https://developers.google.com/tag-platform/security/guides/csp */
+const policy = (analytics) => [
   "default-src 'self'",
-  "script-src 'self'",
+  `script-src 'self'${analytics ? ' https://*.googletagmanager.com' : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data:${analytics ? ' https://*.google-analytics.com https://*.googletagmanager.com' : ''}`,
+  ...(analytics ? ["connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"] : []),
   "frame-src https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -20,9 +22,10 @@ const POLICY = [
  * no-transform keeps Cloudflare from adding its own visitor counter to the pages: nothing counts visitors before they say yes.
  * @param {boolean} hidden
  * @param {string} folder '' at the root of a domain, else like '/villa-design'
+ * @param {boolean} analytics
  */
-export const headers = (hidden, folder) => `/*
-  Content-Security-Policy: ${POLICY}
+export const headers = (hidden, folder, analytics) => `/*
+  Content-Security-Policy: ${policy(analytics)}
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -45,21 +48,27 @@ ${folder}/_astro/*
 /**
  * @param {object} options
  * @param {string} options.address Where the site is live: a domain, or a folder of a domain. In dev it is always at the root.
- * @param {boolean} [options.hidden] Keeps the whole site out of search engines: for a demo address.
+ * @param {{ name: string; title: string; description: string; headline: string }} [options.demo] For our own demo only: a shared link shows these texts instead of those of the sample, and the whole site stays out of search engines. A client site has none.
+ * @param {string} [options.analytics] The number of Google Analytics, G-... Without it there is no cookie notice.
  * @param {Record<string, string>} [options.review] Pages for building and review only, address: file. Never in a finished build.
  * @returns {import('astro').AstroIntegration[]}
  */
-export default function spark({ address, hidden = false, review = {} }) {
+export default function spark({ address, demo, analytics, review = {} }) {
   const { origin, pathname } = new URL(address);
   const folder = pathname.replace(/\/$/, '');
   return [
-    sitemap(),
+    sitemap({ filter: (page) => !page.endsWith('/paused/') }),
     {
       name: 'spark-core',
       hooks: {
         'astro:config:setup': ({ command, injectRoute, updateConfig }) => {
           // Small scripts as files, never inside the page: the policy above refuses those.
-          updateConfig({ site: origin, base: command === 'build' ? folder || '/' : '/', build: { inlineStylesheets: 'always' }, vite: { build: { assetsInlineLimit: 0 } } });
+          updateConfig({
+            site: origin,
+            base: command === 'build' ? folder || '/' : '/',
+            build: { inlineStylesheets: 'always' },
+            vite: { build: { assetsInlineLimit: 0 }, define: { 'import.meta.env.DEMO': JSON.stringify(demo ?? null), 'import.meta.env.ANALYTICS': JSON.stringify(analytics ?? '') } },
+          });
           if (command === 'dev') for (const [pattern, entrypoint] of Object.entries(review)) injectRoute({ pattern, entrypoint });
         },
         'astro:build:done': async ({ dir }) => {
@@ -70,7 +79,7 @@ export default function spark({ address, hidden = false, review = {} }) {
             await mkdir(inside, { recursive: true });
             for (const file of files) await rename(new URL(file, dir), new URL(file, inside));
           }
-          await writeFile(new URL('_headers', dir), headers(hidden, folder));
+          await writeFile(new URL('_headers', dir), headers(!!demo, folder, !!analytics));
           await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${origin}${folder}/sitemap-index.xml\n`);
         },
       },

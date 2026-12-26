@@ -11,6 +11,7 @@ import { message } from '../booking';
 import Booking from '../components/Booking.astro';
 import Button from '../components/Button.astro';
 import Choice from '../components/Choice.astro';
+import CookieNotice from '../components/CookieNotice.astro';
 import Dates from '../components/Dates.astro';
 import DistanceRow from '../components/DistanceRow.astro';
 import Experience from '../components/Experience.astro';
@@ -72,6 +73,7 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
             <Button href="#" class={state}>Ask on WhatsApp</Button>
             <Button href="#" class={state} size="medium">Ask for these dates</Button>
             <Button href="#" class={state} size="small">Ask for your dates</Button>
+            <Button href="#" class={state} size="small" outline>No, thanks</Button>
             <Link href="#" class={state}>See the house</Link>
             <Choice value="4 guests" class={state} />
           </div>
@@ -189,6 +191,11 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
     <section>
       <h2>Villa/Photo viewer (tap the photo)</h2>
       <a href={photo('front.jpg').src} data-photo={`${photo('front.jpg').src} ${photo('front.jpg').width}w`} data-shape={photo('front.jpg').width / photo('front.jpg').height} class="block max-w-[420px]"><img src={photo('front.jpg').src} width={photo('front.jpg').width} height={photo('front.jpg').height} alt="The front of the house at sunset" /></a>
+    </section>
+
+    <section class="bg-light-sand">
+      <h2>Villa/Cookie notice (<a href="/paused/" class="underline">and the pause page</a>)</h2>
+      <CookieNotice id="G-0" still />
     </section>
 
     <section>

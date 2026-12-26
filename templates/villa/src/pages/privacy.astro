@@ -1,6 +1,7 @@
 ---
 // FigCraft: "Villa Privacy · Mobile", "· Desktop" and "· Large desktop". The text: src/privacy.ts
-// "Change my cookie choice" comes together with the cookie notice.
+// "Change my cookie choice" is only there on a site with Google Analytics.
+import Button from '../components/Button.astro';
 import IncludedRow from '../components/IncludedRow.astro';
 import Menu from '../components/Menu.astro';
 import Site from '../components/Site.astro';
@@ -32,6 +33,7 @@ const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UT
             </section>
           ))
         }
+        {import.meta.env.ANALYTICS && <Button type="button" size="small" outline class="self-start" data-cookie-choice>{words.cookies.change}</Button>}
       </div>
     </div>
   </main>

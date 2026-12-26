@@ -8,6 +8,7 @@ import '../styles/global.css';
 import { photo } from '../photos';
 import { lang, path, site } from '../site';
 import { words } from '../words';
+import CookieNotice from './CookieNotice.astro';
 import Footer from './Footer.astro';
 
 interface Props {
@@ -24,6 +25,7 @@ interface Props {
   villa?: CollectionEntry<'villas'>;
 }
 const { title, description, share, name = title, color = '#ffffff', noindex, villa } = Astro.props;
+const demo = import.meta.env.DEMO;
 const { contact, links, villa: { location } } = await site(villa);
 const url = (to: string) => new URL(to, Astro.site).href;
 const {
@@ -38,7 +40,8 @@ const {
 ---
 
 <Base title={title} description={description} siteName={contact.name} lang={lang} icon={photo(contact.icon)} color={color} fonts={[serif, sans]} noindex={noindex}
-  share={share && { src: path(`/share/${share.page}.jpg`), alt: share.alt }} business={business || undefined}>
+  share={demo ? { src: path('/share/demo.jpg'), alt: demo.headline.replace('\n', ' ') } : share && { src: path(`/share/${share.page}.jpg`), alt: share.alt }}
+  shared={demo ?? undefined} business={business || undefined}>
   <slot />
   <Footer
     name={contact.shortName}
@@ -58,4 +61,5 @@ const {
     legal={[{ label: words.privacy, href: path('/privacy/') }]}
     copyright={`© ${new Date().getFullYear()} ${contact.name}`}
   />
+  {import.meta.env.ANALYTICS && <CookieNotice id={import.meta.env.ANALYTICS} />}
 </Base>

@@ -19,7 +19,10 @@ interface Props {
 
 export async function getStaticPaths() {
   const [top, experiences, gallery, location] = await Promise.all([read('top'), read('experiences'), read('gallery'), read('location')]);
+  const { DEMO } = import.meta.env;
   const page = (page: string, props: Props) => ({ params: { page }, props });
+  // On our own demo every page is shared with the same picture.
+  if (DEMO) return [page('demo', { title: DEMO.headline, file: top.photo.file, sky: true })];
   return [
     page('home', { title: top.headline, file: top.photo.file, sky: true }),
     page('experiences', { title: experiences.headline, file: experiences.list[0].photo.file }),

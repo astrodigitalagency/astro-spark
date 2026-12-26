@@ -2,11 +2,17 @@
   "name": "spark-core",
   "version": "0.1.0",
   "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "exports": {
     "./Base.astro": "./src/Base.astro",
     "./motion.css": "./src/motion.css",
     "./fields": "./src/fields.ts",
-    "./integration": "./src/integration.js"
+    "./analytics": "./src/analytics.ts",
+    "./gate": "./src/gate.js",
+    "./integration": "./src/integration.js",
+    "./worker": "./src/worker.js"
   },
   "peerDependencies": {
     "astro": "^7.5.3"

@@ -5,16 +5,18 @@ import Icon from './Icon.astro';
 
 interface Props extends HTMLAttributes<'a'> {
   size?: 'large' | 'medium' | 'small';
+  /** Only for Small: a line around it, no colour. */
+  outline?: boolean;
   /** A real button instead of a link. */
   type?: 'button';
   /** The name of an icon, or false for none. */
   icon?: string | false;
 }
-const { size = 'large', type, icon = size === 'small' ? false : 'whatsapp', class: className, ...rest } = Astro.props;
+const { size = 'large', outline = false, type, icon = size === 'small' ? false : 'whatsapp', class: className, ...rest } = Astro.props;
 const Tag = type ? 'button' : 'a';
 ---
 
-<Tag class:list={['button type-label', size, className]} type={type} {...rest}>{icon && <Icon name={icon} />}<slot /></Tag>
+<Tag class:list={['button type-label', size, { outline }, className]} type={type} {...rest}>{icon && <Icon name={icon} />}<slot /></Tag>
 
 <style>
   .button {
@@ -57,7 +59,24 @@ const Tag = type ? 'button' : 'a';
       background: var(--color-ink);
     }
   }
-  .button:is(:active, .is-pressed) {
+  .outline {
+    background: none;
+    box-shadow: inset 0 0 0 1px currentColor;
+    color: var(--color-brown);
+  }
+  .outline.is-hover {
+    background: var(--color-light-sand);
+  }
+  @media (hover: hover) {
+    .outline:hover {
+      background: var(--color-light-sand);
+    }
+  }
+  .outline:is(:active, .is-pressed) {
+    background: var(--color-line);
+    scale: 0.98;
+  }
+  .button:not(.outline):is(:active, .is-pressed) {
     background: var(--color-line-dark);
     scale: 0.98;
   }

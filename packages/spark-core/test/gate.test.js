@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { gate } from '../src/gate.js';
+
+const next = async (request) => new Response(new URL(request.url).pathname, { headers: { ETag: '1', 'X-Robots-Tag': 'noindex' } });
+const store = (value) => ({ get: async () => value });
+const env = { SITE: 'villa', FOLDER: '/villa' };
+
+test('http goes to https, with the same page', async () => {
+  const answer = await gate(new Request('http://a.example/villa/gallery/?a=1'), env, next);
+  assert.equal(answer.status, 301);
+  assert.equal(answer.headers.get('Location'), 'https://a.example/villa/gallery/?a=1');
+});
+
+test('a site that is not paused, has no store, or whose store is down stays up', async () => {
+  for (const PAUSED of [undefined, store(null), { get: async () => Promise.reject(new Error('down')) }]) {
+    const answer = await gate(new Request('https://a.example/villa/'), { ...env, PAUSED }, next);
+    assert.equal(answer.status, 200);
+    assert.equal(await answer.text(), '/villa/');
+  }
+});
+
+test('a paused site shows the pause page on every address, and is not kept by browsers', async () => {
+  const answer = await gate(new Request('https://a.example/villa/gallery/'), { ...env, PAUSED: store('yes') }, next);
+  assert.equal(answer.status, 503);
+  assert.equal(await answer.text(), '/villa/paused/');
+  assert.equal(answer.headers.get('Cache-Control'), 'no-store');
+  assert.equal(answer.headers.get('X-Robots-Tag'), 'noindex');
+});

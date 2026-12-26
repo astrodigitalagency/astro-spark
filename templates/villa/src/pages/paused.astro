@@ -1,0 +1,27 @@
+---
+// What visitors see while the site is switched off: spark-core/gate shows it in place of every page.
+// FigCraft: "Villa Pause page · Mobile", "· Desktop" and "· Large desktop".
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import Button from '../components/Button.astro';
+import Logo from '../components/Logo.astro';
+import { photo } from '../photos';
+import { lang, outside, read } from '../site';
+import { words } from '../words';
+
+const contact = await read('contact');
+const digits = contact.whatsapp.replace(/\D/g, '');
+const { title, text, button } = words.paused;
+---
+
+<Base title={contact.name} description={text.replace('\n', ' ')} siteName={contact.name} lang={lang} icon={photo(contact.icon)} color="#ede6da" noindex>
+  <main class="flex min-h-dvh flex-col items-center bg-light-sand px-(--edge) pt-6 pb-8 text-center lg:pt-10 lg:pb-12">
+    <Logo name={contact.shortName} logo={contact.logo} />
+    <div class="flex flex-1 flex-col items-center justify-center gap-6 self-stretch py-10 lg:gap-8">
+      <h1 class="type-display type-display-l max-w-[640px] text-brown min-[120rem]:max-w-[820px]">{title}</h1>
+      <p class="type-body-l max-w-[460px] lg:whitespace-pre-line">{text}</p>
+      <Button href={`https://wa.me/${digits}`} size="medium" class="self-stretch lg:self-center" {...outside}>{button}</Button>
+    </div>
+    <a class="type-body-l text-brown" href={`tel:+${digits}`}>{contact.whatsapp}</a>
+  </main>
+</Base>

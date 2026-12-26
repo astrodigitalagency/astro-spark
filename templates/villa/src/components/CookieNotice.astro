@@ -1,0 +1,96 @@
+---
+// FigCraft "Villa/Cookie notice". Only on sites with Google Analytics, which starts after a yes: spark-core/analytics.
+// A button with data-cookie-choice (Privacy page) opens the notice again.
+import { path } from '../site';
+import { words } from '../words';
+import Button from './Button.astro';
+import Link from './Link.astro';
+
+interface Props {
+  /** The number of Google Analytics. */
+  id: string;
+  /** For /kit: stands in the page, always open. */
+  still?: boolean;
+}
+const { id, still = false } = Astro.props;
+const { cookies, privacy } = words;
+---
+
+<section class:list={['notice', { still }]} aria-labelledby="cookie-title" tabindex="-1" data-cookie-notice={still ? undefined : id} data-host={Astro.site?.hostname} hidden={!still}>
+  <div class="flex flex-col gap-3">
+    <h2 id="cookie-title" class="type-h3 text-brown">{cookies.title}</h2>
+    <p class="type-body-l">{cookies.text}</p>
+  </div>
+  <div class="grid grid-cols-2 gap-3">
+    <Button type="button" size="small" class="px-3!" data-choice="yes">{cookies.yes}</Button>
+    <Button type="button" size="small" outline class="px-3!" data-choice="no">{cookies.no}</Button>
+  </div>
+  <p class="flex"><Link href={path('/privacy/')}>{privacy}</Link></p>
+</section>
+
+<style>
+  .notice {
+    position: fixed;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: min(412px, 100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    outline: none;
+    &[hidden] {
+      display: none;
+    }
+    &.still {
+      position: static;
+    }
+    @media (min-width: 64rem) {
+      right: 24px;
+      bottom: 24px;
+      padding: 32px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 400ms var(--ease-calm);
+      @starting-style {
+        opacity: 0;
+      }
+    }
+    @media print {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { answer, choose, start, type Answer } from 'spark-core/analytics';
+
+  const notice = document.querySelector<HTMLElement>('[data-cookie-notice]');
+  if (notice) {
+    const id = notice.dataset.cookieNotice!;
+    const host = notice.dataset.host!;
+    let opener: HTMLElement | undefined;
+    if (answer() === 'yes') start(id, host);
+    else if (!answer()) notice.hidden = false;
+
+    for (const button of notice.querySelectorAll<HTMLElement>('[data-choice]')) {
+      button.addEventListener('click', () => {
+        choose(id, host, button.dataset.choice as Answer);
+        notice.hidden = true;
+        opener?.focus();
+      });
+    }
+    for (const button of document.querySelectorAll<HTMLElement>('[data-cookie-choice]')) {
+      button.addEventListener('click', () => {
+        opener = button;
+        notice.hidden = false;
+        notice.focus();
+      });
+    }
+  }
+</script>

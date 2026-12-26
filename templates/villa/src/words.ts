@@ -35,6 +35,18 @@ export const words = {
   updated: 'Last updated {date}',
   inShort: 'In short',
   notFound: 'Page not found',
+  paused: {
+    title: 'This website is taking a short break.',
+    text: 'It is temporarily unavailable and will be back soon.\nYou can still reach us on WhatsApp.',
+    button: 'Send us a message',
+  },
+  cookies: {
+    title: 'Can we count your visit?',
+    text: 'Google Analytics shows us which pages people use. It saves cookies, so it only starts if you say yes.',
+    yes: 'That’s fine',
+    no: 'No, thanks',
+    change: 'Change my cookie choice',
+  },
   back: 'Back to the villa',
   seePhotos: 'See the photos',
   findWay: 'Find the way',
