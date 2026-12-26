@@ -9,7 +9,6 @@ export const words = {
   look: 'Look',
   plan: 'Plan',
   talk: 'Talk',
-  houseRules: 'House rules',
   privacy: 'Privacy',
   askDates: 'Ask for your dates',
   askTheseDates: 'Ask for these dates',
