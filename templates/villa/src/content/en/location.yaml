@@ -1,0 +1,7 @@
+title: Kedungu, ten minutes from the sea on foot
+text: Surfers at the beach, farmers in the fields, one good coffee place in between.
+distances:
+  - { place: Kedungu beach, distance: 10 min walk }
+  - { place: Tanah Lot temple, distance: 15 min drive }
+  - { place: Canggu, distance: 35 min drive }
+  - { place: Bali airport, distance: 75 min drive }

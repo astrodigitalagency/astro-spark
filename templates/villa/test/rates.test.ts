@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { everyDayOnce, rupiah, stayPrice } from '../src/rates.ts';
+
+const low = { price: 4_900_000, periods: [{ from: '01-06', to: '06-30' }, { from: '09-01', to: '12-17' }] };
+const high = { price: 6_500_000, periods: [{ from: '07-01', to: '08-31' }] };
+const holidays = { price: 8_900_000, periods: [{ from: '12-18', to: '01-05' }] };
+const all = [low, high, holidays];
+
+test('the stay of the design', () => assert.equal(rupiah(stayPrice(all, '2027-03-12', '2027-03-16')), 'Rp 19.600.000'));
+
+test('a stay over two seasons pays each night at its own price', () => {
+  assert.equal(stayPrice(all, '2027-06-29', '2027-07-02'), 2 * low.price + high.price);
+  assert.equal(stayPrice(all, '2027-12-30', '2028-01-07'), 7 * holidays.price + low.price);
+});
+
+test('seasons cover every day once', () => {
+  assert.equal(everyDayOnce(all), true);
+  assert.equal(everyDayOnce([low, high]), false);
+  assert.equal(everyDayOnce([...all, high]), false);
+});

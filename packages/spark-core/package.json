@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./Base.astro": "./src/Base.astro",
-    "./motion.css": "./src/motion.css"
+    "./motion.css": "./src/motion.css",
+    "./fields": "./src/fields.ts"
   },
   "peerDependencies": {
     "astro": "^7.5.3"

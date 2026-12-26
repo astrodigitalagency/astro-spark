@@ -1,0 +1,12 @@
+title: The house
+facts:
+  - { label: Guests, value: '8' }
+  - { label: Bedrooms, value: '4' }
+  - { label: Bathrooms, value: '4, one outdoors' }
+  - { label: Pool, value: 14 metres }
+  - { label: Garden, value: '1,200 m²' }
+  - { label: Kitchen, value: 'Full, with a cook on request' }
+  - { label: Wifi, value: 100 Mbps }
+photo:
+  file: pool-day.jpg
+  alt: The pool and the open living room by day, with palm trees around them

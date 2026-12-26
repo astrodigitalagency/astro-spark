@@ -1,0 +1,22 @@
+title: One price for the whole house
+included:
+  - Cleaning and fresh towels every day
+  - Pool, garden and night security
+  - Airport pickup from 4 nights
+  - Tax and service
+seasons:
+  - name: Low season
+    when: January to June, September to mid-December
+    periods: [{ from: 01-06, to: 06-30 }, { from: 09-01, to: 12-17 }]
+    price: 4900000
+    nights: 2
+  - name: High season
+    when: July and August
+    periods: [{ from: 07-01, to: 08-31 }]
+    price: 6500000
+    nights: 3
+  - name: Holidays
+    when: 18 December to 5 January
+    periods: [{ from: 12-18, to: 01-05 }]
+    price: 8900000
+    nights: 5

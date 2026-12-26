@@ -1,0 +1,84 @@
+---
+// For /fields only: one level of a content schema (as JSON schema) with the sample content.
+import { Image } from 'astro:assets';
+import { photo } from '../photos';
+import { rupiah } from '../rates';
+
+interface Field {
+  title?: string;
+  description?: string;
+  kind?: string;
+  shape?: string;
+  width?: number;
+  minLength?: number;
+  maxLength?: number;
+  minimum?: number;
+  maximum?: number;
+  minItems?: number;
+  maxItems?: number;
+  items?: Field;
+  properties?: Record<string, Field>;
+  required?: string[];
+}
+interface Props {
+  fields: Record<string, Field>;
+  values: Record<string, any>;
+  required?: string[];
+}
+const { fields, values, required = [] } = Astro.props;
+
+function limits({ kind, shape, width, minLength = 1, maxLength, minimum, maximum, minItems, maxItems }: Field) {
+  if (kind === 'photo') return `${shape === 'any' ? 'any shape' : shape}, ${width} px wide or more`;
+  if (kind === 'list') return `${minItems} to ${maxItems}`;
+  if (kind === 'day') return 'day and month';
+  if (maxLength) return minLength > 1 ? `${minLength} to ${maxLength} characters` : `up to ${maxLength} characters`;
+  if (kind === 'number') return `${minimum} to ${maximum}`;
+  return kind;
+}
+---
+
+<dl class="rows">
+  {
+    Object.entries(fields).map(([name, field]) => {
+      const value = values?.[name];
+      return (
+        <div class="py-3">
+          <dt class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <span class="font-semibold">{field.title}{!required.includes(name) && ' (may be empty)'}</span>
+            {field.kind !== 'group' && <span class="type-caption text-mute">{limits(field)}</span>}
+          </dt>
+          {field.description && <dd class="type-caption text-mute">{field.description}</dd>}
+          <dd class="mt-1">
+            {field.kind === 'photo' ? (
+              <span class="flex items-center gap-3">
+                <Image src={photo(value.file)} alt="" width={96} height={64} fit="cover" />
+                {value.alt}
+              </span>
+            ) : field.kind === 'list' && field.items?.properties && field.items.kind !== 'photo' ? (
+              value.map((item: Record<string, unknown>, i: number) => (
+                <details class="border-l-2 border-line pl-3" open={i === 0}>
+                  <summary class="cursor-pointer py-2">{field.items!.title} {i + 1}</summary>
+                  <Astro.self fields={field.items!.properties!} values={item} required={field.items!.required} />
+                </details>
+              ))
+            ) : field.kind === 'list' && field.items?.kind === 'photo' ? (
+              <span class="flex flex-wrap gap-2">
+                {value.map((item: { file: string; alt: string }) => <Image src={photo(item.file)} alt={item.alt} width={96} height={64} fit="cover" />)}
+              </span>
+            ) : field.kind === 'list' ? (
+              value.join('  ·  ')
+            ) : field.properties ? (
+              <div class="border-l-2 border-line pl-3">
+                <Astro.self fields={field.properties} values={value} required={field.required} />
+              </div>
+            ) : field.kind === 'rupiah' ? (
+              rupiah(value)
+            ) : (
+              <span class="break-words">{value}</span>
+            )}
+          </dd>
+        </div>
+      );
+    })
+  }
+</dl>
