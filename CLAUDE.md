@@ -20,6 +20,6 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
 - `demo` in `astro.config.mjs` is only for our own demo: shared links advertise Spark, and search engines stay out. A client site has no `demo`.
 - `analytics` in `astro.config.mjs`: the number of Google Analytics. With it the cookie notice shows and the headers let Google in; without it there is neither.
 - `gate.js` in `spark-core` runs in front of every page: http to https, and the pause page (`/paused/`) when the store `PAUSED` has the name of the site (`SITE`). No store: never paused.
-- Demo: Cloudflare Worker, `templates/villa/wrangler.jsonc`. In that folder: `pnpm build`, then `npx wrangler deploy`. Only with the owner's OK. Another demo beside it is a Worker of its own with a route for its folder: this one replaces everything it uploaded before.
+- Demo: Cloudflare Pages project `spark-demos`, settings in `templates/villa/wrangler.jsonc`. In that folder: `pnpm build`, then `npx wrangler pages deploy --branch main`. Only with the owner's OK. An upload replaces everything on the address, and a domain belongs to one Pages project: before a second demo goes online, decide how they share it. `functions/_middleware.js` runs the pause check in front of every page, `_routes.json` (made by the build) keeps it away from `_astro/`.
 - The security headers refuse scripts inside a page and files from other sites. Something new from outside: add it to `POLICY` in `integration.js`.
 - `.is-hover`, `.is-focus` and `.is-pressed` only exist to show the states on `/kit`.

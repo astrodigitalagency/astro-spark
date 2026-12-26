@@ -1,5 +1,5 @@
 // Runs on Cloudflare in front of the pages: always https, and the pause page while a site is switched off.
-// Used by worker.js. On Cloudflare Pages the same function goes in functions/_middleware.js, with context.next as `next`.
+// A site uses it in functions/_middleware.js, the Pages Function that every page passes.
 
 /**
  * @param {Request} request

@@ -11,8 +11,7 @@
     "./fields": "./src/fields.ts",
     "./analytics": "./src/analytics.ts",
     "./gate": "./src/gate.js",
-    "./integration": "./src/integration.js",
-    "./worker": "./src/worker.js"
+    "./integration": "./src/integration.js"
   },
   "peerDependencies": {
     "astro": "^7.5.3"

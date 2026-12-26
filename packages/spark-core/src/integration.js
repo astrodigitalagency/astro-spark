@@ -72,7 +72,7 @@ export default function spark({ address, demo, analytics, review = {} }) {
           if (command === 'dev') for (const [pattern, entrypoint] of Object.entries(review)) injectRoute({ pattern, entrypoint });
         },
         'astro:build:done': async ({ dir }) => {
-          // A site in a folder is uploaded as that folder. The two files below only work at the root of the domain.
+          // A site in a folder is uploaded as that folder. The files below only work at the root of the domain.
           if (folder) {
             const files = await readdir(dir);
             const inside = new URL(`.${folder}/`, dir);
@@ -80,6 +80,8 @@ export default function spark({ address, demo, analytics, review = {} }) {
             for (const file of files) await rename(new URL(file, dir), new URL(file, inside));
           }
           await writeFile(new URL('_headers', dir), headers(!!demo, folder, !!analytics));
+          // Every address passes functions/_middleware.js, except the files with a fixed name.
+          await writeFile(new URL('_routes.json', dir), JSON.stringify({ version: 1, include: ['/*'], exclude: [`${folder}/_astro/*`] }));
           await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${origin}${folder}/sitemap-index.xml\n`);
         },
       },
