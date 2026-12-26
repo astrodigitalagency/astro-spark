@@ -175,9 +175,9 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
 
 <style>
   .kit > section {
-    padding: 40px 24px;
+    padding: 40px var(--edge);
     @media (min-width: 64rem) {
-      padding: 56px 48px;
+      padding-block: 56px;
     }
   }
   .kit > section > h2,
@@ -188,6 +188,6 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
     font-weight: 600;
   }
   .kit-title {
-    margin: 40px 24px 24px;
+    margin: 40px var(--edge) 24px;
   }
 </style>
