@@ -1,0 +1,23 @@
+/* A row of cards that slides. The row runs to both screen edges, so the next card is cut off there; the first card lines up with the text.
+   The template gives the look: --card (the width of a card), the gap, and --edge, the side padding of the section around it. */
+[data-swipe] {
+  display: flex;
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  overflow-x: auto;
+  /* Always stops with a card on the line of the text. */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  & > * {
+    flex: none;
+    width: var(--card);
+    scroll-snap-align: start;
+    /* One swipe, one card. */
+    scroll-snap-stop: always;
+  }
+  /* Phones: room behind the last card, so that one reaches the line too. */
+  @media (width < 30rem) {
+    padding-right: max(var(--edge), 100vw - var(--card) - var(--edge));
+  }
+}

@@ -44,7 +44,6 @@ booking:
 house:
   title: The house
   facts:
-    - { label: Guests, value: '8' }
     - { label: Bedrooms, value: '4' }
     - { label: Bathrooms, value: '4, one outdoors' }
     - { label: Pool, value: 14 metres }

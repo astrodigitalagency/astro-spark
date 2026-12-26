@@ -6,8 +6,8 @@ export const short = ['We collect what you send us.', 'We do not sell your data.
 
 const keep = (text: string) => text.replaceAll(' ', '\u00a0');
 
-export const parts = (who: { business: string; street: string; email: string; whatsapp: string }) => [
-  { title: 'Who we are', text: [`${who.business}, ${who.street}, Bali, Indonesia. Questions about your data: ${who.email} or ${keep(who.whatsapp)}.`] },
+export const parts = (who: { business: string; street: string; province: string; email: string; whatsapp: string }) => [
+  { title: 'Who we are', text: [`${who.business}, ${who.street}, ${who.province}, Indonesia. Questions about your data: ${who.email} or ${keep(who.whatsapp)}.`] },
   {
     title: 'What we collect',
     text: [

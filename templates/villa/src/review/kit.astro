@@ -1,13 +1,7 @@
 ---
-// Every component of the villa design with the sample texts of FigCraft. For review only.
+// Every component of the villa design with the texts of the site. For review only.
 import Base from 'spark-core/Base.astro';
 import '../styles/global.css';
-import bed1 from '../assets/photos/bed-1.jpg';
-import bed2 from '../assets/photos/bed-2.jpg';
-import bed3 from '../assets/photos/bed-3.jpg';
-import bed4 from '../assets/photos/bed-4.jpg';
-import breakfast from '../assets/photos/breakfast.jpg';
-import { message } from '../booking';
 import Booking from '../components/Booking.astro';
 import Button from '../components/Button.astro';
 import Choice from '../components/Choice.astro';
@@ -36,9 +30,19 @@ import Top from '../components/Top.astro';
 import Way from '../components/Way.astro';
 import WhatsAppMessage from '../components/WhatsAppMessage.astro';
 import { photo } from '../photos';
+import { rupiah } from '../rates';
+import { read, site } from '../site';
+import { hours, words } from '../words';
 
-const text = 'Hi Wayan, we are {guests}, arriving {arrive} and leaving {leave}. Is the villa free?';
-const stay = { arrive: '2027-03-12', leave: '2027-03-16' };
+const { contact, villa, stay: { arrive, leave }, text } = await site();
+const { bedrooms, booking, house, inside, living, location, page, rates, review } = villa;
+const stay = { arrive, leave };
+const [experience] = (await read('experiences')).list;
+const [question, second = question] = (await read('questions')).list;
+const [way] = (await read('location')).ways;
+const [season] = rates.seasons;
+const [room] = bedrooms.rooms;
+const large = photo(page.photo.file);
 const link = (label: string) => ({ label, href: '#' });
 const states = [
   ['Normal', ''],
@@ -50,7 +54,7 @@ const colours = ['white', 'light-sand', 'dusk', 'sand', 'line', 'line-dark', 'mu
 const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'caption'];
 ---
 
-<Base title="Villa components" description="The parts of the villa design, for review." siteName="Villa Batu Senja" noindex>
+<Base title="Villa components" description="The parts of the villa design, for review." siteName={contact.name} noindex>
   <main class="kit">
     <section>
       <h2>Colours</h2>
@@ -84,113 +88,101 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
     <section class="on-dark bg-brown" style="--row-line: var(--color-line-dark)">
       <h2 class="text-white">Villa/Fact row</h2>
       <dl class="rows max-w-[384px]">
-        <FactRow label="Guests" value="8" />
-        <FactRow label="Bathrooms" value="4, one outdoors" />
-        <FactRow label="Kitchen" value="Full, with a cook on request" />
+        <FactRow label={words.guests} value={String(booking.most)} />
+        {house.facts.map((fact) => <FactRow {...fact} />)}
       </dl>
     </section>
 
     <section>
       <h2>Villa/Distance row</h2>
       <dl class="rows max-w-[420px]">
-        <DistanceRow place="Kedungu beach" distance="10 min walk" />
+        {location.distances.slice(0, 1).map(({ place, distance }) => <DistanceRow place={place} distance={distance} />)}
       </dl>
     </section>
 
     <section>
       <h2>Villa/Included row</h2>
       <ul class="flex flex-col gap-3 lg:gap-4">
-        <IncludedRow>Cleaning and fresh towels every day</IncludedRow>
-        <IncludedRow>Tax and service</IncludedRow>
+        {rates.included.map((item) => <IncludedRow>{item}</IncludedRow>)}
       </ul>
     </section>
 
     <section class="bg-light-sand" style="--row-line: var(--color-brown)">
       <h2>Villa/Rate row</h2>
       <ul class="rows max-w-[780px]">
-        <RateRow season="Low season" when="January to June, September to mid-December" price="Rp 4.900.000" terms="per night  ·  2 nights or more" />
+        <RateRow season={season.name} when={season.when} price={rupiah(season.price)} terms={`${words.perNight}  ·  ${words.nightsOrMore.replace('{n}', String(season.nights))}`} />
       </ul>
     </section>
 
     <section class="bg-light-sand" style="--row-line: var(--color-brown)">
       <h2>Villa/Question row</h2>
       <div class="rows max-w-[860px]">
-        <QuestionRow open question="How do we pay?" answer="Half by bank transfer or card to hold the dates, the rest when you arrive. We send an invoice for both." />
-        <QuestionRow question="Can we check in early?" answer="[Answer not written in the design]" />
+        <QuestionRow open {...question} />
+        <QuestionRow {...second} />
       </div>
     </section>
 
     <section class="on-dark bg-brown" style="--row-line: var(--color-line-dark)">
       <h2 class="text-white">Villa/Extra row</h2>
       <ul class="rows">
-        <ExtraRow title="Breakfast in the pool" text="Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats. Served from 7 until 10." price="Rp 150.000 per person" photo={breakfast} alt="Breakfast on a floating tray in the pool" />
+        <ExtraRow title={experience.name} text={experience.home?.text ?? experience.text} price={experience.price} photo={photo(experience.photo.file)} alt={experience.photo.alt} />
       </ul>
     </section>
 
     <section class="bg-light-sand">
       <div class="flex items-end justify-between"><h2>Villa/Room card, Villa/Slider buttons</h2><SliderButtons for="rooms" previous="Previous room" next="Next room" /></div>
       <Slider id="rooms" label="Bedrooms" class="mt-6">
-        <RoomCard name="Bamboo room" text="Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed." facts={['King bed', 'Ground floor', 'Garden view']} photo={bed1} alt="King bed with two lamps and linen curtains" />
-        <RoomCard name="Alang-alang room" text="The high grass roof is the original one. Room for a cot at the foot of the bed." facts={['King bed', 'Ground floor', 'Reading chair']} photo={bed3} alt="Bed under a high grass roof" />
-        <RoomCard name="Teak room" text="Dark wood, a net over the bed and the outdoor shower behind the back door." facts={['Queen bed', 'Ground floor', 'Outdoor shower']} photo={bed4} alt="Bed with a net in a dark wooden room" />
-        <RoomCard name="Pool room" text="Six steps from the bed to the water." facts={['Two singles or a king', 'Ground floor', 'Pool view']} photo={bed2} alt="Bed in the pool room" />
+        {bedrooms.rooms.map(({ photo: { file, alt }, ...card }) => <RoomCard {...card} photo={photo(file)} alt={alt} />)}
       </Slider>
     </section>
 
     <section>
       <h2>Villa/Rating</h2>
-      <Rating>4.9 from 87 reviews on Google</Rating>
+      <Rating>{words.rating.replace('{rating}', review.rating.toFixed(1)).replace('{count}', String(review.count))}</Rating>
     </section>
 
     <section class="on-dusk bg-dusk">
       <h2>Villa/Booking</h2>
-      <Booking
-        words={{ guests: 'We are', arrive: 'arriving', leave: 'leaving', button: 'Ask on WhatsApp', one: '1 guest', more: '{n} guests' }}
-        text={text}
-        whatsapp="+62 812 0000 0000"
-        most={8}
-        guests={4}
-        {...stay}
-      />
+      <Booking words={words.booking} text={booking.message} whatsapp={contact.whatsapp} most={booking.most} guests={booking.guests} {...stay} />
     </section>
 
     <section>
       <h2>Villa/WhatsApp message (follows the booking sentence)</h2>
-      <div class="max-w-[472px]"><WhatsAppMessage message={message(text, { guests: '4 guests', ...stay })} note="Your message, ready to send" /></div>
+      <div class="max-w-[472px]"><WhatsAppMessage message={text} note={words.ready} /></div>
     </section>
 
     <section>
       <h2>Villa/Room</h2>
       <ul>
-        <Room name="Bamboo room" text="Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed." details={[{ label: 'Bed', value: 'King, 180 x 200' }, { label: 'Bathroom', value: 'Walk-in shower, garden window' }]} photo={{ file: 'bed-1.jpg', alt: 'King bed with two lamps and linen curtains' }} second={{ file: 'shower.jpg', alt: 'Walk-in shower' }} />
+        <Room name={room.name} text={room.text} details={room.details} photo={room.photo} second={room.second} />
       </ul>
     </section>
 
     <section>
       <h2>Villa/Experience</h2>
       <ul class="max-w-[648px]">
-        <Experience place={0} name="Breakfast in the pool" text="Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats." when="7 until 10 in the morning" price="Rp 150.000 per person" photo={{ file: 'breakfast.jpg', alt: 'Breakfast on a floating tray in the pool' }} />
+        <Experience place={0} {...experience} />
       </ul>
     </section>
 
     <section class="on-dark bg-brown">
       <h2 class="text-white">Villa/Space row</h2>
-      <ul class="max-w-[680px]"><SpaceRow name="Terrace" text="A long table, a hammock and shade until four in the afternoon." /></ul>
+      <ul class="max-w-[680px]"><SpaceRow {...living.places[0]} /></ul>
     </section>
 
     <section class="bg-light-sand">
       <h2>Villa/House list</h2>
-      <HouseList name="Kitchen" items={['Gas stove and oven', 'Large fridge and freezer']} />
+      <HouseList {...inside.lists[0]} />
     </section>
 
     <section>
       <h2>Villa/Way</h2>
-      <ul><Way name="By taxi or app" text="Show the driver “Villa Batu Senja, Kedungu”. The apps can bring you here, but few cars wait nearby to take you back." /></ul>
+      <ul><Way {...way} /></ul>
     </section>
 
     <section>
       <h2>Villa/Photo viewer (tap the photo)</h2>
-      <a href={photo('front.jpg').src} data-photo={`${photo('front.jpg').src} ${photo('front.jpg').width}w`} data-shape={photo('front.jpg').width / photo('front.jpg').height} class="block max-w-[420px]"><img src={photo('front.jpg').src} width={photo('front.jpg').width} height={photo('front.jpg').height} alt="The front of the house at sunset" /></a>
+      <a href={large.src} data-photo={`${large.src} ${large.width}w`} data-shape={large.width / large.height} class="block max-w-[420px]"><img src={large.src} width={large.width} height={large.height} alt={page.photo.alt} /></a>
     </section>
 
     <section class="bg-light-sand">
@@ -200,30 +192,30 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
 
     <section>
       <h2>Villa/Map</h2>
-      <div class="max-w-[860px]"><Map name="Villa Batu Senja" place="Pantai Kedungu, Bali" /></div>
+      <div class="max-w-[860px]"><Map name={villa.name} place={`${location.pin.latitude},${location.pin.longitude}`} /></div>
     </section>
   </main>
 
   <h2 class="kit-title">Villa/Page top</h2>
-  <Top title={'Stone walls, old wood\nand room for eight.'} text="Wayan’s father built the walls with stones from the river." />
+  <Top title={page.headline} text={page.text} />
   <h2 class="kit-title">Villa/Dates</h2>
   <Dates title="When do you want to come?" />
   <PhotoViewer />
   <h2 class="kit-title">Villa/Header (on a small screen the menu button opens Villa/Phone menu)</h2>
   <div class="bg-dusk">
-    <Header name="Batu Senja" logo={{ file: 'logo.svg', withName: true }} links={['The house', 'Experiences', 'Gallery', 'Rates', 'Location'].map(link)} current="Gallery" note="Wayan answers from 8 in the morning until 9 at night." button={link('Ask for your dates')} />
+    <Header name={contact.shortName} logo={contact.logo} links={['The house', 'Experiences', 'Gallery', 'Rates', 'Location'].map(link)} current="Gallery" note={`${words.answers} ${hours(contact.hours)}`} button={link('Ask for your dates')} />
   </div>
   <h2 class="kit-title">Villa/Footer</h2>
   <Footer
-    name="Batu Senja"
-    address={['Jl. Pantai Kedungu, Belalang', 'Kediri, Tabanan, Bali 82121']}
+    name={contact.shortName}
+    address={[location.street, `${location.area} ${location.postcode}`]}
     groups={[
       { title: 'Look', links: ['The house', 'Experiences', 'Gallery'].map(link) },
       { title: 'Plan', links: ['Rates', 'Location', 'Questions'].map(link) },
-      { title: 'Talk', links: ['+62 812 0000 0000', 'halo@batusenja.example', 'Instagram'].map(link) },
+      { title: 'Talk', links: [contact.whatsapp, contact.email, words.instagram].map(link) },
     ]}
     legal={['Privacy'].map(link)}
-    copyright="© 2027 Villa Batu Senja"
+    copyright={`© ${contact.name}`}
   />
 </Base>
 

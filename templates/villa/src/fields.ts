@@ -121,7 +121,7 @@ export const villa = group('Villa', {
   }),
 
   booking: group('Booking sentence', {
-    most: count('Most guests', 1, 30),
+    most: count('Most guests', 1, 30, { help: 'Also the first row of the facts of the house.' }),
     guests: count('Guests at the start', 1, 30),
     nights: count('Nights at the start', 1, 30),
     message: filled('WhatsApp message', 200, ['guests', 'arrive', 'leave'], { help: '{guests}, {arrive} and {leave} are filled in with the choices of the visitor.' }),
@@ -129,7 +129,7 @@ export const villa = group('Villa', {
 
   house: group('Home, the house', {
     title: text('Title', 24),
-    facts: list('Facts', fact, 3, 8),
+    facts: list('Facts', fact, 2, 7, { help: 'Below the number of guests, which comes from the booking sentence.' }),
     photo: photo('Photo', 'wide', 1920),
   }),
 

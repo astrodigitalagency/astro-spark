@@ -2,6 +2,7 @@
 export const words = {
   house: 'The house',
   bedrooms: 'Bedrooms',
+  guests: 'Guests',
   experiences: 'Experiences',
   gallery: 'Gallery',
   rates: 'Rates',

@@ -1,6 +1,8 @@
 ---
-// Cards in a row that slides, all as high as the tallest one. The row runs to both screen edges, so the next card is cut off there;
-// the first card lines up with the text. The section around it needs --edge as its side padding.
+// Cards in a row that slides, all as high as the tallest one. How it moves: spark-core/slider.
+// The section around it needs --edge as its side padding.
+import 'spark-core/slider.css';
+
 interface Props {
   id: string;
   label: string;
@@ -14,26 +16,7 @@ const { id, label, class: className } = Astro.props;
 <style>
   .slider {
     --card: 310px;
-    display: flex;
     gap: 12px;
-    margin-inline: calc(-1 * var(--edge));
-    padding-inline: var(--edge);
-    scroll-padding-inline: var(--edge);
-    overflow-x: auto;
-    /* Always stops with a card on the line of the text. */
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    & > :global(*) {
-      flex: none;
-      width: var(--card);
-      scroll-snap-align: start;
-      /* One swipe, one card. */
-      scroll-snap-stop: always;
-    }
-    /* Phones: room behind the last card, so that one reaches the line too. */
-    @media (width < 30rem) {
-      padding-right: max(var(--edge), 100vw - var(--card) - var(--edge));
-    }
     @media (min-width: 64rem) {
       --card: 648px;
       gap: 24px;
@@ -42,53 +25,5 @@ const { id, label, class: className } = Astro.props;
 </style>
 
 <script>
-  // The browser snaps to the nearest card, so a short, slow swipe would fall back to the same one.
-  // Once a finger has moved the row a little, the card it started on is no stop any more, so the row goes on to the next.
-  const LITTLE = 24;
-  for (const row of document.querySelectorAll<HTMLElement>('[data-swipe]')) {
-    const cards = [...row.children] as HTMLElement[];
-    let start = 0;
-    let from = 0;
-    let touching = false;
-    let rest: ReturnType<typeof setTimeout>;
-
-    const settle = () => {
-      clearTimeout(rest);
-      // ponytail: "no scrolling for 200 ms" instead of scrollend, which older iPhones don't have.
-      if (!touching) rest = setTimeout(() => cards.forEach((card) => (card.style.scrollSnapAlign = '')), 200);
-    };
-    row.addEventListener(
-      'touchstart',
-      () => {
-        clearTimeout(rest);
-        cards.forEach((card) => (card.style.scrollSnapAlign = ''));
-        touching = true;
-        start = row.scrollLeft;
-        const line = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).paddingLeft);
-        const away = cards.map((card) => Math.abs(card.getBoundingClientRect().left - line));
-        from = away.indexOf(Math.min(...away));
-      },
-      { passive: true },
-    );
-    row.addEventListener(
-      'scroll',
-      () => {
-        if (touching) {
-          const moved = row.scrollLeft - start;
-          const way = Math.sign(moved);
-          const goes = Math.abs(moved) > LITTLE && cards[from + way];
-          // Also the cards behind it: at the end of a wide row the last ones share one stop.
-          cards.forEach((card, i) => (card.style.scrollSnapAlign = goes && (i - from) * way <= 0 ? 'none' : ''));
-        }
-        settle();
-      },
-      { passive: true },
-    );
-    for (const end of ['touchend', 'touchcancel']) {
-      row.addEventListener(end, () => {
-        touching = false;
-        settle();
-      });
-    }
-  }
+  import 'spark-core/slider';
 </script>

@@ -1,6 +1,6 @@
 ---
 // FigCraft "Villa/Slider buttons". Moves the list with the id in `for` by one card.
-// Full = there is more on that side, outline = the end. Both are gone when all cards fit.
+// How it moves: spark-core/slider. Full = there is more on that side, outline = the end. Both are gone when all cards fit.
 import Icon from './Icon.astro';
 
 interface Props {
@@ -52,26 +52,5 @@ const { for: list, previous = 'Previous', next = 'Next' } = Astro.props;
 </style>
 
 <script>
-  for (const buttons of document.querySelectorAll<HTMLElement>('[data-slider]')) {
-    const list = document.getElementById(buttons.dataset.slider!);
-    if (!list) continue;
-    const show = () => {
-      const most = list.scrollWidth - list.clientWidth;
-      buttons.style.visibility = most > 1 ? '' : 'hidden';
-      for (const button of buttons.querySelectorAll<HTMLElement>('[data-step]')) {
-        const end = button.dataset.step === '1' ? list.scrollLeft >= most - 2 : list.scrollLeft <= 2;
-        button.setAttribute('aria-disabled', String(end));
-      }
-    };
-    list.addEventListener('scroll', show, { passive: true });
-    new ResizeObserver(show).observe(list);
-    buttons.addEventListener('click', (event) => {
-      const button = (event.target as Element).closest<HTMLElement>('[data-step]');
-      const [first, second] = list.children;
-      if (!button || !second || button.ariaDisabled === 'true') return;
-      const card = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      list.scrollBy({ left: card * Number(button.dataset.step), behavior: calm ? 'auto' : 'smooth' });
-    });
-  }
+  import 'spark-core/slider';
 </script>

@@ -1,6 +1,9 @@
 // What every page needs from the content files: name and contact, menu, footer, and the WhatsApp link with the dates.
 import { getCollection, getEntry, type CollectionEntry, type CollectionKey } from 'astro:content';
+import { checkPhotos } from 'spark-core/photos';
 import { addDays, message, whatsappLink } from './booking';
+import { sections, villa as villaFields } from './fields';
+import { photo } from './photos';
 import { words } from './words';
 
 export const lang = 'en';
@@ -9,10 +12,13 @@ export const outside = { target: '_blank', rel: 'noopener' };
 /** The address of a page or file of this site. A site can live in a folder of a domain: see `address` in astro.config.mjs. */
 export const path = (to: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + to;
 
+const widthOf = (file: string) => photo(file).width;
+
 /** The content of one section. */
 export async function read<C extends Exclude<CollectionKey, 'villas'>>(section: C): Promise<CollectionEntry<C>['data']> {
   const entry = (await getEntry(section, lang)) as CollectionEntry<C> | undefined;
   if (!entry) throw new Error(`No ${section}.yaml in src/content/${lang}`);
+  checkPhotos(sections[section], entry.data, widthOf, `${section}.yaml`);
   return entry.data;
 }
 
@@ -20,6 +26,7 @@ export async function read<C extends Exclude<CollectionKey, 'villas'>>(section: 
 export const villas = async () => {
   const list = await getCollection('villas', ({ id }) => id.startsWith(`${lang}/`));
   if (!list.length) throw new Error(`No villa in src/content/${lang}/villas`);
+  for (const { id, data } of list) checkPhotos(villaFields, data, widthOf, `${id}.yaml`);
   return list.sort((a, b) => a.id.localeCompare(b.id));
 };
 export const slug = (villa: CollectionEntry<'villas'>) => villa.id.split('/')[1];
