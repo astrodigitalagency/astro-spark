@@ -17,6 +17,7 @@ const POLICY = [
 ].join('; ');
 
 /**
+ * no-transform keeps Cloudflare from adding its own visitor counter to the pages: nothing counts visitors before they say yes.
  * @param {boolean} hidden
  * @param {string} folder '' at the root of a domain, else like '/villa-design'
  */
@@ -27,6 +28,7 @@ export const headers = (hidden, folder) => `/*
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 ${hidden ? '  X-Robots-Tag: noindex\n' : ''}
 # Every pages.dev address stays out of search engines. The real domain does not match these rules.
 https://:project.pages.dev/*
@@ -36,6 +38,7 @@ https://:version.:project.pages.dev/*
 
 # Names in /_astro change when the file changes, so browsers may keep them for a year.
 ${folder}/_astro/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 `;
 
