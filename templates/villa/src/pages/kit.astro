@@ -23,6 +23,7 @@ import QuestionRow from '../components/QuestionRow.astro';
 import RateRow from '../components/RateRow.astro';
 import Rating from '../components/Rating.astro';
 import RoomCard from '../components/RoomCard.astro';
+import Slider from '../components/Slider.astro';
 import SliderButtons from '../components/SliderButtons.astro';
 import WhatsAppMessage from '../components/WhatsAppMessage.astro';
 
@@ -118,12 +119,12 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
 
     <section class="bg-light-sand">
       <div class="flex items-end justify-between"><h2>Villa/Room card, Villa/Slider buttons</h2><SliderButtons for="rooms" previous="Previous room" next="Next room" /></div>
-      <ul id="rooms" class="slider mt-6" tabindex="0" aria-label="Bedrooms">
+      <Slider id="rooms" label="Bedrooms" class="mt-6">
         <RoomCard name="Bamboo room" text="Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed." facts={['King bed', 'Ground floor', 'Garden view']} photo={bed1} alt="King bed with two lamps and linen curtains" />
         <RoomCard name="Alang-alang room" text="The high grass roof is the original one. Room for a cot at the foot of the bed." facts={['King bed', 'Ground floor', 'Reading chair']} photo={bed3} alt="Bed under a high grass roof" />
         <RoomCard name="Teak room" text="Dark wood, a net over the bed and the outdoor shower behind the back door." facts={['Queen bed', 'Ground floor', 'Outdoor shower']} photo={bed4} alt="Bed with a net in a dark wooden room" />
         <RoomCard name="Pool room" text="Six steps from the bed to the water." facts={['Two singles or a king', 'Ground floor', 'Pool view']} photo={bed2} alt="Bed in the pool room" />
-      </ul>
+      </Slider>
     </section>
 
     <section>

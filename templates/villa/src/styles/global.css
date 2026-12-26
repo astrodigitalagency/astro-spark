@@ -99,19 +99,4 @@
       border-top: 1px solid var(--row-line, var(--color-line));
     }
   }
-  /* Cards in a row that slides, all as high as the tallest one. The row runs to both screen edges, so the next card is cut off there;
-     the first card still lines up with the text. Its section needs --edge as its side padding. */
-  .slider {
-    display: flex;
-    margin-inline: calc(-1 * var(--edge));
-    padding-inline: var(--edge);
-    scroll-padding-inline: var(--edge);
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    @media (min-width: 64rem) {
-      gap: 24px;
-    }
-  }
 }
