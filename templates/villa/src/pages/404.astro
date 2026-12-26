@@ -1,0 +1,27 @@
+---
+// FigCraft: "Villa 404 · Mobile", "· Desktop" and "· Large desktop".
+import Button from '../components/Button.astro';
+import Link from '../components/Link.astro';
+import Menu from '../components/Menu.astro';
+import Site from '../components/Site.astro';
+import { read, site } from '../site';
+import { words } from '../words';
+
+const { title, text } = await read('missing');
+const { contact, links } = await site();
+---
+
+<Site title={`${words.notFound}, ${contact.name}`} description={text} noindex>
+  <Menu />
+  <main class="flex flex-col items-center gap-6 bg-light-sand px-(--edge) pt-24 pb-26 text-center lg:gap-8 lg:pt-42 lg:pb-46 min-[120rem]:pt-58 min-[120rem]:pb-62">
+    <h1 class="type-display type-display-l max-w-[820px] text-brown min-[120rem]:max-w-[1040px]">{title}</h1>
+    <p class="type-body-l max-w-[460px] lg:whitespace-pre-line">{text}</p>
+    <div class="flex flex-col items-center gap-6 self-stretch lg:flex-row lg:justify-center lg:gap-8">
+      <Button href="/" size="medium" icon={false} class="self-stretch">{words.back}</Button>
+      <div class="flex gap-8">
+        <Link href={links.gallery.href}>{words.seePhotos}</Link>
+        <Link href={links.location.href}>{words.findWay}</Link>
+      </div>
+    </div>
+  </main>
+</Site>

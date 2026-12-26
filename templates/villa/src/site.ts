@@ -1,0 +1,50 @@
+// What every page needs from the content files: name and contact, menu, footer, and the WhatsApp link with the dates.
+import { getCollection, getEntry, type CollectionEntry, type CollectionKey } from 'astro:content';
+import { addDays, message, whatsappLink } from './booking';
+import { words } from './words';
+
+export const lang = 'en';
+export const outside = { target: '_blank', rel: 'noopener' };
+
+/** The content of one section. */
+export async function read<C extends Exclude<CollectionKey, 'villas'>>(section: C): Promise<CollectionEntry<C>['data']> {
+  const entry = (await getEntry(section, lang)) as CollectionEntry<C> | undefined;
+  if (!entry) throw new Error(`No ${section}.yaml in src/content/${lang}`);
+  return entry.data;
+}
+
+/** The villas of the site, in the order of their file names. */
+export const villas = async () => {
+  const list = await getCollection('villas', ({ id }) => id.startsWith(`${lang}/`));
+  if (!list.length) throw new Error(`No villa in src/content/${lang}/villas`);
+  return list.sort((a, b) => a.id.localeCompare(b.id));
+};
+export const address = (villa: CollectionEntry<'villas'>) => `/${villa.id.split('/')[1]}/`;
+
+/** Without a villa: the first one. */
+export async function site(villa?: CollectionEntry<'villas'>) {
+  const [contact, ending, all] = await Promise.all([read('contact'), read('ending'), villas()]);
+  const shown = villa ?? all[0];
+  const { booking } = shown.data;
+  // The dates of the design. Once they have passed, the scripts in Booking.astro and Menu.astro move them on by whole weeks.
+  const arrive = '2027-03-12';
+  const leave = addDays(arrive, booking.nights);
+  const guests = booking.guests === 1 ? words.booking.one : words.booking.more.replace('{n}', String(booking.guests));
+  const text = message(booking.message, { guests, arrive, leave });
+  return {
+    contact,
+    ending,
+    villa: shown.data,
+    stay: { guests, arrive, leave },
+    text,
+    ask: { href: whatsappLink(contact.whatsapp, text), ...outside, 'data-booking-link': true },
+    links: {
+      house: { label: words.house, href: address(all[0]) },
+      experiences: { label: words.experiences, href: '/experiences/' },
+      gallery: { label: words.gallery, href: '/gallery/' },
+      rates: { label: words.rates, href: '/#rates' },
+      location: { label: words.location, href: '/location/' },
+      questions: { label: words.questions, href: '/#questions' },
+    },
+  };
+}

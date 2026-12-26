@@ -1,0 +1,32 @@
+---
+// FigCraft "Villa/Page top": the headline of an inner page with a short text (or links) beside it.
+interface Props {
+  title: string;
+  text?: string;
+  class?: string;
+}
+const { title, text, class: className } = Astro.props;
+---
+
+<div class:list={['top', className]}>
+  <h1 class="type-display type-display-l text-brown lg:w-[61%] lg:max-w-[820px] lg:whitespace-pre-line min-[120rem]:max-w-[1040px]">{title}</h1>
+  <slot>{text && <p class="type-body-l whitespace-pre-line lg:w-[400px] lg:shrink-0">{text}</p>}</slot>
+</div>
+
+<style>
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px var(--edge);
+    @media (min-width: 64rem) {
+      flex-direction: row;
+      align-items: end;
+      justify-content: space-between;
+      padding-block: 72px;
+    }
+    @media (min-width: 120rem) {
+      padding-block: 96px;
+    }
+  }
+</style>

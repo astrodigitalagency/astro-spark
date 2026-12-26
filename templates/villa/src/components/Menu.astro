@@ -1,0 +1,35 @@
+---
+// The header with the menu of the site.
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../site';
+import { words } from '../words';
+import Header from './Header.astro';
+
+interface Props {
+  current?: string;
+  villa?: CollectionEntry<'villas'>;
+}
+const { current, villa } = Astro.props;
+const { contact, ending, links, ask, stay, villa: { booking } } = await site(villa);
+---
+
+<Header
+  name={contact.shortName}
+  logo={contact.logo}
+  links={[links.house, links.experiences, links.gallery, links.rates, links.location]}
+  current={current}
+  note={ending.note}
+  button={{ label: words.askDates, ...ask, 'data-ask': JSON.stringify({ text: booking.message, whatsapp: contact.whatsapp, ...stay }) }}
+/>
+
+<script>
+  // Pages with a booking sentence: Booking.astro keeps this link up to date. On the others, dates that have passed move on here.
+  import { message, upcoming, whatsappLink } from '../booking';
+
+  if (!document.querySelector('[data-booking]')) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-ask]')) {
+      const { text, whatsapp, guests, arrive, leave } = JSON.parse(link.dataset.ask!);
+      link.href = whatsappLink(whatsapp, message(text, { guests, ...upcoming(arrive, leave, new Date().toISOString().slice(0, 10)) }));
+    }
+  }
+</script>

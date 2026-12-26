@@ -1,6 +1,5 @@
 ---
-// FigCraft "Villa/Header": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
-// NOTE: invented, check: the open phone menu is not drawn in FigCraft.
+// FigCraft "Villa/Header" and "Villa/Phone menu": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
 import type { ComponentProps } from 'astro/types';
 import Button from './Button.astro';
 import Logo from './Logo.astro';
@@ -9,19 +8,23 @@ interface Props {
   name: string;
   logo: ComponentProps<typeof Logo>['logo'];
   links: { label: string; href: string }[];
+  /** The label of the page we are on. */
+  current?: string;
+  /** In the phone menu, above the button. */
+  note?: string;
   button: { label: string } & ComponentProps<typeof Button>;
   /** The same page in the other language. Left out on a site in one language: then there is no switch. */
   language?: { now: string; other: string; lang: string; href: string };
   words?: { menu: string; open: string; close: string };
 }
-const { name, logo, links, button, language, words = { menu: 'Main menu', open: 'Open menu', close: 'Close menu' } } = Astro.props;
+const { name, logo, links, current, note, button, language, words = { menu: 'Main menu', open: 'Open menu', close: 'Close menu' } } = Astro.props;
 const { label: ask, ...askLink } = button;
 ---
 
 <header class="bar">
   <nav class="hidden lg:block" aria-label={words.menu}>
     <ul class="type-body-l flex gap-6 text-brown xl:gap-8">
-      {links.map(({ label, href }) => <li><a class="quiet" href={href}>{label}</a></li>)}
+      {links.map(({ label, href }) => <li><a class="quiet" href={href} aria-current={label === current ? 'page' : undefined}>{label}</a></li>)}
     </ul>
   </nav>
   <a class="logo" href="/"><Logo name={name} logo={logo} /></a>
@@ -37,10 +40,11 @@ const { label: ask, ...askLink } = button;
         <Logo name={name} logo={logo} />
         <button type="button" class="menu-button close" data-menu-close aria-label={words.close}><span></span><span></span></button>
       </div>
-      <ul class="flex flex-col gap-2 px-6 pt-10">
-        {links.map(({ label, href }) => <li><a class="quiet type-h2 inline-block py-1 text-brown" href={href}>{label}</a></li>)}
+      <ul class="flex flex-col px-6 pt-8">
+        {links.map(({ label, href }) => <li><a class="quiet type-h2 inline-block py-2 text-brown" href={href} aria-current={label === current ? 'page' : undefined}>{label}</a></li>)}
       </ul>
       <div class="mt-auto flex flex-col gap-6 px-6 pt-10 pb-8 text-brown">
+        {note && <p class="type-body-l text-ink">{note}</p>}
         {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
         <Button {...askLink}>{ask}</Button>
       </div>
@@ -76,6 +80,9 @@ const { label: ask, ...askLink } = button;
     }
     &:active {
       opacity: 0.7;
+    }
+    &[aria-current] {
+      text-decoration-color: currentColor;
     }
   }
   .menu-button {
@@ -114,7 +121,7 @@ const { label: ask, ...askLink } = button;
     max-width: none;
     height: 100dvh;
     max-height: none;
-    background: var(--color-light-sand);
+    background: var(--color-white);
   }
   :global(html:has(dialog[open])) {
     overflow: hidden;

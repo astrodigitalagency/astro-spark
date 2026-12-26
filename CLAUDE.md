@@ -8,6 +8,8 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
 ## Layout
 - `packages/spark-core`: plumbing only, never design or content. Now: `Base.astro` (head, share tags, business data, fade-in on scroll), `integration.js` (sitemap, robots.txt, security headers, review pages), `fields.ts` (kinds of content fields) and `motion.css`.
 - `templates/villa`: FigCraft file `astro-digital-website-v3-design`, page `06 Spark designs`, components in `Spark Villa · Components` on `02 Components`.
+  - Fields: `src/fields.ts`. Content: `src/content/en/`, one file per section, and `villas/`: every file there is a page of its own. Fixed words: `src/words.ts`, the privacy text: `src/privacy.ts`.
+  - What pages share (villa, contact, links): `src/site.ts`. Every page is `Site.astro` with `Menu.astro` in it.
 
 ## Rules
 - Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Check before every commit: `pnpm build` and `pnpm test`.

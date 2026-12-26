@@ -21,6 +21,9 @@ const { class: className, ...rest } = Astro.props as HTMLAttributes<'a'>;
       position: absolute;
       inset: -10px 0;
     }
+    &.light {
+      color: var(--color-white);
+    }
     &.is-hover {
       background-size: 100% 2px;
     }

@@ -8,12 +8,14 @@ interface Props {
   /** What Google Maps searches for. */
   place: string;
   show?: string;
+  /** 420 high on a phone, for the Location page. */
+  tall?: boolean;
 }
-const { name, place, show = 'Show map' } = Astro.props;
+const { name, place, show = 'Show map', tall = false } = Astro.props;
 const src = `https://www.google.com/maps?${new URLSearchParams({ q: place, z: '15', output: 'embed' })}`;
 ---
 
-<div class="map" data-map={src} data-title={name}>
+<div class:list={['map', { tall }]} data-map={src} data-title={name}>
   <div class="drawing" aria-hidden="true">
     <Drawing width={860} height={600} />
     <span class="pin type-label"><Icon name="pin" />{name}</span>
@@ -37,6 +39,11 @@ const src = `https://www.google.com/maps?${new URLSearchParams({ q: place, z: '1
       width: 100%;
       height: 100%;
       border: 0;
+    }
+  }
+  @media (width < 64rem) {
+    .tall {
+      height: 420px;
     }
   }
   /* 860 x 600, held by the pin, which stands a little left of the middle. In a wider box the whole drawing grows. */

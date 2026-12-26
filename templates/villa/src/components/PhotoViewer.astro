@@ -1,0 +1,190 @@
+---
+// FigCraft "Villa/Photo viewer": one photo large. Opens from every link with data-photo; without script such a link shows the photo itself.
+// Arrow keys and a swipe go to the next one, Escape closes.
+import { words } from '../words';
+import Icon from './Icon.astro';
+
+const { viewer } = words;
+---
+
+<dialog class="viewer on-dark" aria-label={viewer.photos} data-viewer data-of={viewer.of}>
+  <p class="count" aria-live="polite" data-count></p>
+  <button type="button" class="close" data-close aria-label={viewer.close}><span></span><span></span></button>
+  <figure>
+    <img alt="" data-large />
+    <figcaption class="type-body-l" data-caption></figcaption>
+  </figure>
+  <button type="button" class="round previous" data-go="-1" aria-label={viewer.previous}><Icon name="caret-left" size={22} /></button>
+  <button type="button" class="round next" data-go="1" aria-label={viewer.next}><Icon name="caret-right" size={22} /></button>
+</dialog>
+
+<style>
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow: hidden;
+    background: var(--color-brown);
+    color: var(--color-white);
+    touch-action: pan-y pinch-zoom;
+    --side: 0px;
+    --high: max(160px, 100dvh - 320px);
+    @media (min-width: 64rem) {
+      --side: 168px;
+      --high: max(160px, 100dvh - 164px);
+    }
+  }
+  .count {
+    position: absolute;
+    top: 26px;
+    left: 24px;
+    color: var(--color-sand);
+    @media (min-width: 64rem) {
+      top: 30px;
+      left: 48px;
+    }
+  }
+  figure {
+    position: absolute;
+    inset: 76px 0 59px;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    @media (min-width: 64rem) {
+      inset: 88px var(--side) 0;
+      align-content: start;
+    }
+  }
+  /* As large as fits, without cutting anything off. --shape = width divided by height. */
+  img {
+    width: min(100vw - 2 * var(--side), var(--high) * var(--shape, 1.5));
+    aspect-ratio: var(--shape, 1.5);
+    margin-inline: auto;
+    background: var(--color-line-dark);
+  }
+  figcaption {
+    /* Not wider than the photo. */
+    width: 0;
+    min-width: 100%;
+    padding: 20px 24px 0;
+    @media (min-width: 64rem) {
+      padding: 18px 0 0;
+    }
+  }
+  .round,
+  .close {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-calm),
+      scale 250ms var(--ease-calm);
+    &:hover {
+      background: rgb(255 255 255 / 0.12);
+    }
+    &:active {
+      scale: 0.96;
+    }
+  }
+  .round {
+    bottom: 40px;
+    border: 1px solid var(--color-sand);
+    @media (min-width: 64rem) {
+      bottom: auto;
+      top: calc(50% - 22px);
+    }
+  }
+  .previous {
+    left: 24px;
+    @media (min-width: 64rem) {
+      left: 48px;
+    }
+  }
+  .next {
+    left: 92px;
+    @media (min-width: 64rem) {
+      right: 48px;
+      left: auto;
+    }
+  }
+  .close {
+    top: 14px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    @media (min-width: 64rem) {
+      top: 16px;
+      right: 32px;
+      width: 56px;
+      height: 56px;
+    }
+    & span {
+      grid-area: 1 / 1;
+      width: 22px;
+      height: 2px;
+      rotate: 45deg;
+      background: currentColor;
+      &:last-child {
+        rotate: -45deg;
+      }
+    }
+  }
+</style>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-photo]')];
+  if (viewer) {
+    const part = <T extends HTMLElement>(name: string) => viewer.querySelector<T>(`[data-${name}]`)!;
+    const large = part<HTMLImageElement>('large');
+    let now = 0;
+
+    const show = (i: number) => {
+      now = (i + links.length) % links.length;
+      const link = links[now];
+      const { alt } = link.querySelector('img')!;
+      large.removeAttribute('src');
+      large.style.setProperty('--shape', link.dataset.shape!);
+      large.sizes = `min(100vw, ${Math.round(innerHeight * Number(link.dataset.shape))}px)`;
+      large.srcset = link.dataset.photo!;
+      large.src = link.href;
+      large.alt = alt;
+      part('caption').textContent = alt;
+      part('count').textContent = viewer.dataset.of!.replace('{i}', String(now + 1)).replace('{n}', String(links.length));
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        // Opening in a new tab still works.
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        show(i);
+        viewer.showModal();
+      }),
+    );
+    part('close').addEventListener('click', () => viewer.close());
+    // Back to the photo that was shown last, not to the one that was tapped first.
+    viewer.addEventListener('close', () => links[now].focus());
+    for (const button of viewer.querySelectorAll<HTMLElement>('[data-go]')) button.addEventListener('click', () => show(now + Number(button.dataset.go)));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(now - 1);
+      if (event.key === 'ArrowRight') show(now + 1);
+    });
+
+    let from: Touch | undefined;
+    viewer.addEventListener('touchstart', (event) => (from = event.touches.length === 1 ? event.touches[0] : undefined), { passive: true });
+    viewer.addEventListener('touchend', (event) => {
+      if (!from) return;
+      const moved = event.changedTouches[0].clientX - from.clientX;
+      const down = event.changedTouches[0].clientY - from.clientY;
+      from = undefined;
+      // Zoomed in, a swipe looks around in the photo.
+      if (Math.abs(moved) > 40 && Math.abs(moved) > Math.abs(down) && (visualViewport?.scale ?? 1) === 1) show(now - Math.sign(moved));
+    });
+  }
+</script>

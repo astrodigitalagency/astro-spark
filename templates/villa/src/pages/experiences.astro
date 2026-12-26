@@ -1,0 +1,43 @@
+---
+// FigCraft: "Villa Experiences · Mobile", "· Desktop" and "· Large desktop".
+import Button from '../components/Button.astro';
+import Experience from '../components/Experience.astro';
+import Menu from '../components/Menu.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import WhatsAppMessage from '../components/WhatsAppMessage.astro';
+import { whatsappLink } from '../booking';
+import { outside, read, site } from '../site';
+import { words } from '../words';
+
+const { seo, headline, text, list, title, note, message } = await read('experiences');
+const { contact } = await site();
+// Large screens: left and right in turn, each side with its own heights. On a phone they stand in the order of the list.
+const sides = [0, 1].map((side) => list.map((item, place) => ({ ...item, place })).filter(({ place }) => place % 2 === side));
+---
+
+<Site title={seo.title} description={seo.description} name={words.experiences} share={{ page: 'experiences', alt: list[0].photo.alt }}>
+  <Menu current={words.experiences} />
+  <main>
+    <Top title={headline} text={text} />
+    <div class="flex flex-col gap-16 px-(--edge) pb-20 lg:flex-row lg:items-start lg:justify-between lg:gap-0 lg:pt-6 lg:pb-34 min-[120rem]:pb-40">
+      {
+        sides.map((side, i) => (
+          <ul class:list={['contents lg:flex lg:w-[48.4%] lg:flex-col lg:gap-28', i === 1 && 'lg:pt-36']}>
+            {side.map((item) => <Experience name={item.name} text={item.text} when={item.when} price={item.price} photo={item.photo} place={item.place} />)}
+          </ul>
+        ))
+      }
+    </div>
+    <section class="flex flex-col gap-6 bg-light-sand px-(--edge) py-18 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-30 min-[120rem]:py-36">
+      <div class="flex flex-col gap-6 lg:w-[600px] lg:gap-5">
+        <h2 class="type-h2 text-brown">{title}</h2>
+        <p class="type-body-l max-w-[460px]">{note}</p>
+      </div>
+      <div class="flex flex-col gap-6 lg:w-[560px] lg:gap-5">
+        <WhatsAppMessage message={message} note={words.ready} fixed />
+        <Button href={whatsappLink(contact.whatsapp, message)} {...outside}>{words.send}</Button>
+      </div>
+    </section>
+  </main>
+</Site>

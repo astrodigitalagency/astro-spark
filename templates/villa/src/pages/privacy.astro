@@ -1,0 +1,38 @@
+---
+// FigCraft: "Villa Privacy · Mobile", "· Desktop" and "· Large desktop". The text: src/privacy.ts
+// "Change my cookie choice" comes together with the cookie notice.
+import IncludedRow from '../components/IncludedRow.astro';
+import Menu from '../components/Menu.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import { parts, short, updated } from '../privacy';
+import { read, site } from '../site';
+import { words } from '../words';
+
+const { seo } = await read('privacy');
+const { contact, villa: { location } } = await site();
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated));
+---
+
+<Site title={seo.title} description={seo.description} name={words.privacy} share={{ page: 'privacy', alt: seo.title }}>
+  <Menu />
+  <main>
+    <Top title={words.privacy} text={words.updated.replace('{date}', date)} />
+    <div class="flex flex-col gap-9 px-(--edge) pb-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pt-6 lg:pb-34 min-[120rem]:pb-40">
+      <section class="flex flex-col gap-3 bg-light-sand px-5 py-6 lg:w-[440px] lg:shrink-0 lg:gap-4 lg:p-8 min-[120rem]:w-[520px]">
+        <h2 class="type-h3 text-brown">{words.inShort}</h2>
+        <ul class="flex flex-col gap-3 lg:gap-4">{short.map((line) => <IncludedRow>{line}</IncludedRow>)}</ul>
+      </section>
+      <div class="flex flex-col gap-9 lg:w-[56.55%] lg:gap-12 min-[120rem]:w-[57.87%]">
+        {
+          parts({ business: contact.business, street: location.street, email: contact.email, whatsapp: contact.whatsapp }).map(({ title, text }) => (
+            <section class="flex flex-col gap-2 lg:gap-3">
+              <h2 class="type-h3 text-brown">{title}</h2>
+              {text.map((paragraph, i) => <p class:list={['type-body-l wrap-anywhere', i && 'mt-5']}>{paragraph}</p>)}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+</Site>

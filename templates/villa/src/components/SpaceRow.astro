@@ -1,0 +1,13 @@
+---
+// FigCraft "Villa/Space row", on the brown ground.
+interface Props {
+  name: string;
+  text: string;
+}
+const { name, text } = Astro.props;
+---
+
+<li class="flex flex-col gap-2 border-t border-line-dark py-[22px] lg:gap-2.5 lg:py-7">
+  <h3 class="type-h3 text-white">{name}</h3>
+  <p class="type-body-l max-w-[520px] text-sand">{text}</p>
+</li>

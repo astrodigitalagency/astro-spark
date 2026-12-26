@@ -3,11 +3,13 @@
 interface Props {
   message: string;
   note: string;
+  /** A message of its own, without the dates. */
+  fixed?: boolean;
 }
-const { message, note } = Astro.props;
+const { message, note, fixed = false } = Astro.props;
 ---
 
 <div class="flex flex-col gap-2 rounded-2xl bg-message px-5 pt-[18px] pb-3.5 lg:pt-5 lg:pb-4">
-  <p class="type-body-l" data-booking-message>{message}</p>
+  <p class="type-body-l" data-booking-message={!fixed}>{message}</p>
   <p class="type-caption text-mute">{note}</p>
 </div>

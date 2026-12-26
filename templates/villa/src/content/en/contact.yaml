@@ -7,3 +7,5 @@ business: Villa Batu Senja
 whatsapp: +62 812 0000 0000
 email: halo@batusenja.example
 instagram: https://www.instagram.com/
+instagramName: '@batusenja'
+hours: { from: '08:00', until: '21:00' }

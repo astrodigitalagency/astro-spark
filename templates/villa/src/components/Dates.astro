@@ -1,0 +1,19 @@
+---
+// FigCraft "Villa/Dates": the booking sentence at the end of a page.
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../site';
+import { words } from '../words';
+import Booking from './Booking.astro';
+
+interface Props {
+  title: string;
+  villa?: CollectionEntry<'villas'>;
+}
+const { title, villa } = Astro.props;
+const { contact, stay, villa: { booking } } = await site(villa);
+---
+
+<section class="flex flex-col gap-7 bg-light-sand px-(--edge) py-18 lg:gap-12 lg:py-28 min-[120rem]:py-34">
+  <h2 class="type-h2 text-brown">{title}</h2>
+  <Booking words={words.booking} text={booking.message} whatsapp={contact.whatsapp} most={booking.most} guests={booking.guests} arrive={stay.arrive} leave={stay.leave} />
+</section>

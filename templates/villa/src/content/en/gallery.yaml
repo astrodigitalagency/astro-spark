@@ -1,0 +1,46 @@
+# NOTE: invented, check: title and description.
+seo:
+  title: Photos of Villa Batu Senja, the house, pool and garden
+  description: Look around Villa Batu Senja near Kedungu beach. Photos of the pool and garden, the living room and terrace, the four bedrooms and the bathrooms.
+title: Look around
+home:
+  - { file: living.jpg, alt: The living room with sofas under a high wooden roof }
+  - { file: garden.jpg, alt: 'The garden side of the house, with large leaves under the roof' }
+  - { file: pool-side.jpg, alt: The pool and the house under a pink evening sky }
+  - { file: bath.jpg, alt: A bathroom in dark stone with a round mirror }
+  - { file: soap.jpg, alt: A soap bottle in a wall niche beside the shower }
+  - { file: stairs.jpg, alt: An iron spiral staircase to the roof }
+  - { file: terrace.jpg, alt: The covered terrace with a hammock }
+groups:
+  - title: Pool and garden
+    photos:
+      - { file: pool-side.jpg, alt: The pool and the house under a pink evening sky }
+      - { file: stairs.jpg, alt: An iron spiral staircase to the roof }
+      - { file: pool-day.jpg, alt: The pool and the open living room by day }
+      - { file: garden.jpg, alt: 'The garden side of the house, with large leaves under the roof' }
+      - { file: front.jpg, alt: The front of the house with the path to the door }
+      - { file: hero.jpg, alt: The stone house behind the long pool at dusk }
+      - { file: leaves.jpg, alt: Green leaves in front of a stone wall }
+      - { file: window.jpg, alt: A wooden window in the stone wall }
+      - { file: garden-path.jpg, alt: The path through the garden to the side of the house }
+      - { file: pool-dusk.jpg, alt: The pool in the last light of the evening }
+  - title: Living and terrace
+    photos:
+      - { file: living.jpg, alt: The living room with sofas under a high wooden roof }
+      - { file: hammock.jpg, alt: The terrace with the hammock and a long bench }
+      - { file: deck.jpg, alt: A wooden deck along the stone wall }
+      - { file: kitchen.jpg, alt: The kitchen with an island and a stool }
+  - title: Bedrooms
+    photos:
+      - { file: bed-4.jpg, alt: The Teak room with a net over the bed }
+      - { file: bed-3.jpg, alt: The Alang-alang room under its grass roof }
+      - { file: bed-1.jpg, alt: The bed in the Bamboo room }
+      - { file: bed-4b.jpg, alt: 'The Teak room, all wood, with the doors open' }
+      - { file: bed-1b.jpg, alt: 'The Bamboo room, seen from the garden' }
+      - { file: bed-2.jpg, alt: The bed in the Pool room }
+  - title: Bathrooms
+    photos:
+      - { file: bath.jpg, alt: A bathroom in dark stone with a round mirror }
+      - { file: bath-2.jpg, alt: The shower of the Bamboo room with a window on the garden }
+      - { file: shower.jpg, alt: The outdoor shower behind a wall of bamboo }
+      - { file: soap.jpg, alt: A soap bottle in a wall niche beside the shower }

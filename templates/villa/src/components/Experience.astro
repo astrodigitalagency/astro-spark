@@ -1,0 +1,29 @@
+---
+// FigCraft "Villa/Experience". The height of the photo follows its place in the list: wide, tall, tall, wide, middle, middle.
+import { fill } from '../photos';
+import Photo from './Photo.astro';
+
+interface Props {
+  name: string;
+  text: string;
+  when: string;
+  price: string;
+  photo: { file: string; alt: string };
+  /** Place in the list, from 0. */
+  place: number;
+}
+const { name, text, when, price, photo, place } = Astro.props;
+const wide = { large: 480, phone: 250 };
+const tall = { large: 800, phone: 420 };
+const middle = { large: 640, phone: 340 };
+const box = [wide, tall, tall, wide, middle, middle][place % 6];
+---
+
+<li class="flex flex-col gap-5 lg:gap-7" style={`order: ${place}; --phone: ${box.phone}px; --large: 648 / ${box.large}`} data-reveal>
+  <Photo photo={photo} widths={[400, 700, 1000, 1300, 1600]} sizes={fill(photo.file, { width: '45vw', tall: box.large / 648 }, { width: '100vw - 48px', height: box.phone })} class="h-(--phone) lg:aspect-(--large) lg:h-auto" />
+  <div class="flex flex-col gap-2.5 lg:gap-3">
+    <h2 class="type-lead text-brown">{name}</h2>
+    <p class="type-body-l max-w-[520px]">{text}</p>
+    <p class="text-mute">{when}{'  ·  '}{price}</p>
+  </div>
+</li>

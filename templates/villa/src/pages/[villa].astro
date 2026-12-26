@@ -1,0 +1,81 @@
+---
+// The page of one villa, from its file in src/content/<language>/villas. A second file gives a second page.
+// FigCraft: "Villa The house · Mobile", "· Desktop" and "· Large desktop".
+import Dates from '../components/Dates.astro';
+import HouseList from '../components/HouseList.astro';
+import Link from '../components/Link.astro';
+import Menu from '../components/Menu.astro';
+import Photo from '../components/Photo.astro';
+import Room from '../components/Room.astro';
+import Site from '../components/Site.astro';
+import SpaceRow from '../components/SpaceRow.astro';
+import Top from '../components/Top.astro';
+import { fill } from '../photos';
+import { address, read, site, villas } from '../site';
+import { words } from '../words';
+
+export const getStaticPaths = async () => (await villas()).map((villa) => ({ params: { villa: address(villa).slice(1, -1) }, props: { villa } }));
+
+const { villa } = Astro.props;
+const { page, bedrooms, living, pool, inside, times, name } = villa.data;
+const { ending, links } = await site();
+const questions = await read('questions');
+const bands = [780, 1100, 1440, 1920, 2400];
+---
+
+<Site title={page.seo.title} description={page.seo.description} name={name} share={{ page: Astro.params.villa, alt: page.photo.alt }} villa={villa}>
+  <Menu current={links.house.href === address(villa) ? words.house : undefined} villa={villa} />
+  <main>
+    <Top title={page.headline} text={page.text} />
+    <Photo photo={page.photo} widths={bands} sizes={fill(page.photo.file, { width: '100vw', tall: 0.53 }, { width: '100vw', height: 300 })} class="opening h-[300px] lg:h-[calc(220px+37.5vw)]" first />
+
+    <section class="px-(--edge) py-20 lg:py-34 min-[120rem]:py-40">
+      <h2 class="type-h2 max-w-[760px] text-brown" data-reveal>{bedrooms.pageTitle}</h2>
+      <ul class="mt-14 flex flex-col gap-14 lg:mt-16 lg:gap-32">
+        {bedrooms.rooms.map(({ name, text, details, photo, second }) => <Room name={name} text={text} details={details} photo={photo} second={second} />)}
+      </ul>
+    </section>
+
+    <section class="on-dark flex flex-col bg-brown lg:min-h-[max(720px,calc(520px+25vw))] lg:flex-row">
+      <div class="relative h-[420px] lg:h-auto lg:w-[46%]">
+        <Photo photo={living.photo} widths={[400, 700, 1000, 1300]} sizes={fill(living.photo.file, { width: '46vw', tall: 1.33 }, { width: '100vw', height: 420 })} class="absolute inset-0" />
+      </div>
+      <div class="flex flex-col gap-7 px-(--edge) py-14 lg:flex-1 lg:justify-between lg:gap-12 lg:pt-20 lg:pb-16 lg:pl-[clamp(48px,6.667vw,96px)]">
+        <h2 class="type-h2 text-white">{living.title}</h2>
+        <ul>{living.places.map((place) => <SpaceRow {...place} />)}</ul>
+      </div>
+    </section>
+
+    <section>
+      <Photo photo={pool.photo} widths={bands} sizes={fill(pool.photo.file, { width: '100vw', tall: 0.57 }, { width: '100vw', height: 300 })} class="h-[300px] lg:h-[calc(280px+37.5vw)]" />
+      <div class="flex flex-col gap-5 px-(--edge) pt-12 pb-20 lg:flex-row lg:justify-between lg:gap-12 lg:pt-24 lg:pb-34 min-[120rem]:pt-30 min-[120rem]:pb-40" data-reveal>
+        <h2 class="type-lead text-brown lg:max-w-[640px]">{pool.title}</h2>
+        <p class="type-body-l lg:w-[520px] lg:shrink-0">{pool.text}</p>
+      </div>
+    </section>
+
+    <section class="section flex flex-col gap-9 bg-light-sand lg:flex-row lg:justify-between">
+      <h2 class="type-h2 text-brown lg:max-w-[400px]">{words.inside}</h2>
+      <div class="grid gap-9 lg:w-[64%] lg:grid-cols-2 lg:gap-x-8 lg:gap-y-16">{inside.lists.map((list) => <HouseList {...list} />)}</div>
+    </section>
+
+    <section class="flex flex-col gap-7 px-(--edge) py-18 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:py-30 min-[120rem]:py-36">
+      <dl class="grid grid-cols-2 gap-5 lg:contents">
+        <div class="flex flex-col gap-1 lg:w-[320px] lg:gap-2">
+          <dt class="type-body-l">{words.checkIn}</dt>
+          <dd class="type-display text-brown">{times.arrive}</dd>
+        </div>
+        <div class="flex flex-col gap-1 lg:w-[320px] lg:gap-2">
+          <dt class="type-body-l">{words.checkOut}</dt>
+          <dd class="type-display text-brown">{times.leave}</dd>
+        </div>
+      </dl>
+      <div class="flex flex-col items-start gap-7 lg:w-[440px]">
+        <p class="type-body-l">{times.note}</p>
+        <Link href={links.questions.href}>{questions.title}</Link>
+      </div>
+    </section>
+
+    <Dates title={ending.question} villa={villa} />
+  </main>
+</Site>

@@ -1,0 +1,64 @@
+---
+// FigCraft: "Villa Location and contact · Mobile", "· Desktop" and "· Large desktop".
+import Dates from '../components/Dates.astro';
+import DistanceRow from '../components/DistanceRow.astro';
+import FactRow from '../components/FactRow.astro';
+import Link from '../components/Link.astro';
+import Map from '../components/Map.astro';
+import Menu from '../components/Menu.astro';
+import Photo from '../components/Photo.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import Way from '../components/Way.astro';
+import { fill } from '../photos';
+import { outside, read, site } from '../site';
+import { hours, words } from '../words';
+
+const { seo, headline, ways, talk, photo } = await read('location');
+const { contact, ending, ask, villa: { name, location } } = await site();
+---
+
+<Site title={seo.title} description={seo.description} name={words.location} share={{ page: 'location', alt: photo.alt }}>
+  <Menu current={words.location} />
+  <main>
+    <Top title={headline} text={`${location.street}\n${location.area} ${location.postcode}`} />
+
+    <section class="flex flex-col gap-7 px-(--edge) lg:flex-row lg:justify-between lg:gap-0">
+      <div class="lg:w-[64.2%]"><Map name={name} place={`${location.pin.latitude},${location.pin.longitude}`} tall /></div>
+      <div class="flex flex-col items-start gap-7 lg:w-[31%] lg:justify-between">
+        <h2 class="type-h2 sr-only text-brown lg:not-sr-only">{words.howFar}</h2>
+        <dl class="rows w-full">{location.distances.map(({ place, distance }) => <DistanceRow place={place} distance={distance} />)}</dl>
+        <Link href={location.maps} {...outside}>{words.openMaps}</Link>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8 px-(--edge) pt-18 pb-20 lg:gap-16 lg:pt-28 lg:pb-34 min-[120rem]:pt-34 min-[120rem]:pb-40" data-reveal>
+      <h2 class="type-h2 text-brown">{words.gettingHere}</h2>
+      <ul class="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-0">{ways.map((way) => <Way {...way} />)}</ul>
+    </section>
+
+    <section class="on-dark flex flex-col bg-brown lg:min-h-[calc(280px+25vw)] lg:flex-row-reverse" style="--row-line: var(--color-line-dark)">
+      <div class="relative h-[260px] lg:h-auto lg:flex-1">
+        <Photo photo={photo} widths={[400, 700, 1000, 1300, 1800]} sizes={fill(photo.file, { width: '60vw', tall: 0.76 }, { width: '100vw', height: 260 })} class="absolute inset-0" />
+      </div>
+      <div class="flex flex-col gap-6 px-(--edge) py-14 lg:w-[min(41.667vw,240px+25vw)] lg:justify-between lg:gap-12 lg:pt-18 lg:pr-14 lg:pb-16 min-[120rem]:pt-22 min-[120rem]:pr-16 min-[120rem]:pb-18">
+        <h2 class="type-h2 text-white">{talk}</h2>
+        <dl class="rows no-end">
+          <FactRow label={words.whatsapp} value={contact.whatsapp} {...ask}>{words.whatsapp}<span class="hidden lg:inline">{' '}{words.andPhone}</span></FactRow>
+          <FactRow label={words.email} value={contact.email} href={`mailto:${contact.email}`} />
+          {contact.instagram && contact.instagramName && <FactRow label={words.instagram} value={contact.instagramName} href={contact.instagram} {...outside} />}
+          <div class="lg:hidden"><FactRow label={words.answers} value={hours(contact.hours, true)} /></div>
+          <div class="hidden lg:block"><FactRow label={words.answers} value={hours(contact.hours)} /></div>
+        </dl>
+      </div>
+    </section>
+
+    <Dates title={ending.title} />
+  </main>
+</Site>
+
+<style>
+  .no-end {
+    border-bottom: 0;
+  }
+</style>

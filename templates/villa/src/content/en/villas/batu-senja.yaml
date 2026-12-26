@@ -4,6 +4,36 @@ name: Villa Batu Senja
 times:
   arrive: '14:00'
   leave: '11:00'
+  note: Early flight or a late one? Drop your bags with Wayan and use the pool.
+
+# NOTE: invented, check: all texts of the page of the house, from here to "inside", and the bed sizes and details of the rooms.
+page:
+  seo:
+    title: The house, four bedrooms and a 14 metre pool in Kedungu
+    description: See each bedroom with its own bathroom, the living room, the kitchen and the garden of Villa Batu Senja, and everything that is in the house.
+  headline: Stone walls, old wood and room for eight.
+  text: Wayan’s father built the walls with stone from the river. The roof beams come from an old rice barn.
+  photo: { file: front.jpg, alt: 'The front of the stone house, with a wooden deck and a path through the grass' }
+
+living:
+  title: Where everybody meets
+  photo: { file: living.jpg, alt: The living room with sofas under a high wooden roof }
+  places:
+    - { name: Living room, text: 'Sofas for eight under the high roof, a fan, books and board games.' }
+    - { name: Kitchen, text: 'Gas stove, large fridge and an island with stools. Cook yourself, or ask Ketut.' }
+    - { name: Terrace, text: 'A long table, a hammock and shade until four in the afternoon.' }
+
+pool:
+  title: Fourteen metres of pool and a garden that is only yours.
+  text: 'The pool is 1.4 metres deep, with steps on the house side. It is cleaned before breakfast. The water is not heated: it is about 28 degrees all year.'
+  photo: { file: pool-terrace.jpg, alt: The pool and the garden from the terrace in the evening sun }
+
+inside:
+  lists:
+    - { name: Kitchen, items: [Gas stove and oven, Large fridge and freezer, Coffee press and kettle, 'Drinking water, refilled daily'] }
+    - { name: Rooms, items: [Air conditioning in every bedroom, Mosquito nets on request, Hairdryer in every bathroom, A safe in every room] }
+    - { name: Outside, items: [Sun beds and pool towels, Barbecue, Parking for two cars, Hammock on the terrace] }
+    - { name: For children and work, items: [Cot and high chair, Gate for the terrace doors, 'Wifi, 100 Mbps', A desk in the Bamboo room] }
 
 booking:
   most: 8
@@ -27,45 +57,44 @@ house:
 
 bedrooms:
   title: Four bedrooms, four bathrooms
+  pageTitle: Four bedrooms, each with its own bathroom
   rooms:
     - name: Bamboo room
       text: Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed.
       facts: [King bed, Ground floor, Garden view]
+      details:
+        - { label: Bed, value: 'King, 180 x 200' }
+        - { label: Bathroom, value: 'Walk-in shower, garden window' }
+        - { label: Also here, value: 'Air conditioning, desk' }
       photo: { file: bed-1.jpg, alt: A king bed with two cushions beside a window with green leaves }
+      second: { file: bath-2.jpg, alt: The shower of the Bamboo room with a window on the garden }
     - name: Alang-alang room
       text: The high grass roof is the original one. Room for a cot at the foot of the bed.
       facts: [King bed, Ground floor, Reading chair]
+      details:
+        - { label: Bed, value: 'King, 180 x 200' }
+        - { label: Bathroom, value: 'Stone bath and shower' }
+        - { label: Also here, value: 'Air conditioning, reading chair' }
       photo: { file: bed-3.jpg, alt: A bed under a high grass roof, with a red carpet on a wooden floor }
+      second: { file: bath-tall.jpg, alt: The bathroom of the Alang-alang room in brown stone }
     - name: Teak room
       text: Dark wood, a net over the bed and the outdoor shower behind the back door.
       facts: [Queen bed, Ground floor, Outdoor shower]
+      details:
+        - { label: Bed, value: 'Queen, 160 x 200' }
+        - { label: Bathroom, value: 'Indoors, with an outdoor shower' }
+        - { label: Also here, value: 'Fan and air conditioning' }
       photo: { file: bed-4.jpg, alt: A bed under a white net in a room of dark wood }
+      second: { file: shower.jpg, alt: The outdoor shower behind a wall of bamboo }
     - name: Pool room
       text: Six steps from the bed to the water.
       facts: [Two singles or a king, Ground floor, Pool view]
+      details:
+        - { label: Bed, value: 'Two singles or a king' }
+        - { label: Bathroom, value: 'Rain shower' }
+        - { label: Also here, value: 'Air conditioning, pool door' }
       photo: { file: bed-2.jpg, alt: A bed with two cushions between two lamps }
-
-photos:
-  title: Look around
-  photos:
-    - { file: living.jpg, alt: The living room with sofas under a high wooden roof }
-    - { file: garden.jpg, alt: The garden side of the house, with large leaves under the roof }
-    - { file: pool-side.jpg, alt: The pool and the house under a pink evening sky }
-    - { file: bath.jpg, alt: A bathroom in dark stone with a round mirror }
-    - { file: soap.jpg, alt: A soap bottle in a wall niche beside the shower }
-    - { file: stairs.jpg, alt: An iron spiral staircase to the roof }
-    - { file: terrace.jpg, alt: The covered terrace with a hammock }
-    - { file: hero.jpg, alt: The stone house behind the long pool at dusk }
-    - { file: pool-day.jpg, alt: The pool and the open living room by day }
-    - { file: pool-dusk.jpg, alt: The pool in the last light of the evening }
-    - { file: deck.jpg, alt: A wooden deck along the stone wall }
-    - { file: window.jpg, alt: A wooden window in the stone wall }
-    - { file: window-tall.jpg, alt: Purple bougainvillea over a window }
-    - { file: leaves.jpg, alt: Green leaves in front of a stone wall }
-    - { file: bed-1.jpg, alt: The bed in the Bamboo room }
-    - { file: bed-3.jpg, alt: The Alang-alang room under its grass roof }
-    - { file: bed-4.jpg, alt: The Teak room with a net over the bed }
-    - { file: bed-2.jpg, alt: The bed in the Pool room }
+      second: { file: soap.jpg, alt: A soap bottle in a wall niche beside the shower }
 
 rates:
   title: One price for the whole house
@@ -103,10 +132,13 @@ location:
     latitude: -8.607
     longitude: 115.078
   distances:
-    - { place: Kedungu beach, distance: 10 min walk }
-    - { place: Tanah Lot temple, distance: 15 min drive }
-    - { place: Canggu, distance: 35 min drive }
-    - { place: Bali airport, distance: 75 min drive }
+    - { place: Kedungu beach, distance: 10 min walk, home: true }
+    # NOTE: invented, check: the coffee place and the supermarket.
+    - { place: Coffee and breakfast place, distance: 12 min walk, home: false }
+    - { place: Supermarket, distance: 10 min drive, home: false }
+    - { place: Tanah Lot temple, distance: 15 min drive, home: true }
+    - { place: Canggu, distance: 35 min drive, home: true }
+    - { place: Bali airport, distance: 75 min drive, home: true }
 
 review:
   rating: 4.9

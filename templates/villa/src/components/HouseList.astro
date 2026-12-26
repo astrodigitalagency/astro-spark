@@ -1,0 +1,15 @@
+---
+// FigCraft "Villa/House list".
+import IncludedRow from './IncludedRow.astro';
+
+interface Props {
+  name: string;
+  items: string[];
+}
+const { name, items } = Astro.props;
+---
+
+<div class="flex flex-col gap-3 lg:gap-3.5">
+  <h3 class="type-h3 text-brown">{name}</h3>
+  <ul class="flex flex-col gap-3 lg:gap-3.5">{items.map((item) => <IncludedRow>{item}</IncludedRow>)}</ul>
+</div>

@@ -13,7 +13,11 @@ export const collections = {
   contact: defineCollection({ loader: file('contact'), schema: sections.contact }),
   top: defineCollection({ loader: file('top'), schema: sections.top }),
   intro: defineCollection({ loader: file('intro'), schema: sections.intro }),
-  extras: defineCollection({ loader: file('extras'), schema: sections.extras }),
+  experiences: defineCollection({ loader: file('experiences'), schema: sections.experiences }),
+  gallery: defineCollection({ loader: file('gallery'), schema: sections.gallery }),
+  location: defineCollection({ loader: file('location'), schema: sections.location }),
   questions: defineCollection({ loader: file('questions'), schema: sections.questions }),
   ending: defineCollection({ loader: file('ending'), schema: sections.ending }),
+  privacy: defineCollection({ loader: file('privacy'), schema: sections.privacy }),
+  missing: defineCollection({ loader: file('missing'), schema: sections.missing }),
 };

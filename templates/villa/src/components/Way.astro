@@ -1,0 +1,13 @@
+---
+// FigCraft "Villa/Way".
+interface Props {
+  name: string;
+  text: string;
+}
+const { name, text } = Astro.props;
+---
+
+<li class="flex flex-col gap-2 lg:w-[30.95%] lg:max-w-[480px] lg:gap-3">
+  <h3 class="type-h3 text-brown">{name}</h3>
+  <p class="type-body-l">{text}</p>
+</li>

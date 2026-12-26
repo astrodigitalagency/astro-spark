@@ -1,71 +1,52 @@
 ---
 // Home. FigCraft page "06 Spark designs": "Villa Home · Mobile", "· Desktop" and "· Large desktop".
-import { getCollection, getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
-import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
-import sans from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
-import Base from 'spark-core/Base.astro';
-import '../styles/global.css';
-import { addDays, message, whatsappLink } from '../booking';
 import { business } from '../business';
 import { photo } from '../photos';
 import { rupiah, stayText } from '../rates';
-import { words } from '../words';
+import { outside, read, site } from '../site';
+import { inWords, words } from '../words';
 import Booking from '../components/Booking.astro';
 import Button from '../components/Button.astro';
 import DistanceRow from '../components/DistanceRow.astro';
 import ExtraRow from '../components/ExtraRow.astro';
 import FactRow from '../components/FactRow.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import IncludedRow from '../components/IncludedRow.astro';
 import Link from '../components/Link.astro';
 import Map from '../components/Map.astro';
+import Menu from '../components/Menu.astro';
 import Photo from '../components/Photo.astro';
 import QuestionRow from '../components/QuestionRow.astro';
 import RateRow from '../components/RateRow.astro';
 import Rating from '../components/Rating.astro';
 import RoomCard from '../components/RoomCard.astro';
+import Site from '../components/Site.astro';
 import Slider from '../components/Slider.astro';
 import SliderButtons from '../components/SliderButtons.astro';
 import WhatsAppMessage from '../components/WhatsAppMessage.astro';
 
-const lang = 'en';
-const data = <T,>(entry: { data: T } | undefined) => {
-  if (!entry) throw new Error(`A file is missing in src/content/${lang}`);
-  return entry.data;
-};
-const contact = data(await getEntry('contact', lang));
-const top = data(await getEntry('top', lang));
-const intro = data(await getEntry('intro', lang));
-const extras = data(await getEntry('extras', lang));
-const questions = data(await getEntry('questions', lang));
-const ending = data(await getEntry('ending', lang));
-const [first] = await getCollection('villas', ({ id }) => id.startsWith(`${lang}/`));
-if (!first) throw new Error(`No villa in src/content/${lang}/villas`);
-const villa = first.data;
-const { booking, house, bedrooms, photos, rates, location, review } = villa;
-const [living, garden, pool, bath, soap, stairs, terrace] = photos.photos;
-
-// The dates of the design. Once they have passed, the script in Booking.astro moves them on by whole weeks.
-const arrive = '2027-03-12';
-const leave = addDays(arrive, booking.nights);
-const text = message(booking.message, { guests: booking.guests === 1 ? words.booking.one : words.booking.more.replace('{n}', String(booking.guests)), arrive, leave });
-const ask = { href: whatsappLink(contact.whatsapp, text), target: '_blank', rel: 'noopener', 'data-booking-link': true };
+const top = await read('top');
+const intro = await read('intro');
+const experiences = await read('experiences');
+const gallery = await read('gallery');
+const questions = await read('questions');
+const { contact, ending, villa, stay, text, ask, links } = await site();
+const { booking, house, bedrooms, rates, location, review } = villa;
+const [living, garden, pool, bath, soap, stairs, terrace] = gallery.home;
+const allPhotos = gallery.groups.reduce((sum, { photos }) => sum + photos.length, 0);
+const extras = experiences.list.filter(({ home }) => home).sort((a, b) => a.home!.place - b.home!.place);
+const { arrive, leave } = stay;
 const seasons = rates.seasons.map(({ name, periods, price, nights }) => ({ name, periods, price, nights }));
-const outside = { target: '_blank', rel: 'noopener' };
 
 const home = new URL('/', Astro.site).href;
 const pictures = await Promise.all([top.photo, house.photo, pool].map(async ({ file }) => new URL((await getImage({ src: photo(file), width: 1200, format: 'jpeg' })).src, home).href));
-
-const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questions') => ({ label: words[id], href: `#${id}` });
 ---
 
-<Base title={top.seo.title} description={top.seo.description} siteName={contact.name} lang={lang} icon={photo(contact.icon)} color="#cdb5a3" fonts={[serif, sans]}
-  share={{ src: '/share.jpg', alt: `${top.headline} ${top.photo.alt}` }} business={business(contact, villa, { url: home, description: top.seo.description, photos: pictures })}>
+<Site title={top.seo.title} description={top.seo.description} color="#cdb5a3" share={{ page: 'home', alt: `${top.headline} ${top.photo.alt}` }}
+  business={business(contact, villa, { url: home, description: top.seo.description, photos: pictures })}>
   <Hero headline={top.headline} photo={top.photo}>
-    <Header slot="header" name={contact.shortName} logo={contact.logo} links={[to('house'), to('bedrooms'), to('rates'), to('location')]} button={{ label: words.askDates, ...ask }} />
+    <Menu slot="header" />
     <Booking words={words.booking} text={booking.message} whatsapp={contact.whatsapp} most={booking.most} guests={booking.guests} arrive={arrive} leave={leave} />
   </Hero>
 
@@ -74,7 +55,7 @@ const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questi
       <div class="flex flex-col items-start gap-8 lg:w-[47.62%] lg:max-w-[690px] lg:gap-10" data-reveal>
         <p class="type-lead text-brown">{intro.lead}</p>
         <p class="type-body-l max-w-[520px]">{intro.text}</p>
-        <Link href="#house">{words.seeHouse}</Link>
+        <Link href={links.house.href}>{words.seeHouse}</Link>
       </div>
       <Photo photo={intro.photo} sizes="(min-width: 64rem) 46vw, calc(100vw - 48px)" class="h-[420px] lg:h-[760px] lg:w-[45.7%] min-[120rem]:h-[920px]" />
     </section>
@@ -99,15 +80,22 @@ const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questi
       </Slider>
     </section>
 
-    <section class="section on-dark bg-brown lg:pb-28 min-[120rem]:pb-34" style="--row-line: var(--color-line-dark)">
-      <h2 class="type-h2 text-white" data-reveal>{extras.title}</h2>
-      <ul class="rows mt-10 lg:mt-14">
-        {extras.list.map(({ name, photo: { file, alt }, ...extra }) => <ExtraRow title={name} {...extra} photo={photo(file)} alt={alt} />)}
-      </ul>
-    </section>
+    {
+      extras.length > 0 && (
+        <section class="section on-dark bg-brown lg:pb-28 min-[120rem]:pb-34" style="--row-line: var(--color-line-dark)">
+      <h2 class="type-h2 text-white lg:mr-40" data-reveal>{experiences.title}</h2>
+          <ul class="rows mt-10 lg:mt-14">
+            {extras.map(({ name, home, price, photo: { file, alt } }) => <ExtraRow title={name} text={home!.text} price={price} photo={photo(file)} alt={alt} />)}
+          </ul>
+          {experiences.list.length > extras.length && (
+            <p class="all mt-10 lg:mt-0"><Link href={links.experiences.href} class="light">{words.allExperiences.replace('{n}', inWords(experiences.list.length))}</Link></p>
+          )}
+        </section>
+      )
+    }
 
     <section id="photos" class="section flex flex-col gap-7 lg:gap-12">
-      <h2 class="type-h2 text-brown lg:mr-40" data-reveal>{photos.title}</h2>
+      <h2 class="type-h2 text-brown lg:mr-40" data-reveal>{gallery.title}</h2>
       <div class="photos" data-reveal>
         <div>
           <Photo photo={living} sizes="(min-width: 64rem) 25vw, 45vw" class="order-2 lg:order-none lg:grow-[480]" />
@@ -125,7 +113,7 @@ const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questi
           <Photo photo={terrace} sizes="(min-width: 64rem) 25vw, 45vw" class="order-5 lg:order-none lg:grow-[408]" />
         </div>
       </div>
-      <p class="all"><Link href="/gallery">{words.allPhotos.replace('{n}', String(photos.photos.length))}</Link></p>
+      <p class="all"><Link href={links.gallery.href}>{words.allPhotos.replace('{n}', String(allPhotos))}</Link></p>
     </section>
 
     <section id="rates" class="section grid gap-8 bg-light-sand lg:grid-cols-[minmax(0,400px)_58%] lg:grid-rows-[auto_1fr_auto] lg:justify-between lg:gap-y-0" style="--row-line: var(--color-brown)">
@@ -165,7 +153,7 @@ const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questi
       </div>
       <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1"><Map name={villa.name} place={`${location.pin.latitude},${location.pin.longitude}`} /></div>
       <div class="flex flex-col items-start gap-7 lg:gap-8">
-        <dl class="rows w-full">{location.distances.map((row) => <DistanceRow {...row} />)}</dl>
+        <dl class="rows w-full">{location.distances.filter(({ home }) => home).map(({ place, distance }) => <DistanceRow place={place} distance={distance} />)}</dl>
         <Link href={location.maps} {...outside}>{words.openMaps}</Link>
       </div>
     </section>
@@ -185,26 +173,7 @@ const to = (id: 'house' | 'bedrooms' | 'photos' | 'rates' | 'location' | 'questi
       </div>
     </section>
   </main>
-
-  <Footer
-    name={contact.shortName}
-    address={[location.street, `${location.area} ${location.postcode}`]}
-    groups={[
-      { title: words.look, links: [to('house'), to('bedrooms'), to('photos')] },
-      { title: words.plan, links: [to('rates'), to('location'), to('questions')] },
-      {
-        title: words.talk,
-        links: [
-          { label: contact.whatsapp, href: `tel:${contact.whatsapp.replaceAll(' ', '')}` },
-          { label: contact.email, href: `mailto:${contact.email}` },
-          ...(contact.instagram ? [{ label: 'Instagram', href: contact.instagram }] : []),
-        ],
-      },
-    ]}
-    legal={[{ label: words.privacy, href: '/privacy' }]}
-    copyright={`© ${new Date().getFullYear()} ${contact.name}`}
-  />
-</Base>
+</Site>
 
 <style>
   /* Phones: two columns, without the garden and the soap. From 1024 px: three columns with their own heights. */

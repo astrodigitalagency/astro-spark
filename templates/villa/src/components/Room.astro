@@ -1,0 +1,78 @@
+---
+// FigCraft "Villa/Room": bed and bathroom beside each other. On large screens every second room has the bed on the right.
+// On a phone the photos slide, the bed first.
+import { fill } from '../photos';
+import DistanceRow from './DistanceRow.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  name: string;
+  text: string;
+  details: { label: string; value: string }[];
+  photo: { file: string; alt: string };
+  second: { file: string; alt: string };
+}
+const { name, text, details, photo, second } = Astro.props;
+const widths = [400, 700, 1000, 1300, 1800];
+---
+
+<li class="room flex flex-col gap-5 lg:gap-10" data-reveal>
+  <div class="photos" tabindex="0" role="group" aria-label={name}>
+    <Photo photo={photo} widths={widths} sizes={fill(photo.file, { width: '62vw', tall: 0.68 }, { width: '300px', height: 280 })} class="bed" />
+    <Photo photo={second} widths={widths} sizes={fill(second.file, { width: '31vw', tall: 1.36 }, { width: '200px', height: 280 })} class="bath" />
+  </div>
+  <div class="flex flex-col gap-5 lg:flex-row lg:justify-between">
+    <div class="flex flex-col gap-2.5 lg:w-[41.6%] lg:gap-4">
+      <h3 class="type-lead text-brown">{name}</h3>
+      <p class="type-body-l max-w-[480px]">{text}</p>
+    </div>
+    <dl class="divide-y divide-line lg:w-[49.4%] min-[120rem]:w-[48.6%]">{details.map(({ label, value }) => <DistanceRow place={label} distance={value} />)}</dl>
+  </div>
+</li>
+
+<style>
+  .photos {
+    display: flex;
+    gap: 10px;
+    height: 280px;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    outline-offset: -2px;
+    & :global(picture) {
+      flex: none;
+      scroll-snap-align: start;
+    }
+    & :global(.bed) {
+      width: 300px;
+    }
+    & :global(.bath) {
+      width: 200px;
+    }
+    @media (min-width: 64rem) {
+      gap: 16px;
+      height: min(41.667vw, 180px + 29.167vw);
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      & :global(picture) {
+        width: auto;
+        min-width: 0;
+      }
+      & :global(.bed) {
+        flex: 2 1 0;
+      }
+      & :global(.bath) {
+        flex: 1 1 0;
+      }
+    }
+  }
+  @media (min-width: 64rem) {
+    .room:nth-child(even) .photos {
+      flex-direction: row-reverse;
+    }
+  }
+</style>

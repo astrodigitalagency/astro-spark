@@ -1,0 +1,162 @@
+---
+// FigCraft: "Villa Gallery · Mobile", "· Desktop" and "· Large desktop", and "· Photo open".
+import { getImage } from 'astro:assets';
+import Dates from '../components/Dates.astro';
+import Link from '../components/Link.astro';
+import Menu from '../components/Menu.astro';
+import Photo from '../components/Photo.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import { phone, rows } from '../gallery';
+import { fill, photo } from '../photos';
+import { read, site } from '../site';
+import { words } from '../words';
+
+const { seo, title, groups } = await read('gallery');
+const { ending } = await site();
+
+// Height of a row for a width of 1344: one photo, a wide and a tall one, two alike, three.
+const HEIGHT = { one: 760, mixed: 580, two: 440, three: 300 };
+
+const shown = await Promise.all(
+  groups.map(async ({ title, photos }, g) => {
+    const shapes = photos.map(({ file }) => photo(file).width / photo(file).height);
+    const wide = shapes.map((shape) => shape >= 1);
+    const places = phone(wide);
+    const large = await Promise.all(
+      photos.map(({ file }) => {
+        const src = photo(file);
+        return getImage({ src, format: 'webp', width: Math.min(1600, src.width), widths: [...new Set([800, 1200, 1600].map((width) => Math.min(width, src.width)))] });
+      }),
+    );
+    return {
+      title,
+      id: `group-${g + 1}`,
+      count: photos.length === 1 ? words.onePhoto : words.photoCount.replace('{n}', String(photos.length)),
+      rows: rows(wide, g === 0).map((row) => {
+        const mixed = row.length === 2 && wide[row[0]] !== wide[row[1]];
+        const height = row.length === 1 ? HEIGHT.one : row.length === 3 ? HEIGHT.three : mixed ? HEIGHT.mixed : HEIGHT.two;
+        const parts = row.map((i) => (mixed ? (wide[i] ? 16 : 9) : 1));
+        const all = parts.reduce((sum, part) => sum + part, 0);
+        return {
+          height,
+          photos: row.map((i, n) => {
+            const part = parts[n] / all;
+            const order = places.findIndex((place) => place.photo === i);
+            const { full } = places[order];
+            return {
+              ...photos[i],
+              part: parts[n],
+              order,
+              full,
+              shape: shapes[i].toFixed(4),
+              large: large[i],
+              sizes: fill(photos[i].file, { width: `${Math.round(part * 93)}vw`, tall: height / (1344 * part) }, full ? { width: '100vw - 48px', height: 230 } : { width: '50vw - 29px', height: 210 }),
+            };
+          }),
+        };
+      }),
+    };
+  }),
+);
+---
+
+<Site title={seo.title} description={seo.description} name={words.gallery} share={{ page: 'gallery', alt: groups[0].photos[0].alt }}>
+  <Menu current={words.gallery} />
+  <main>
+    <Top title={title} class="gallery-top">
+      {
+        shown.length > 1 && (
+          <ul class="mt-1 flex flex-wrap gap-x-6 gap-y-4 lg:mt-0 lg:justify-end lg:gap-x-7">
+            {shown.map(({ title, id }) => <li class="flex"><Link href={`#${id}`}>{title}</Link></li>)}
+          </ul>
+        )
+      }
+    </Top>
+    <div class="flex flex-col gap-18 px-(--edge) pb-20 lg:gap-30 lg:pt-6 lg:pb-34 min-[120rem]:pb-40">
+      {
+        shown.map(({ title, id, count, rows }, g) => (
+          <section id={id} class="flex scroll-mt-6 flex-col gap-6 lg:gap-9">
+            <div class="flex items-end justify-between gap-4">
+              <h2 class="type-h2 text-brown">{title}</h2>
+              <p class="shrink-0 text-mute">{count}</p>
+            </div>
+            <div class="photos">
+              {rows.map(({ height, photos }, r) => (
+                <div class="row" style={`--row: 1344 / ${height}`}>
+                  {photos.map(({ file, alt, part, order, full, shape, large, sizes }) => (
+                    <a href={large.src} data-photo={large.srcSet.attribute || `${large.src} ${large.options.width}w`} data-shape={shape} class:list={['photo', { full }]} style={`--part: ${part}; order: ${order}`}>
+                      <Photo photo={{ file, alt }} widths={[400, 700, 1000, 1300, 1800]} sizes={sizes} class="h-full" first={g === 0 && r === 0} />
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+    <Dates title={ending.question} />
+  </main>
+  <PhotoViewer />
+</Site>
+
+<style>
+  :global(.gallery-top) {
+    padding-bottom: 48px;
+    @media (min-width: 64rem) {
+      padding-bottom: 56px;
+    }
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    @media (min-width: 64rem) {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+  .row {
+    display: contents;
+    @media (min-width: 64rem) {
+      display: flex;
+      gap: 16px;
+      aspect-ratio: var(--row);
+    }
+  }
+  .photo {
+    position: relative;
+    display: block;
+    height: 210px;
+    min-width: 0;
+    overflow: hidden;
+    cursor: zoom-in;
+    /* Out of the flow, so the photo itself never makes its row higher. */
+    & :global(picture) {
+      position: absolute;
+      inset: 0;
+    }
+    & :global(img) {
+      transition: scale 600ms var(--ease-calm);
+    }
+    @media (hover: hover) {
+      &:hover :global(img) {
+        scale: 1.02;
+      }
+    }
+    @media (min-width: 64rem) {
+      flex: var(--part) 1 0;
+      height: auto;
+    }
+  }
+  .full {
+    grid-column: span 2;
+    height: 230px;
+    @media (min-width: 64rem) {
+      height: auto;
+    }
+  }
+</style>

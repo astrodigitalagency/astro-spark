@@ -1,0 +1,14 @@
+# NOTE: invented, check: all texts of this page, and the price of the airport pickup.
+seo:
+  title: Where to find Villa Batu Senja, Kedungu, Bali
+  description: Ten minutes on foot from Kedungu beach and 75 minutes from Bali airport. The map, how to get here, and how to reach us by WhatsApp, phone or email.
+headline: "Ten minutes from the sea,\non foot."
+ways:
+  - name: From the airport
+    text: Wayan’s cousin waits with your name on a board. Free from 4 nights, otherwise Rp 400.000.
+  - name: By taxi or app
+    text: Show the driver “Villa Batu Senja, Kedungu”. The apps can bring you here, but few cars wait nearby to take you back.
+  - name: The last 200 metres
+    text: After the small temple the road gets narrow. Turn left at the stone wall with the bougainvillea.
+talk: Talk to Wayan
+photo: { file: window.jpg, alt: A wooden window in the stone wall with purple bougainvillea }

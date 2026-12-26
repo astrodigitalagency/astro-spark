@@ -2,7 +2,8 @@
 export const words = {
   house: 'The house',
   bedrooms: 'Bedrooms',
-  photos: 'Photos',
+  experiences: 'Experiences',
+  gallery: 'Gallery',
   rates: 'Rates',
   location: 'Location',
   questions: 'Questions',
@@ -15,9 +16,30 @@ export const words = {
   send: 'Send on WhatsApp',
   ready: 'Your message, ready to send',
   seeHouse: 'See the house',
+  allExperiences: 'See all {n}',
   allPhotos: 'See all {n} photos',
   moreReviews: 'Read more reviews',
   openMaps: 'Open in Google Maps',
+  photoCount: '{n} photos',
+  onePhoto: '1 photo',
+  inside: 'What is in the house',
+  checkIn: 'Check-in from',
+  checkOut: 'Check-out until',
+  howFar: 'How far is it',
+  gettingHere: 'Getting here',
+  whatsapp: 'WhatsApp',
+  andPhone: 'and phone',
+  email: 'Email',
+  instagram: 'Instagram',
+  answers: 'Answers',
+  updated: 'Last updated {date}',
+  inShort: 'In short',
+  notFound: 'Page not found',
+  back: 'Back to the villa',
+  seePhotos: 'See the photos',
+  findWay: 'Find the way',
+  home: 'Home',
+  viewer: { photos: 'Photos, large', of: '{i} of {n}', close: 'Close', previous: 'Previous photo', next: 'Next photo' },
   previousRoom: 'Previous room',
   nextRoom: 'Next room',
   perNight: 'per night',
@@ -25,3 +47,19 @@ export const words = {
   rating: '{rating} from {count} reviews on Google',
   booking: { guests: 'We are', arrive: 'arriving', leave: 'leaving', button: 'Ask on WhatsApp', one: '1 guest', more: '{n} guests' },
 };
+
+const numbers = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/** 6 becomes "six". */
+export const inWords = (n: number) => numbers[n] ?? String(n);
+
+/** 08:00 and 21:00 become "8 in the morning until 9 at night", or "8:00 until 21:00" when short. */
+export function hours({ from, until }: { from: string; until: string }, short = false) {
+  const say = (time: string) => {
+    const [hour, minutes] = time.split(':');
+    const h = Number(hour);
+    if (short) return `${h}:${minutes}`;
+    const part = h < 12 ? 'in the morning' : h < 18 ? 'in the afternoon' : h < 21 ? 'in the evening' : 'at night';
+    return `${h % 12 || 12}${minutes === '00' ? '' : `:${minutes}`} ${part}`;
+  };
+  return `${say(from)} until ${say(until)}`;
+}

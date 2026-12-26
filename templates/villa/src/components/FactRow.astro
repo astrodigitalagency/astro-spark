@@ -1,13 +1,38 @@
 ---
 // FigCraft "Villa/Fact row", on the brown ground. The rows go in a <dl class="rows">.
-interface Props {
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
   label: string;
   value: string;
+  href?: string;
 }
-const { label, value } = Astro.props;
+const { label, value, href, ...rest } = Astro.props;
 ---
 
 <div class="flex items-center justify-between gap-3 py-[13px] lg:gap-4 lg:py-3">
-  <dt class="text-sand">{label}</dt>
-  <dd class="type-body-l text-right text-white">{value}</dd>
+  <dt class="shrink-0 text-sand"><slot>{label}</slot></dt>
+  <dd class="type-body-l text-right wrap-anywhere text-white">{href ? <a class="quiet" href={href} {...rest}>{value}</a> : value}</dd>
 </div>
+
+<style>
+  .quiet {
+    position: relative;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 200ms ease-out;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -8px 0;
+    }
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+    &:active {
+      opacity: 0.7;
+    }
+  }
+</style>

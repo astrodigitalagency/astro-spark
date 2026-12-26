@@ -1,0 +1,49 @@
+# NOTE: invented, check: title and description, headline and text, the surf lesson, the massage and Tanah Lot with their prices, all lengths of time, and the note and message at the end.
+seo:
+  title: Experiences at Villa Batu Senja, from breakfast to surfing
+  description: Breakfast in the pool, a walk through the rice fields, a surf lesson, a Balinese dinner, a massage or Tanah Lot at sunset. Ask Wayan the day before.
+headline: Six things to do, and one person to ask.
+text: You pay at the end of your stay. If it rains, we move it to another day.
+list:
+  - name: Breakfast in the pool
+    text: Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats.
+    when: 7 until 10 in the morning
+    price: Rp 150.000 per person
+    photo: { file: breakfast.jpg, alt: 'A floating tray with nasi goreng, fruit, juice and coffee' }
+    home:
+      place: 1
+      text: Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats. Served from 7 until 10.
+  - name: A morning in the rice fields
+    text: A walk along the irrigation channels with Wayan, back before it gets hot. Easy enough for children.
+    when: 2 hours
+    price: Rp 200.000 per person
+    photo: { file: rice.jpg, alt: Rice terraces with coconut palms }
+    home:
+      place: 3
+      text: A two-hour walk along the irrigation channels with Wayan, back before it gets hot. Easy enough for children.
+  - name: A surf lesson at Kedungu
+    text: Putu grew up on this beach. He brings the boards and picks the hour with the softest waves.
+    when: 2 hours
+    price: Rp 450.000 per person
+    photo: { file: surf.jpg, alt: A surfer with a board walks along the beach under a pink sky }
+  - name: Balinese dinner at home
+    text: 'Ketut cooks at the villa: sate lilit, lawar, sambal matah and rice from the field behind the wall.'
+    when: You set the time
+    price: Rp 275.000 per person, from 4 people
+    photo: { file: dinner.jpg, alt: A table with rice and small Balinese dishes }
+    home:
+      place: 2
+      text: 'Ketut cooks at the villa: sate lilit, lawar, sambal matah and rice from the field behind the wall. You set the time.'
+  - name: A massage on the terrace
+    text: Ibu Sari brings her table, her oil and strong hands. After a day of surfing, book her for the whole family.
+    when: 1 hour
+    price: Rp 250.000 per person
+    photo: { file: massage.jpg, alt: A back massage on a table with a blue and white cloth }
+  - name: Tanah Lot at sunset
+    text: Wayan drives you there late, when the buses leave, and knows where to stand.
+    when: 3 hours
+    price: Rp 600.000 per car
+    photo: { file: tanah-lot.jpg, alt: The sun goes down over the sea behind the temple rock }
+title: Ask Wayan the day before
+note: Before six in the evening is best, so Ketut can still go to the market.
+message: Hi Wayan, can we have breakfast in the pool tomorrow at 8? We are 4 guests.

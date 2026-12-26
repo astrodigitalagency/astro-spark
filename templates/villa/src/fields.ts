@@ -22,6 +22,8 @@ export const sections = {
     whatsapp: phone('WhatsApp number', { help: 'All booking buttons go here.' }),
     email: email('Email'),
     instagram: link('Instagram').optional(),
+    instagramName: text('Name on Instagram', 31, { help: 'With the @. Shown on the Location page.' }).optional(),
+    hours: group('When you answer', { from: time('From'), until: time('Until') }, { help: 'Bali time.' }),
   }),
 
   top: group('Home, top', {
@@ -36,19 +38,49 @@ export const sections = {
     photo: photo('Photo', 'tall', 1300),
   }),
 
-  extras: group('Extras', {
-    title: text('Title', 36),
+  experiences: group('Experiences', {
+    seo: seo(),
+    headline: paragraph('Headline', 60),
+    text: paragraph('Text beside it', 125),
     list: list(
-      'Extras',
-      group('Extra', {
+      'Experiences',
+      group('Experience', {
         name: text('Name', 32),
         text: paragraph('Text', 125),
+        when: text('When or how long', 32),
         price: text('Price', 44, { help: 'With the words around it: "Rp 150.000 per person".' }),
-        photo: photo('Photo', 'wide', 1000),
+        photo: photo('Photo', 'any', 1600, { help: 'The page shows number 2 and 3 tall, the others wide; then the same again.' }),
+        home: group('On Home', { place: count('Place', 1, 6), text: paragraph('Text on Home', 125) }, { help: 'Leave this out for an experience that is only on its own page. Three on Home is best.' }).optional(),
       }),
       1,
-      6,
+      12,
     ),
+    title: text('Title above the list on Home and above the message', 36),
+    note: paragraph('Text beside the message', 100),
+    message: paragraph('WhatsApp message', 200),
+  }),
+
+  gallery: group('Photos', {
+    seo: seo(),
+    title: text('Title', 24),
+    home: list('On Home', photo('Photo', 'any', 1300), 7, 7, { help: 'Number 1 and 7 tall, number 3 wide.' }),
+    groups: list(
+      'Gallery',
+      group('Group', {
+        title: text('Title', 24),
+        photos: list('Photos', photo('Photo', 'any', 1600), 1, 30, { help: 'Wide and tall photos may be mixed: the page finds a place for each. Start the first group with a wide one.' }),
+      }),
+      1,
+      8,
+    ),
+  }),
+
+  location: group('Location and contact, page', {
+    seo: seo(),
+    headline: paragraph('Headline', 60),
+    ways: list('Getting here', group('Way', { name: text('Name', 28), text: paragraph('Text', 125) }), 1, 3),
+    talk: text('Title above phone and email', 24),
+    photo: photo('Photo', 'wide', 1300),
   }),
 
   questions: group('Questions', {
@@ -56,10 +88,18 @@ export const sections = {
     list: list('Questions', group('Question', { question: text('Question', 48), answer: paragraph('Answer', 400) }), 1, 12),
   }),
 
-  ending: group('Home, end', {
-    title: text('Title', 24),
+  ending: group('Ask for dates', {
+    title: text('Title on Home and Location', 24),
+    question: text('Title on the other pages', 36),
     note: text('When you answer', 80),
     photo: photo('Photo', 'wide', 1920),
+  }),
+
+  privacy: group('Privacy, page', { seo: seo() }, { help: 'The text of the page is the same on every site and follows the law. Your name, address, email and number are filled in.' }),
+
+  missing: group('Page not found', {
+    title: text('Title', 40),
+    text: paragraph('Text', 100),
   }),
 };
 
@@ -70,6 +110,14 @@ export const villa = group('Villa', {
   times: group('Check-in and check-out', {
     arrive: time('Check-in from'),
     leave: time('Check-out until'),
+    note: paragraph('Text beside the times', 100),
+  }),
+
+  page: group('Page of the villa, top', {
+    seo: seo(),
+    headline: paragraph('Headline', 60),
+    text: paragraph('Text beside it', 125),
+    photo: photo('Large photo', 'wide', 2400),
   }),
 
   booking: group('Booking sentence', {
@@ -79,30 +127,44 @@ export const villa = group('Villa', {
     message: filled('WhatsApp message', 200, ['guests', 'arrive', 'leave'], { help: '{guests}, {arrive} and {leave} are filled in with the choices of the visitor.' }),
   }).refine(({ guests, most }) => guests <= most, 'More guests at the start than fit in the villa'),
 
-  house: group('The house', {
+  house: group('Home, the house', {
     title: text('Title', 24),
     facts: list('Facts', fact, 3, 8),
     photo: photo('Photo', 'wide', 1920),
   }),
 
   bedrooms: group('Bedrooms', {
-    title: text('Title', 44),
+    title: text('Title on Home', 44),
+    pageTitle: text('Title on the page of the villa', 60),
     rooms: list(
       'Rooms',
       group('Room', {
         name: text('Name', 24),
         text: paragraph('Text', 95),
-        facts: list('Facts', text('Fact', 24), 1, 3, { help: 'Bed, floor, view.' }),
-        photo: photo('Photo', 'wide', 1300),
+        facts: list('Facts on Home', text('Fact', 24), 1, 3, { help: 'Bed, floor, view.' }),
+        details: list('Facts on the page of the villa', group('Row', { label: text('Name', 16), value: text('Text', 36) }), 1, 5),
+        photo: photo('Photo of the bed', 'wide', 1300),
+        second: photo('Photo of the bathroom', 'tall', 1300),
       }),
       1,
       10,
     ),
   }),
 
-  photos: group('Photos', {
-    title: text('Title', 24),
-    photos: list('Photos', photo('Photo', 'any', 1300), 7, 60, { help: 'The first seven are on Home, the others only on the Gallery page. Number 1 and 7 tall, number 3 wide.' }),
+  living: group('Living areas', {
+    title: text('Title', 36),
+    photo: photo('Photo', 'tall', 1300),
+    places: list('Places', group('Place', { name: text('Name', 24), text: paragraph('Text', 100) }), 1, 4),
+  }),
+
+  pool: group('Pool and garden', {
+    title: text('Title', 80),
+    text: paragraph('Text', 200),
+    photo: photo('Large photo', 'wide', 2400),
+  }),
+
+  inside: group('What is in the house', {
+    lists: list('Lists', group('List', { name: text('Name', 24), items: list('Items', text('Item', 36), 1, 8) }), 1, 8),
   }),
 
   rates: group('Rates', {
@@ -133,7 +195,7 @@ export const villa = group('Villa', {
       latitude: z.number().min(-11).max(6).meta({ title: 'Latitude', kind: 'number' }),
       longitude: z.number().min(95).max(141).meta({ title: 'Longitude', kind: 'number' }),
     }),
-    distances: list('Distances', group('Place', { place: text('Place', 24), distance: text('How far', 16) }), 1, 8),
+    distances: list('Distances', group('Place', { place: text('Place', 28), distance: text('How far', 16), home: yesNo('Also on Home') }), 1, 8),
   }),
 
   review: group('Review', {
