@@ -5,9 +5,13 @@
   "exports": {
     "./Base.astro": "./src/Base.astro",
     "./motion.css": "./src/motion.css",
-    "./fields": "./src/fields.ts"
+    "./fields": "./src/fields.ts",
+    "./integration": "./src/integration.js"
   },
   "peerDependencies": {
     "astro": "^7.5.3"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8"
   }
 }

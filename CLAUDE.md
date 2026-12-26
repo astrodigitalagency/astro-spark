@@ -6,11 +6,13 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
 - Plans, decisions and status are in the private repo `astro-digital-v3` (`docs/SPARK-BUILD-PLAYBOOK.md`, `docs/DECISIONS.md`, `coordination/HANDOFF.md`). Read those first. Work item of the villa: ADV3-94.
 
 ## Layout
-- `packages/spark-core`: plumbing only, never design or content. Now: `Base.astro` (head, share tags, fade-in on scroll) and `motion.css`.
+- `packages/spark-core`: plumbing only, never design or content. Now: `Base.astro` (head, share tags, business data, fade-in on scroll), `integration.js` (sitemap, robots.txt, security headers, review pages), `fields.ts` (kinds of content fields) and `motion.css`.
 - `templates/villa`: FigCraft file `astro-digital-website-v3-design`, page `06 Spark designs`, components in `Spark Villa · Components` on `02 Components`.
 
 ## Rules
 - Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Check before every commit: `pnpm build` and `pnpm test`.
 - Colours and text sizes: `src/styles/tokens.css`, same names as in FigCraft. One Astro component per FigCraft component. Change the token or the component, never one page.
 - Phone text styles (`M`) grow to the desktop ones between 390 and 1440 px; the headline grows on to 1920 (`L Display`).
+- `/kit` (all components) and `/fields` (everything an owner can edit) are in `src/review/`: dev only, never in a finished build.
+- The security headers refuse scripts inside a page and files from other sites. Something new from outside: add it to `POLICY` in `integration.js`.
 - `.is-hover`, `.is-focus` and `.is-pressed` only exist to show the states on `/kit`.

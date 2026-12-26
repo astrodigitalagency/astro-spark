@@ -8,3 +8,6 @@ export function photo(file: string) {
   if (!found) throw new Error(`Photo not found: ${file}`);
   return found;
 }
+
+/** The file itself, for pictures that the build draws. */
+export const photoPath = (file: string) => `src/assets/photos/${file}`;

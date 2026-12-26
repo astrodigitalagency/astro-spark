@@ -1,16 +1,34 @@
 ---
 // FigCraft "Hero": the headline in the sky above the photo, the booking sentence on its lower edge.
-import Photo from './Photo.astro';
+import { getImage } from 'astro:assets';
+import { photo as find } from '../photos';
 
 interface Props {
   headline: string;
   photo: { file: string; alt: string };
 }
 const { headline, photo } = Astro.props;
+const src = find(photo.file);
+const { width: w, height: h } = src;
+const SIZES = 'max(100vw, 780px)';
+const widths = [780, 1100, 1440, 1920, 2400].filter((width) => width <= w);
+const [avif, jpg, ...squares] = await Promise.all([
+  getImage({ src, widths, sizes: SIZES, format: 'avif' }),
+  getImage({ src, widths, sizes: SIZES, format: 'jpg' }),
+  // Phones show only the middle of the photo, so they get a square cut out of it: less to load.
+  ...[520, 780, 1040, 1560].filter((size) => size <= h).map((size) => getImage({ src, width: size, height: size, fit: 'cover', format: 'avif' })),
+]);
+const phone = squares.map(({ src, options }) => `${src} ${options.width}w`).join(', ');
 ---
 
 <section class="hero">
-  <div class="view"><div class="photo opening"><Photo photo={photo} first widths={[780, 1100, 1440, 1920, 2400]} sizes="max(100vw, 780px)" class="h-full" /></div></div>
+  <div class="view">
+    <picture class="photo opening">
+      <source media="(max-width: 520px)" type="image/avif" srcset={phone} sizes="520px" />
+      <source type="image/avif" srcset={avif.srcSet.attribute} sizes={SIZES} />
+      <img src={jpg.src} srcset={jpg.srcSet.attribute} sizes={SIZES} width={w} height={h} alt={photo.alt} class="h-full w-full object-cover" fetchpriority="high" />
+    </picture>
+  </div>
   <slot name="header" />
   <h1 class="type-display type-display-l headline">{headline}</h1>
   <div class="booking-place"><slot /></div>
