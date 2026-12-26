@@ -11,21 +11,30 @@ import { message } from '../booking';
 import Booking from '../components/Booking.astro';
 import Button from '../components/Button.astro';
 import Choice from '../components/Choice.astro';
+import Dates from '../components/Dates.astro';
 import DistanceRow from '../components/DistanceRow.astro';
+import Experience from '../components/Experience.astro';
 import ExtraRow from '../components/ExtraRow.astro';
 import FactRow from '../components/FactRow.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import HouseList from '../components/HouseList.astro';
 import IncludedRow from '../components/IncludedRow.astro';
 import Link from '../components/Link.astro';
 import Map from '../components/Map.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import QuestionRow from '../components/QuestionRow.astro';
 import RateRow from '../components/RateRow.astro';
 import Rating from '../components/Rating.astro';
+import Room from '../components/Room.astro';
 import RoomCard from '../components/RoomCard.astro';
 import Slider from '../components/Slider.astro';
 import SliderButtons from '../components/SliderButtons.astro';
+import SpaceRow from '../components/SpaceRow.astro';
+import Top from '../components/Top.astro';
+import Way from '../components/Way.astro';
 import WhatsAppMessage from '../components/WhatsAppMessage.astro';
+import { photo } from '../photos';
 
 const text = 'Hi Wayan, we are {guests}, arriving {arrive} and leaving {leave}. Is the villa free?';
 const stay = { arrive: '2027-03-12', leave: '2027-03-16' };
@@ -149,21 +158,60 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
     </section>
 
     <section>
+      <h2>Villa/Room</h2>
+      <ul>
+        <Room name="Bamboo room" text="Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed." details={[{ label: 'Bed', value: 'King, 180 x 200' }, { label: 'Bathroom', value: 'Walk-in shower, garden window' }]} photo={{ file: 'bed-1.jpg', alt: 'King bed with two lamps and linen curtains' }} second={{ file: 'shower.jpg', alt: 'Walk-in shower' }} />
+      </ul>
+    </section>
+
+    <section>
+      <h2>Villa/Experience</h2>
+      <ul class="max-w-[648px]">
+        <Experience place={0} name="Breakfast in the pool" text="Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats." when="7 until 10 in the morning" price="Rp 150.000 per person" photo={{ file: 'breakfast.jpg', alt: 'Breakfast on a floating tray in the pool' }} />
+      </ul>
+    </section>
+
+    <section class="on-dark bg-brown">
+      <h2 class="text-white">Villa/Space row</h2>
+      <ul class="max-w-[680px]"><SpaceRow name="Terrace" text="A long table, a hammock and shade until four in the afternoon." /></ul>
+    </section>
+
+    <section class="bg-light-sand">
+      <h2>Villa/House list</h2>
+      <HouseList name="Kitchen" items={['Gas stove and oven', 'Large fridge and freezer']} />
+    </section>
+
+    <section>
+      <h2>Villa/Way</h2>
+      <ul><Way name="By taxi or app" text="Show the driver “Villa Batu Senja, Kedungu”. The apps can bring you here, but few cars wait nearby to take you back." /></ul>
+    </section>
+
+    <section>
+      <h2>Villa/Photo viewer (tap the photo)</h2>
+      <a href={photo('front.jpg').src} data-photo={`${photo('front.jpg').src} ${photo('front.jpg').width}w`} data-shape={photo('front.jpg').width / photo('front.jpg').height} class="block max-w-[420px]"><img src={photo('front.jpg').src} width={photo('front.jpg').width} height={photo('front.jpg').height} alt="The front of the house at sunset" /></a>
+    </section>
+
+    <section>
       <h2>Villa/Map</h2>
       <div class="max-w-[860px]"><Map name="Villa Batu Senja" place="Pantai Kedungu, Bali" /></div>
     </section>
   </main>
 
-  <h2 class="kit-title">Villa/Header</h2>
+  <h2 class="kit-title">Villa/Page top</h2>
+  <Top title={'Stone walls, old wood\nand room for eight.'} text="Wayan’s father built the walls with stones from the river." />
+  <h2 class="kit-title">Villa/Dates</h2>
+  <Dates title="When do you want to come?" />
+  <PhotoViewer />
+  <h2 class="kit-title">Villa/Header (on a small screen the menu button opens Villa/Phone menu)</h2>
   <div class="bg-dusk">
-    <Header name="Batu Senja" logo={{ file: 'logo.svg', withName: true }} links={['The house', 'Bedrooms', 'Rates', 'Location'].map(link)} button={link('Ask for your dates')} />
+    <Header name="Batu Senja" logo={{ file: 'logo.svg', withName: true }} links={['The house', 'Experiences', 'Gallery', 'Rates', 'Location'].map(link)} current="Gallery" note="Wayan answers from 8 in the morning until 9 at night." button={link('Ask for your dates')} />
   </div>
   <h2 class="kit-title">Villa/Footer</h2>
   <Footer
     name="Batu Senja"
     address={['Jl. Pantai Kedungu, Belalang', 'Kediri, Tabanan, Bali 82121']}
     groups={[
-      { title: 'Look', links: ['The house', 'Bedrooms', 'Photos'].map(link) },
+      { title: 'Look', links: ['The house', 'Experiences', 'Gallery'].map(link) },
       { title: 'Plan', links: ['Rates', 'Location', 'Questions'].map(link) },
       { title: 'Talk', links: ['+62 812 0000 0000', 'halo@batusenja.example', 'Instagram'].map(link) },
     ]}
