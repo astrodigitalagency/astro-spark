@@ -1,0 +1,37 @@
+---
+// FigCraft "Villa/Link".
+import type { HTMLAttributes } from 'astro/types';
+
+const { class: className, ...rest } = Astro.props as HTMLAttributes<'a'>;
+---
+
+<a class:list={['link type-label', className]} {...rest}><slot /></a>
+
+<style>
+  /* The line is 4 under the text. Above and below it there is room to tap. */
+  .link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    color: var(--color-brown);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 250ms var(--ease-calm);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -10px 0;
+    }
+    &.is-hover {
+      background-size: 100% 2px;
+    }
+    @media (hover: hover) {
+      &:hover {
+        background-size: 100% 2px;
+      }
+    }
+    &:is(:active, .is-pressed) {
+      opacity: 0.7;
+      background-size: 100% 2px;
+    }
+  }
+</style>

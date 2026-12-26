@@ -1,0 +1,71 @@
+/* Movement for every client site: soft and fast. All of it is off for people who turned motion off.
+   Taken from the Astro Digital site. Keep `animation` and `animation-timeline` in two CSS rules. */
+:root {
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --time-soft: 300ms;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* From page to page. Browsers that don't know this just switch. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+  }
+
+  /* Phone menu and design preview: in and out. */
+  dialog {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity var(--time-soft) var(--ease-calm),
+      translate var(--time-soft) var(--ease-calm),
+      overlay var(--time-soft) allow-discrete,
+      display var(--time-soft) allow-discrete;
+    &::backdrop {
+      background: none;
+    }
+    &[open] {
+      opacity: 1;
+      translate: 0;
+      @starting-style {
+        opacity: 0;
+        translate: 0 12px;
+      }
+    }
+  }
+
+  /* Anything that was hidden and now shows: a list that opens, the messages of the contact form. */
+  .appear,
+  details[open] > :not(summary) {
+    animation: appear var(--time-soft) var(--ease-calm);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  /* Parts with data-reveal fade in when they scroll into view. Not in print: there all text must show.
+     Only the script in Base.astro sets data-waiting, so without it nothing is hidden. */
+  [data-reveal] {
+    transition:
+      opacity 400ms var(--ease-calm),
+      translate 400ms var(--ease-calm);
+  }
+  [data-waiting] {
+    opacity: 0;
+    translate: 0 20px;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,27 @@
+/* Villa design tokens, from FigCraft: collection "Spark villa" and the text styles "Villa/...".
+   Text grows from the "M" style at 390 px wide to the desktop style at 1440 px. */
+@theme static {
+  --color-white: #ffffff;
+  --color-light-sand: #ede6da;
+  --color-dusk: #cdb5a3;
+  --color-brown: #4a3b2a; /* FigCraft "Pool" has the same value */
+  --color-sand: #d8cbb8;
+  --color-ink: #2e261d;
+  --color-mute: #6b5d4c;
+  --color-line: #dcd2c2;
+  --color-line-dark: #75624c;
+  --color-message: #ddf3e4; /* the WhatsApp bubble, no variable in FigCraft */
+
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --text-display: clamp(3rem, 2.1875rem + 3.3333vw, 5.1875rem); /* 48 to 83 */
+  --text-display-l: clamp(5.1875rem, 1.625rem + 3.9583vw, 6.375rem); /* 83 at 1440 to 102 at 1920 */
+  --text-h2: clamp(2.5rem, 2.0821rem + 1.7143vw, 3.625rem); /* 40 to 58 */
+  --text-lead: clamp(1.9375rem, 1.5893rem + 1.4286vw, 2.875rem); /* 31 to 46 */
+  --text-h3: clamp(1.6875rem, 1.5482rem + 0.5714vw, 2.0625rem); /* 27 to 33 */
+  --text-body-l: clamp(1.3125rem, 1.2429rem + 0.2857vw, 1.5rem); /* 21 to 24 */
+  --text-body: 1rem;
+  --text-label: 1rem;
+  --text-caption: 0.875rem;
+}

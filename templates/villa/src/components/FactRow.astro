@@ -1,0 +1,13 @@
+---
+// FigCraft "Villa/Fact row", on the brown ground. The rows go in a <dl class="rows">.
+interface Props {
+  label: string;
+  value: string;
+}
+const { label, value } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-3 py-[13px] lg:gap-4 lg:py-3">
+  <dt class="text-sand">{label}</dt>
+  <dd class="type-body-l text-right text-white">{value}</dd>
+</div>

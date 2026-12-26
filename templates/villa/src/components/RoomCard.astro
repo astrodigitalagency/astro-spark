@@ -1,0 +1,44 @@
+---
+// FigCraft "Villa/Room card". The cards go in a <ul class="slider">.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  name: string;
+  text: string;
+  facts: string[];
+  photo: ImageMetadata;
+  alt: string;
+}
+const { name, text, facts, photo, alt } = Astro.props;
+---
+
+<li class="card flex flex-col gap-[18px] bg-white p-3 pb-6 lg:gap-6 lg:p-5 lg:pb-8">
+  <div class="overflow-hidden">
+    <Picture src={photo} alt={alt} formats={['avif', 'webp']} widths={[286, 572, 608, 1216]} sizes="(min-width: 64rem) 608px, 286px" class="photo h-[230px] w-full object-cover lg:h-[456px]" />
+  </div>
+  <div class="flex flex-col gap-2 lg:gap-3">
+    <h3 class="type-h3 text-brown">{name}</h3>
+    <p class="type-body-l max-w-[520px]">{text}</p>
+    <p class="type-caption text-mute lg:text-body lg:leading-[1.55]">{facts.join('  ·  ')}</p>
+  </div>
+</li>
+
+<style>
+  .card {
+    flex: none;
+    width: 310px;
+    scroll-snap-align: start;
+    @media (min-width: 64rem) {
+      width: 648px;
+    }
+  }
+  .card :global(.photo) {
+    transition: scale 600ms var(--ease-calm);
+  }
+  @media (hover: hover) {
+    .card:hover :global(.photo) {
+      scale: 1.02;
+    }
+  }
+</style>

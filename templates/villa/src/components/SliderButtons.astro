@@ -1,0 +1,62 @@
+---
+// FigCraft "Villa/Slider buttons". Moves the list with the id in `for` by one card.
+import Icon from './Icon.astro';
+
+interface Props {
+  for: string;
+  previous?: string;
+  next?: string;
+}
+const { for: list, previous = 'Previous', next = 'Next' } = Astro.props;
+---
+
+<div class="flex gap-3" data-slider={list}>
+  <button type="button" class="round" data-step="-1" aria-label={previous} aria-controls={list}><Icon name="caret-left" size={22} /></button>
+  <button type="button" class="round full" data-step="1" aria-label={next} aria-controls={list}><Icon name="caret-right" size={22} /></button>
+</div>
+
+<style>
+  .round {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--color-brown);
+    border-radius: 50%;
+    color: var(--color-brown);
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-calm),
+      color 250ms var(--ease-calm),
+      scale 250ms var(--ease-calm);
+  }
+  .full {
+    background: var(--color-brown);
+    color: var(--color-white);
+  }
+  @media (hover: hover) {
+    .round:hover {
+      background: var(--color-ink);
+      color: var(--color-white);
+    }
+  }
+  .round:active {
+    background: var(--color-line-dark);
+    color: var(--color-white);
+    scale: 0.96;
+  }
+</style>
+
+<script>
+  for (const buttons of document.querySelectorAll<HTMLElement>('[data-slider]')) {
+    const list = document.getElementById(buttons.dataset.slider!);
+    buttons.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-step]');
+      const [first, second] = list?.children ?? [];
+      if (!list || !button || !second) return;
+      const card = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollBy({ left: card * Number(button.dataset.step), behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+</script>

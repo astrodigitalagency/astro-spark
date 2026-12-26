@@ -1,0 +1,9 @@
+---
+// FigCraft "Villa/Rating". The text says the number, so the stars are only a drawing.
+import Icon from './Icon.astro';
+---
+
+<p class="type-label flex items-center gap-2.5 lg:gap-3">
+  <span class="flex gap-[3px] text-brown lg:gap-1">{Array.from({ length: 5 }, () => <Icon name="star" size={20} class="h-[18px] w-[18px] lg:h-5 lg:w-5" />)}</span>
+  <span><slot /></span>
+</p>

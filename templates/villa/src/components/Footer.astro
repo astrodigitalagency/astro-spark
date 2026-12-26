@@ -1,0 +1,66 @@
+---
+// FigCraft "Villa/Footer".
+interface Links {
+  title: string;
+  links: { label: string; href: string }[];
+}
+interface Props {
+  name: string;
+  address: string[];
+  groups: Links[];
+  legal: { label: string; href: string }[];
+  language: { now: string; other: string; lang: string; href: string };
+  copyright: string;
+}
+const { name, address, groups, legal, language, copyright } = Astro.props;
+---
+
+<footer class="on-dark flex flex-col gap-10 bg-brown px-6 pt-16 pb-8 lg:gap-18 lg:px-12 lg:pt-22 lg:pb-10 min-[120rem]:px-24">
+  <div class="flex flex-col gap-10 lg:flex-row lg:justify-between">
+    <div class="flex flex-col gap-4 lg:w-[38.7%] lg:gap-7">
+      <p class="type-display text-white">{name}</p>
+      <address class="type-body-l text-sand not-italic">{address.map((line) => <span class="block">{line}</span>)}</address>
+    </div>
+    <div class="grid grid-cols-2 gap-x-5 gap-y-10 lg:flex lg:w-[57.3%] lg:justify-between">
+      {
+        groups.map(({ title, links }) => (
+          <div class="last:col-span-2 lg:w-[220px]">
+            <h2 class="type-label text-sand">{title}</h2>
+            <ul class="type-body-l mt-2.5 flex flex-col gap-2.5 text-white lg:mt-3 lg:gap-3">
+              {links.map(({ label, href }) => <li><a class="quiet" href={href}>{label}</a></li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="type-caption flex flex-col gap-4 border-t border-line-dark pt-4 text-sand lg:flex-row-reverse lg:justify-between lg:pt-5">
+    <ul class="flex flex-wrap gap-x-3">
+      {legal.map(({ label, href }) => <li><a class="quiet" href={href}>{label}</a></li>)}
+      <li>{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></li>
+    </ul>
+    <p>{copyright}</p>
+  </div>
+</footer>
+
+<style>
+  .quiet {
+    position: relative;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 200ms ease-out;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -5px 0;
+    }
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+    &:active {
+      opacity: 0.7;
+    }
+  }
+</style>

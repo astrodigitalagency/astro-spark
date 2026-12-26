@@ -1,0 +1,16 @@
+---
+import type { SvgComponent } from 'astro/types';
+
+const icons = import.meta.glob<{ default: SvgComponent }>('../assets/icons/*.svg', { eager: true });
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const Svg = icons[`../assets/icons/${name}.svg`]?.default;
+if (!Svg) throw new Error(`Unknown icon: ${name}`);
+---
+
+<Svg width={size} height={size} class:list={['shrink-0', className]} aria-hidden="true" />

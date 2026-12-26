@@ -1,0 +1,13 @@
+---
+// FigCraft "Villa/Distance row". The rows go in a <dl class="rows">.
+interface Props {
+  place: string;
+  distance: string;
+}
+const { place, distance } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-3 py-[13px] lg:py-3">
+  <dt class="type-body-l">{place}</dt>
+  <dd class="shrink-0 text-mute">{distance}</dd>
+</div>

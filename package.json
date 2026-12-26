@@ -1,0 +1,10 @@
+{
+  "name": "astro-spark",
+  "private": true,
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "villa": "pnpm --filter villa dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  }
+}

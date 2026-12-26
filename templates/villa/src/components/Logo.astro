@@ -1,0 +1,11 @@
+---
+// The logo of the sample villa: half a sun above the water, and the name.
+import Sun from '../assets/icons/sun.svg';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<span class="inline-flex flex-col items-center gap-0.5 text-brown lg:gap-1"><Sun width={44} height={20} aria-hidden="true" /><span class="text-[33px] leading-[1.15] tracking-[-0.005em] font-serif">{name}</span></span>

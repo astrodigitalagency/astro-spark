@@ -1,0 +1,56 @@
+---
+// The page around every page of a client site: head, share tags and the script that fades parts in.
+import './motion.css';
+
+interface Props {
+  title: string;
+  description: string;
+  siteName: string;
+  lang?: string;
+  noindex?: boolean;
+}
+const { title, description, siteName, lang = 'en', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<script>
+  // Parts with data-reveal: fade in what is still below the screen. What shows at the start stays as it is.
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.removeAttribute('data-waiting');
+          seen.unobserve(target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    for (const part of document.querySelectorAll('[data-reveal]')) {
+      if (part.getBoundingClientRect().top < innerHeight) continue;
+      part.setAttribute('data-waiting', '');
+      seen.observe(part);
+    }
+  }
+</script>

@@ -1,0 +1,122 @@
+---
+// FigCraft "Villa/Booking": a sentence that becomes a WhatsApp message.
+// Also on the page: [data-booking-message] shows the message, a[data-booking-link] opens it.
+import { addDays, message, showDate, whatsappLink } from '../booking';
+import Button from './Button.astro';
+import Choice from './Choice.astro';
+
+interface Props {
+  words: { guests: string; arrive: string; leave: string; button: string; one: string; more: string };
+  /** Text with {guests}, {arrive} and {leave}. */
+  text: string;
+  whatsapp: string;
+  most: number;
+  guests: number;
+  arrive: string;
+  leave: string;
+}
+const { words, text, whatsapp, most, guests, arrive, leave } = Astro.props;
+const count = (n: number) => (n === 1 ? words.one : words.more.replace('{n}', String(n)));
+const link = whatsappLink(whatsapp, message(text, { guests: count(guests), arrive, leave }));
+---
+
+<form class="booking" data-booking data-text={text} data-whatsapp={whatsapp} autocomplete="off">
+  <div class="sentence type-h3">
+    <label class="part">
+      {words.guests}
+      <Choice value={count(guests)}>
+        <select name="guests">{Array.from({ length: most }, (_, i) => <option value={count(i + 1)} selected={i + 1 === guests}>{count(i + 1)}</option>)}</select>
+      </Choice>
+    </label>
+    <label class="part">
+      {words.arrive}
+      <Choice value={showDate(arrive)}><input type="date" name="arrive" value={arrive} required /></Choice>
+    </label>
+    <label class="part">
+      {words.leave}
+      <Choice value={showDate(leave)}><input type="date" name="leave" value={leave} min={addDays(arrive, 1)} required /></Choice>
+    </label>
+  </div>
+  <Button href={link} target="_blank" rel="noopener" data-booking-link>{words.button}</Button>
+</form>
+
+<style>
+  .booking {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 20px 20px;
+    background: var(--color-white);
+  }
+  .sentence {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .part {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* One line needs about 1100 px. */
+  @media (min-width: 75rem) {
+    .booking {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 120px;
+      padding: 0 28px 0 40px;
+    }
+    .sentence {
+      flex-direction: row;
+      gap: 12px;
+    }
+    .part {
+      gap: 12px;
+    }
+  }
+</style>
+
+<script>
+  import { addDays, keepStay, message, showDate, upcoming, whatsappLink } from '../booking';
+
+  const form = document.querySelector<HTMLFormElement>('[data-booking]');
+  if (form) {
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+    const [guests, arrive, leave] = [field('guests'), field('arrive') as HTMLInputElement, field('leave') as HTMLInputElement];
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+    let stay = upcoming(arrive.value, leave.value, today);
+
+    const show = () => {
+      arrive.value = stay.arrive;
+      leave.value = stay.leave;
+      arrive.min = today;
+      leave.min = addDays(stay.arrive, 1);
+      const words = [guests.value, showDate(stay.arrive), showDate(stay.leave)];
+      [guests, arrive, leave].forEach((input, i) => {
+        input.parentElement!.querySelector('[data-value]')!.textContent = words[i];
+      });
+      const text = message(form.dataset.text!, { guests: guests.value, ...stay });
+      for (const place of document.querySelectorAll('[data-booking-message]')) place.textContent = text;
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-booking-link]')) link.href = whatsappLink(form.dataset.whatsapp!, text);
+    };
+
+    form.addEventListener('change', () => {
+      // An emptied or half typed date: keep the last one.
+      const from = arrive.value >= today ? arrive.value : stay.arrive;
+      stay = { arrive: from, leave: keepStay(from, leave.value || stay.leave, stay) };
+      show();
+    });
+    form.addEventListener('submit', (event) => event.preventDefault());
+    // A click anywhere on the date opens the calendar, not only on the browser's own small icon.
+    for (const input of [arrive, leave]) {
+      input.addEventListener('click', () => {
+        try {
+          input.showPicker();
+        } catch {}
+      });
+    }
+    show();
+  }
+</script>

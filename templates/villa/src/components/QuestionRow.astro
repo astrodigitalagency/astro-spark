@@ -1,0 +1,49 @@
+---
+// FigCraft "Villa/Question row". Rows with the same `group` close each other.
+import Icon from './Icon.astro';
+
+interface Props {
+  question: string;
+  answer: string;
+  open?: boolean;
+  group?: string;
+}
+const { question, answer, open = false, group = 'questions' } = Astro.props;
+---
+
+<details class="row" name={group} open={open}>
+  <summary class="flex items-center justify-between gap-3 py-5 lg:py-6">
+    <h3 class="type-h3 text-brown">{question}</h3>
+    <span class="grid text-brown">
+      <Icon name="plus" size={24} class="plus" />
+      <Icon name="minus" size={24} class="minus" />
+    </span>
+  </summary>
+  <p class="type-body-l max-w-[680px] pb-5 -mt-2 lg:pb-6">{answer}</p>
+</details>
+
+<style>
+  summary {
+    cursor: pointer;
+    list-style: none;
+    transition: opacity 200ms ease-out;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+    &:active {
+      opacity: 0.6;
+    }
+  }
+  .row :global(:is(.plus, .minus)) {
+    grid-area: 1 / 1;
+  }
+  .row[open] :global(.plus),
+  .row:not([open]) :global(.minus) {
+    visibility: hidden;
+  }
+</style>

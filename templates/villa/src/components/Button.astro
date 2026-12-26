@@ -1,0 +1,64 @@
+---
+// FigCraft "Villa/Button": Large = booking, Medium = rates, Small = header. On phones every button has the Phone size, except Small.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  size?: 'large' | 'medium' | 'small';
+  /** A real button instead of a link. */
+  type?: 'button';
+  /** The name of an icon, or false for none. */
+  icon?: string | false;
+}
+const { size = 'large', type, icon = size === 'small' ? false : 'whatsapp', class: className, ...rest } = Astro.props;
+const Tag = type ? 'button' : 'a';
+---
+
+<Tag class:list={['button type-label', size, className]} type={type} {...rest}>{icon && <Icon name={icon} />}<slot /></Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--color-brown);
+    color: var(--color-white);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-calm),
+      scale 250ms var(--ease-calm);
+  }
+  .small {
+    min-height: 52px;
+    padding: 0 24px;
+  }
+  @media (min-width: 64rem) {
+    .button {
+      gap: 12px;
+    }
+    .large {
+      min-height: 68px;
+      padding: 0 32px;
+    }
+    .medium {
+      min-height: 60px;
+    }
+  }
+  .is-hover {
+    background: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .button:hover {
+      background: var(--color-ink);
+    }
+  }
+  .button:is(:active, .is-pressed) {
+    background: var(--color-line-dark);
+    scale: 0.98;
+  }
+</style>

@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+@import '@fontsource/instrument-serif/400.css';
+@import './tokens.css';
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Two rings, dark and white, so focus shows on every ground colour. */
+  :focus-visible,
+  .is-focus {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-white);
+  }
+  .on-dark :focus-visible,
+  .on-dark .is-focus {
+    outline-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
+/* Text styles, same names as in FigCraft. */
+@layer components {
+  .type-display,
+  .type-h2,
+  .type-lead,
+  .type-h3,
+  .type-body-l {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  .type-display {
+    font-size: var(--text-display);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    @media (min-width: 64rem) {
+      line-height: 1.02;
+    }
+  }
+  /* The headline of Home: the only text that is larger at 1920. */
+  .type-display-l {
+    @media (min-width: 90rem) {
+      font-size: var(--text-display-l);
+    }
+  }
+  .type-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  .type-lead {
+    font-size: var(--text-lead);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  .type-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.16;
+    letter-spacing: -0.005em;
+  }
+  .type-body-l {
+    font-size: var(--text-body-l);
+    line-height: 1.39;
+  }
+  .type-label {
+    font-size: var(--text-label);
+    line-height: 1.25;
+  }
+  .type-caption {
+    font-size: var(--text-caption);
+    line-height: 1.4;
+  }
+}
+
+@layer components {
+  /* A list with a thin line above, between and below the rows. */
+  .rows {
+    border-block: 1px solid var(--row-line, var(--color-line));
+    & > * + * {
+      border-top: 1px solid var(--row-line, var(--color-line));
+    }
+  }
+  /* Cards in a row that slides. Runs on to the edge of the screen. */
+  .slider {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    @media (min-width: 64rem) {
+      gap: 24px;
+    }
+  }
+}

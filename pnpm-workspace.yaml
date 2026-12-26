@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - templates/*
+# Packages allowed to run install scripts (pnpm blocks the rest).
+allowBuilds:
+  esbuild: true
+  sharp: true

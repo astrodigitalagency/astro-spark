@@ -1,0 +1,193 @@
+---
+// Every component of the villa design with the sample texts of FigCraft. For review only.
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import bed1 from '../assets/photos/bed-1.jpg';
+import bed2 from '../assets/photos/bed-2.jpg';
+import bed3 from '../assets/photos/bed-3.jpg';
+import bed4 from '../assets/photos/bed-4.jpg';
+import breakfast from '../assets/photos/breakfast.jpg';
+import { message } from '../booking';
+import Booking from '../components/Booking.astro';
+import Button from '../components/Button.astro';
+import Choice from '../components/Choice.astro';
+import DistanceRow from '../components/DistanceRow.astro';
+import ExtraRow from '../components/ExtraRow.astro';
+import FactRow from '../components/FactRow.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import IncludedRow from '../components/IncludedRow.astro';
+import Link from '../components/Link.astro';
+import Map from '../components/Map.astro';
+import QuestionRow from '../components/QuestionRow.astro';
+import RateRow from '../components/RateRow.astro';
+import Rating from '../components/Rating.astro';
+import RoomCard from '../components/RoomCard.astro';
+import SliderButtons from '../components/SliderButtons.astro';
+import WhatsAppMessage from '../components/WhatsAppMessage.astro';
+
+const text = 'Hi Wayan, we are {guests}, arriving {arrive} and leaving {leave}. Is the villa free?';
+const stay = { arrive: '2027-03-12', leave: '2027-03-16' };
+const language = { now: 'EN', other: 'ID', lang: 'id', href: '#' };
+const link = (label: string) => ({ label, href: '#' });
+const states = [
+  ['Normal', ''],
+  ['Hover', 'is-hover'],
+  ['Focus', 'is-focus'],
+  ['Pressed', 'is-pressed'],
+];
+const colours = ['white', 'light-sand', 'dusk', 'sand', 'line', 'line-dark', 'mute', 'brown', 'ink', 'message'];
+const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'caption'];
+---
+
+<Base title="Villa components" description="The parts of the villa design, for review." siteName="Villa Batu Senja" noindex>
+  <main class="kit">
+    <section>
+      <h2>Colours</h2>
+      <ul class="flex flex-wrap gap-3">
+        {colours.map((name) => <li class="type-caption"><span class="mb-1 block h-16 w-24 border border-line" style={`background: var(--color-${name})`} />{name}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Text styles</h2>
+      {types.map((name) => <p class={`type-${name} mb-3 text-brown`}>{name}: the whole sunset</p>)}
+    </section>
+
+    <section>
+      <h2>Villa/Button, Villa/Link, Villa/Choice</h2>
+      {
+        states.map(([label, state]) => (
+          <div class="mb-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <p class="type-caption w-full text-mute lg:w-16">{label}</p>
+            <Button href="#" class={state}>Ask on WhatsApp</Button>
+            <Button href="#" class={state} size="medium">Ask for these dates</Button>
+            <Button href="#" class={state} size="small">Ask for your dates</Button>
+            <Link href="#" class={state}>See the house</Link>
+            <Choice value="4 guests" class={state} />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="on-dark bg-brown" style="--row-line: var(--color-line-dark)">
+      <h2 class="text-white">Villa/Fact row</h2>
+      <dl class="rows max-w-[384px]">
+        <FactRow label="Guests" value="8" />
+        <FactRow label="Bathrooms" value="4, one outdoors" />
+        <FactRow label="Kitchen" value="Full, with a cook on request" />
+      </dl>
+    </section>
+
+    <section>
+      <h2>Villa/Distance row</h2>
+      <dl class="rows max-w-[420px]">
+        <DistanceRow place="Kedungu beach" distance="10 min walk" />
+      </dl>
+    </section>
+
+    <section>
+      <h2>Villa/Included row</h2>
+      <ul class="flex flex-col gap-3 lg:gap-4">
+        <IncludedRow>Cleaning and fresh towels every day</IncludedRow>
+        <IncludedRow>Tax and service</IncludedRow>
+      </ul>
+    </section>
+
+    <section class="bg-light-sand" style="--row-line: var(--color-brown)">
+      <h2>Villa/Rate row</h2>
+      <ul class="rows max-w-[780px]">
+        <RateRow season="Low season" when="January to June, September to mid-December" price="Rp 4.900.000" terms="per night  ·  2 nights or more" />
+      </ul>
+    </section>
+
+    <section class="bg-light-sand" style="--row-line: var(--color-brown)">
+      <h2>Villa/Question row</h2>
+      <div class="rows max-w-[860px]">
+        <QuestionRow open question="How do we pay?" answer="Half by bank transfer or card to hold the dates, the rest when you arrive. We send an invoice for both." />
+        <QuestionRow question="Can we check in early?" answer="[Answer not written in the design]" />
+      </div>
+    </section>
+
+    <section class="on-dark bg-brown" style="--row-line: var(--color-line-dark)">
+      <h2 class="text-white">Villa/Extra row</h2>
+      <ul class="rows">
+        <ExtraRow title="Breakfast in the pool" text="Nasi goreng, papaya and dragon fruit, and Bali coffee, on a tray that floats. Served from 7 until 10." price="Rp 150.000 per person" photo={breakfast} alt="Breakfast on a floating tray in the pool" />
+      </ul>
+    </section>
+
+    <section class="bg-light-sand">
+      <div class="flex items-end justify-between"><h2>Villa/Room card, Villa/Slider buttons</h2><SliderButtons for="rooms" previous="Previous room" next="Next room" /></div>
+      <ul id="rooms" class="slider mt-6" tabindex="0" aria-label="Bedrooms">
+        <RoomCard name="Bamboo room" text="Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed." facts={['King bed', 'Ground floor', 'Garden view']} photo={bed1} alt="King bed with two lamps and linen curtains" />
+        <RoomCard name="Alang-alang room" text="The high grass roof is the original one. Room for a cot at the foot of the bed." facts={['King bed', 'Ground floor', 'Reading chair']} photo={bed3} alt="Bed under a high grass roof" />
+        <RoomCard name="Teak room" text="Dark wood, a net over the bed and the outdoor shower behind the back door." facts={['Queen bed', 'Ground floor', 'Outdoor shower']} photo={bed4} alt="Bed with a net in a dark wooden room" />
+        <RoomCard name="Pool room" text="Six steps from the bed to the water." facts={['Two singles or a king', 'Ground floor', 'Pool view']} photo={bed2} alt="Bed in the pool room" />
+      </ul>
+    </section>
+
+    <section>
+      <h2>Villa/Rating</h2>
+      <Rating>4.9 from 87 reviews on Google</Rating>
+    </section>
+
+    <section class="on-dusk bg-dusk">
+      <h2>Villa/Booking</h2>
+      <Booking
+        words={{ guests: 'We are', arrive: 'arriving', leave: 'leaving', button: 'Ask on WhatsApp', one: '1 guest', more: '{n} guests' }}
+        text={text}
+        whatsapp="+62 812 0000 0000"
+        most={8}
+        guests={4}
+        {...stay}
+      />
+    </section>
+
+    <section>
+      <h2>Villa/WhatsApp message (follows the booking sentence)</h2>
+      <div class="max-w-[472px]"><WhatsAppMessage message={message(text, { guests: '4 guests', ...stay })} note="Your message, ready to send" /></div>
+    </section>
+
+    <section>
+      <h2>Villa/Map</h2>
+      <div class="max-w-[860px]"><Map name="Villa Batu Senja" place="Pantai Kedungu, Bali" /></div>
+    </section>
+  </main>
+
+  <h2 class="kit-title">Villa/Header</h2>
+  <div class="bg-dusk">
+    <Header name="Batu Senja" links={['The house', 'Bedrooms', 'Rates', 'Location'].map(link)} button={link('Ask for your dates')} language={language} />
+  </div>
+  <h2 class="kit-title">Villa/Footer</h2>
+  <Footer
+    name="Batu Senja"
+    address={['Jl. Pantai Kedungu, Belalang', 'Kediri, Tabanan, Bali 82121']}
+    groups={[
+      { title: 'Look', links: ['The house', 'Bedrooms', 'Photos'].map(link) },
+      { title: 'Plan', links: ['Rates', 'Location', 'Questions'].map(link) },
+      { title: 'Talk', links: ['+62 812 0000 0000', 'halo@batusenja.example', 'Instagram'].map(link) },
+    ]}
+    legal={['House rules', 'Privacy'].map(link)}
+    language={{ ...language, now: 'English', other: 'Bahasa Indonesia' }}
+    copyright="© 2027 Villa Batu Senja"
+  />
+</Base>
+
+<style>
+  .kit > section {
+    padding: 40px 24px;
+    @media (min-width: 64rem) {
+      padding: 56px 48px;
+    }
+  }
+  .kit > section > h2,
+  .kit > section > div > h2,
+  .kit-title {
+    margin-bottom: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .kit-title {
+    margin: 40px 24px 24px;
+  }
+</style>
