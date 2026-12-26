@@ -8,8 +8,8 @@ interface Props {
   name: string;
   links: { label: string; href: string }[];
   button: { label: string; href: string };
-  /** The same page in the other language. */
-  language: { now: string; other: string; lang: string; href: string };
+  /** The same page in the other language. Left out on a site in one language: then there is no switch. */
+  language?: { now: string; other: string; lang: string; href: string };
   words?: { menu: string; open: string; close: string };
 }
 const { name, links, button, language, words = { menu: 'Main menu', open: 'Open menu', close: 'Close menu' } } = Astro.props;
@@ -23,7 +23,7 @@ const { name, links, button, language, words = { menu: 'Main menu', open: 'Open 
   </nav>
   <a class="logo" href="/"><Logo name={name} /></a>
   <div class="hidden items-center justify-end gap-6 text-brown lg:flex">
-    <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>
+    {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
     <Button size="small" href={button.href}>{button.label}</Button>
   </div>
   <button type="button" class="menu-button opener" data-menu-open aria-label={words.open} aria-haspopup="dialog"><span></span><span></span></button>
@@ -38,7 +38,7 @@ const { name, links, button, language, words = { menu: 'Main menu', open: 'Open 
         {links.map(({ label, href }) => <li><a class="quiet type-h2 inline-block py-1 text-brown" href={href}>{label}</a></li>)}
       </ul>
       <div class="mt-auto flex flex-col gap-6 px-6 pt-10 pb-8 text-brown">
-        <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>
+        {language && <p class="type-label">{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></p>}
         <Button href={button.href}>{button.label}</Button>
       </div>
     </div>

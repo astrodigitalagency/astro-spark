@@ -1,13 +1,5 @@
 name: Villa Batu Senja
 shortName: Batu Senja
-street: Jl. Pantai Kedungu, Belalang
-area: Kediri, Tabanan, Bali
-postcode: '82121'
 whatsapp: +62 812 0000 0000
 email: halo@batusenja.example
 instagram: https://www.instagram.com/
-maps: https://www.google.com/maps/search/?api=1&query=Pantai+Kedungu+Bali
-# NOTE: invented, check. A point near Kedungu beach.
-pin:
-  latitude: -8.607
-  longitude: 115.078

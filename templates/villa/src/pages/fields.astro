@@ -1,11 +1,11 @@
 ---
 // Everything a villa owner can edit, with the sample content. For review only. Made from src/fields.ts, the way the dashboard will make its forms.
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { z } from 'astro/zod';
 import Base from 'spark-core/Base.astro';
 import '../styles/global.css';
 import FieldList from '../components/FieldList.astro';
-import { sections } from '../fields';
+import { sections, villa } from '../fields';
 
 const names = Object.keys(sections) as (keyof typeof sections)[];
 const all = await Promise.all(
@@ -15,23 +15,41 @@ const all = await Promise.all(
     return { name, schema: z.toJSONSchema(sections[name]) as any, values: entry.data as Record<string, any> };
   }),
 );
+const villas = await getCollection('villas', ({ id }) => id.startsWith('en/'));
+const villaSchema = z.toJSONSchema(villa) as any;
+const { name: villaName, ...villaParts } = villaSchema.properties;
+const groups = [
+  { title: 'The site', parts: all },
+  ...villas.map(({ id, data }) => ({
+    title: data.name,
+    parts: [
+      { name: `${id}-name`, schema: { title: 'Name', properties: { name: villaName }, required: ['name'] }, values: data as Record<string, any> },
+      ...Object.entries<any>(villaParts).map(([name, schema]) => ({ name: `${id}-${name}`, schema, values: (data as Record<string, any>)[name] })),
+    ],
+  })),
+];
 ---
 
 <Base title="Villa, editable fields" description="Everything a villa owner can edit, for review." siteName="Villa Batu Senja" noindex>
   <main class="mx-auto max-w-[760px] px-6 py-12">
     <h1 class="type-h2 text-brown">What a villa owner can edit</h1>
     <p class="mt-3 text-mute">Tap a part to open it. On the right: the limit that keeps the design whole.</p>
-    <div class="rows mt-8" style="--row-line: var(--color-brown)">
-      {
-        all.map(({ name, schema, values }) => (
-          <details id={name}>
-            <summary class="type-h3 cursor-pointer py-4 text-brown">{schema.title}</summary>
-            <div class="pb-6">
-              <FieldList fields={schema.properties} values={values} required={schema.required} />
-            </div>
-          </details>
-        ))
-      }
-    </div>
+    {
+      groups.map(({ title, parts }) => (
+        <section class="mt-10">
+          <h2 class="type-label text-mute">{title}</h2>
+          <div class="rows mt-3" style="--row-line: var(--color-brown)">
+            {parts.map(({ name, schema, values }) => (
+              <details id={name}>
+                <summary class="type-h3 cursor-pointer py-4 text-brown">{schema.title}</summary>
+                <div class="pb-6">
+                  <FieldList fields={schema.properties} values={values} required={schema.required} />
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </main>
 </Base>

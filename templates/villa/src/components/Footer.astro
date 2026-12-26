@@ -9,7 +9,8 @@ interface Props {
   address: string[];
   groups: Links[];
   legal: { label: string; href: string }[];
-  language: { now: string; other: string; lang: string; href: string };
+  /** Left out on a site in one language: then there is no switch. */
+  language?: { now: string; other: string; lang: string; href: string };
   copyright: string;
 }
 const { name, address, groups, legal, language, copyright } = Astro.props;
@@ -37,7 +38,7 @@ const { name, address, groups, legal, language, copyright } = Astro.props;
   <div class="type-caption flex flex-col gap-4 border-t border-line-dark pt-4 text-sand lg:flex-row-reverse lg:justify-between lg:pt-5">
     <ul class="flex flex-wrap gap-x-3">
       {legal.map(({ label, href }) => <li><a class="quiet" href={href}>{label}</a></li>)}
-      <li>{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></li>
+      {language && <li>{language.now} / <a class="quiet" href={language.href} lang={language.lang} hreflang={language.lang}>{language.other}</a></li>}
     </ul>
     <p>{copyright}</p>
   </div>

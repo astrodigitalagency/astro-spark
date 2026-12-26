@@ -29,7 +29,6 @@ import WhatsAppMessage from '../components/WhatsAppMessage.astro';
 
 const text = 'Hi Wayan, we are {guests}, arriving {arrive} and leaving {leave}. Is the villa free?';
 const stay = { arrive: '2027-03-12', leave: '2027-03-16' };
-const language = { now: 'EN', other: 'ID', lang: 'id', href: '#' };
 const link = (label: string) => ({ label, href: '#' });
 const states = [
   ['Normal', ''],
@@ -157,7 +156,7 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
 
   <h2 class="kit-title">Villa/Header</h2>
   <div class="bg-dusk">
-    <Header name="Batu Senja" links={['The house', 'Bedrooms', 'Rates', 'Location'].map(link)} button={link('Ask for your dates')} language={language} />
+    <Header name="Batu Senja" links={['The house', 'Bedrooms', 'Rates', 'Location'].map(link)} button={link('Ask for your dates')} />
   </div>
   <h2 class="kit-title">Villa/Footer</h2>
   <Footer
@@ -169,7 +168,6 @@ const types = ['display', 'h2', 'lead', 'h3', 'body-l', 'body', 'label', 'captio
       { title: 'Talk', links: ['+62 812 0000 0000', 'halo@batusenja.example', 'Instagram'].map(link) },
     ]}
     legal={['House rules', 'Privacy'].map(link)}
-    language={{ ...language, now: 'English', other: 'Bahasa Indonesia' }}
     copyright="© 2027 Villa Batu Senja"
   />
 </Base>

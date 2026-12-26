@@ -1,0 +1,112 @@
+name: Villa Batu Senja
+
+booking:
+  most: 8
+  guests: 4
+  nights: 4
+  message: Hi Wayan, we are {guests}, arriving {arrive} and leaving {leave}. Is the villa free?
+
+house:
+  title: The house
+  facts:
+    - { label: Guests, value: '8' }
+    - { label: Bedrooms, value: '4' }
+    - { label: Bathrooms, value: '4, one outdoors' }
+    - { label: Pool, value: 14 metres }
+    - { label: Garden, value: '1,200 m²' }
+    - { label: Kitchen, value: 'Full, with a cook on request' }
+    - { label: Wifi, value: 100 Mbps }
+  photo:
+    file: pool-day.jpg
+    alt: The pool and the open living room by day, with palm trees around them
+
+bedrooms:
+  title: Four bedrooms, four bathrooms
+  rooms:
+    - name: Bamboo room
+      text: Wakes up slowly. Bamboo outside both windows keeps the morning sun off the bed.
+      facts: [King bed, Ground floor, Garden view]
+      photo: { file: bed-1.jpg, alt: A king bed with two cushions beside a window with green leaves }
+    - name: Alang-alang room
+      text: The high grass roof is the original one. Room for a cot at the foot of the bed.
+      facts: [King bed, Ground floor, Reading chair]
+      photo: { file: bed-3.jpg, alt: A bed under a high grass roof, with a red carpet on a wooden floor }
+    - name: Teak room
+      text: Dark wood, a net over the bed and the outdoor shower behind the back door.
+      facts: [Queen bed, Ground floor, Outdoor shower]
+      photo: { file: bed-4.jpg, alt: A bed under a white net in a room of dark wood }
+    - name: Pool room
+      text: Six steps from the bed to the water.
+      facts: [Two singles or a king, Ground floor, Pool view]
+      photo: { file: bed-2.jpg, alt: A bed with two cushions between two lamps }
+
+photos:
+  title: Look around
+  photos:
+    - { file: living.jpg, alt: The living room with sofas under a high wooden roof }
+    - { file: garden.jpg, alt: The garden side of the house, with large leaves under the roof }
+    - { file: pool-side.jpg, alt: The pool and the house under a pink evening sky }
+    - { file: bath.jpg, alt: A bathroom in dark stone with a round mirror }
+    - { file: soap.jpg, alt: A soap bottle in a wall niche beside the shower }
+    - { file: stairs.jpg, alt: An iron spiral staircase to the roof }
+    - { file: terrace.jpg, alt: The covered terrace with a hammock }
+    - { file: hero.jpg, alt: The stone house behind the long pool at dusk }
+    - { file: pool-day.jpg, alt: The pool and the open living room by day }
+    - { file: pool-dusk.jpg, alt: The pool in the last light of the evening }
+    - { file: deck.jpg, alt: A wooden deck along the stone wall }
+    - { file: window.jpg, alt: A wooden window in the stone wall }
+    - { file: window-tall.jpg, alt: Purple bougainvillea over a window }
+    - { file: leaves.jpg, alt: Green leaves in front of a stone wall }
+    - { file: bed-1.jpg, alt: The bed in the Bamboo room }
+    - { file: bed-3.jpg, alt: The Alang-alang room under its grass roof }
+    - { file: bed-4.jpg, alt: The Teak room with a net over the bed }
+    - { file: bed-2.jpg, alt: The bed in the Pool room }
+
+rates:
+  title: One price for the whole house
+  included:
+    - Cleaning and fresh towels every day
+    - Pool, garden and night security
+    - Airport pickup from 4 nights
+    - Tax and service
+  seasons:
+    - name: Low season
+      when: January to June, September to mid-December
+      periods: [{ from: 01-06, to: 06-30 }, { from: 09-01, to: 12-17 }]
+      price: 4900000
+      nights: 2
+    - name: High season
+      when: July and August
+      periods: [{ from: 07-01, to: 08-31 }]
+      price: 6500000
+      nights: 3
+    - name: Holidays
+      when: 18 December to 5 January
+      periods: [{ from: 12-18, to: 01-05 }]
+      price: 8900000
+      nights: 5
+
+location:
+  title: Kedungu, ten minutes from the sea on foot
+  text: Surfers at the beach, farmers in the fields, one good coffee place in between.
+  street: Jl. Pantai Kedungu, Belalang
+  area: Kediri, Tabanan, Bali
+  postcode: '82121'
+  maps: https://www.google.com/maps/search/?api=1&query=Pantai+Kedungu+Bali
+  # NOTE: invented, check. A point near Kedungu beach.
+  pin:
+    latitude: -8.607
+    longitude: 115.078
+  distances:
+    - { place: Kedungu beach, distance: 10 min walk }
+    - { place: Tanah Lot temple, distance: 15 min drive }
+    - { place: Canggu, distance: 35 min drive }
+    - { place: Bali airport, distance: 75 min drive }
+
+review:
+  rating: 4.9
+  count: 87
+  link: https://www.google.com/maps/search/?api=1&query=Pantai+Kedungu+Bali
+  quote: We planned three day trips and cancelled two. The children learned to swim, my mother took over the hammock, and Ketut’s sambal came home with us in a jar.
+  guest: Hannah, Melbourne. Eight nights in August.
+  photo: { file: deck.jpg, alt: A wooden deck along the stone wall }
