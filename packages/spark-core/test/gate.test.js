@@ -24,6 +24,15 @@ test('a paused site shows the pause page on every address, and is not kept by br
   const answer = await gate(new Request('https://a.example/villa/gallery/'), { ...env, PAUSED: store('yes') }, next);
   assert.equal(answer.status, 503);
   assert.equal(await answer.text(), '/villa/paused/');
-  assert.equal(answer.headers.get('Cache-Control'), 'no-store');
+  assert.equal(answer.headers.get('Cache-Control'), 'no-store, no-transform');
+  assert.equal(answer.headers.get('X-Robots-Tag'), 'noindex');
+});
+
+test('a missing page stays a 404, and Cloudflare may not change it', async () => {
+  const missing = async () => new Response('gone', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  const answer = await gate(new Request('https://a.example/villa/nothing'), env, missing);
+  assert.equal(answer.status, 404);
+  assert.equal(await answer.text(), 'gone');
+  assert.equal(answer.headers.get('Cache-Control'), 'no-store, no-transform');
   assert.equal(answer.headers.get('X-Robots-Tag'), 'noindex');
 });
