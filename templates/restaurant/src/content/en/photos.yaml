@@ -1,0 +1,5 @@
+list:
+  - { file: boats.jpg, alt: Fishing boats on the grass above the beach }
+  - { file: cook.jpg, alt: A cook at the stove with a pan in the hand }
+  - { file: thatch.jpg, alt: A table under a high thatched roof }
+text: Tonight’s fish is on our Instagram by four.

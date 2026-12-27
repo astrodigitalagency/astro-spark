@@ -32,6 +32,12 @@ export const link = (title: string, extra: Extra = {}) => z.url({ protocol: /^ht
 /** A day that comes back every year, as MM-DD. */
 export const day = (title: string, extra: Extra = {}) => z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/).meta(about(title, 'day', extra));
 
+/** One date, as 2027-03-08. Between quotes in YAML. */
+export const date = (title: string, extra: Extra = {}) => z.iso.date().meta(about(title, 'date', extra));
+
+/** One of a fixed list. */
+export const choice = <const T extends readonly [string, ...string[]]>(title: string, options: T, extra: Extra = {}) => z.enum(options).meta(about(title, 'choice', extra));
+
 /** As 14:00 */
 export const time = (title: string, extra: Extra = {}) => z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).meta(about(title, 'time', extra));
 export const yesNo = (title: string, extra: Extra = {}) => z.boolean().meta(about(title, 'yesNo', extra));

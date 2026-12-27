@@ -42,7 +42,9 @@ const rules = {
     { name: 'Lunch', from: '12:00', until: '15:00', last: '14:00' },
     { name: 'Dinner', from: '17:30', until: '22:30', last: '21:00' },
   ],
-  closed: [1],
+  closed: ['Monday' as const],
+  dates: [],
+  ahead: 60,
 };
 const cards = [
   { name: 'Platter for two', text: 'Langoustines, prawns, squid and a small snapper on one plate, with rice and greens.', price: 'Rp 650.000', unit: 'for two', photo: { file: 'platter.jpg', alt: 'A plate with langoustines and prawns' } },

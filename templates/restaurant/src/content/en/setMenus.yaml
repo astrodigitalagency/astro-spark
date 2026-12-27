@@ -1,0 +1,18 @@
+title: Order for the whole table
+text: Tell us a day ahead and we keep the fish for you.
+list:
+  - name: Platter for two
+    text: Langoustines, prawns, squid and a small snapper on one plate, with rice and greens.
+    price: 650000
+    per: for two
+    photo: { file: platter.jpg, alt: A plate with langoustines and prawns }
+  - name: Two fish for four
+    text: One with Jimbaran spice paste, one with only salt and lime. Four side dishes.
+    price: 980000
+    per: for four
+    photo: { file: whole-fish-grill.jpg, alt: Whole fish on the grill }
+  - name: Under the tree
+    text: A private dinner outside for 10 to 24 people. Drinks and candles are included.
+    price: 550000
+    per: per person
+    photo: { file: tree-tables.jpg, alt: Tables under a large tree by the sea at dusk }

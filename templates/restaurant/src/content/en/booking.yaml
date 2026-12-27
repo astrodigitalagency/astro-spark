@@ -1,0 +1,8 @@
+title: Pick a time, we keep the table
+text: Your choice becomes a WhatsApp message. We answer within an hour when the kitchen is open.
+photo: { file: skewers.jpg, alt: Skewers above the flames }
+# NOTE: invented, check: the most guests and the days ahead.
+most: 12
+guests: 4
+ahead: 60
+message: Hi Bara Laut, can we have a table for {guests} on {day} at {time}?

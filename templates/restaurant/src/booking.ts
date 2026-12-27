@@ -1,6 +1,9 @@
 // Asking for a table. Dates are YYYY-MM-DD, times are 17:30. Everything is Bali time, also for a guest who is still at home.
 const DAY = 86_400_000;
 const time = (date: string) => Date.parse(`${date}T00:00:00Z`);
+export const week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
+export type Weekday = (typeof week)[number];
+const weekday = (date: string) => week[(new Date(time(date)).getUTCDay() + 6) % 7];
 const minutes = (clock: string) => Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3));
 
 export interface Meal {
@@ -12,8 +15,12 @@ export interface Meal {
 }
 export interface Rules {
   meals: Meal[];
-  /** Days of the week without service: 0 is Sunday, 1 is Monday. */
-  closed: number[];
+  /** Days of the week without service. */
+  closed: Weekday[];
+  /** Single dates without service, such as Nyepi. */
+  dates: string[];
+  /** How many days ahead a guest can ask. */
+  ahead: number;
 }
 
 /** Date and time in Bali. */
@@ -24,6 +31,18 @@ export function bali(now = new Date()) {
 
 /** 17:30 becomes "17.30". */
 export const showTime = (clock: string) => clock.replace(':', '.');
+
+/** The open days in words: "Tuesday to Sunday", "Monday to Wednesday, Friday to Sunday" or "every day". */
+export function openDays(closed: Weekday[]) {
+  if (!closed.length) return 'every day';
+  const runs: Weekday[][] = [];
+  week.forEach((day, i) => {
+    if (closed.includes(day)) return;
+    if (i && !closed.includes(week[i - 1])) runs.at(-1)!.push(day);
+    else runs.push([day]);
+  });
+  return runs.map((run) => (run.length > 2 ? `${run[0]} to ${run.at(-1)}` : run.join(', '))).join(', ');
+}
 
 /** "Friday 12 March" */
 export function showDay(date: string, lang = 'en-GB') {
@@ -42,14 +61,14 @@ export function times({ from, last }: Meal) {
 export const free = (meal: Meal, day: string, now: { date: string; clock: string }) => times(meal).filter((clock) => day > now.date || (day === now.date && clock > now.clock));
 
 /** The days a guest can pick: open, and with a time left. */
-export function days({ meals, closed }: Rules, now: { date: string; clock: string }, ahead = 60) {
+export function days({ meals, closed, dates, ahead }: Rules, now: { date: string; clock: string }) {
   return Array.from({ length: ahead }, (_, i) => new Date(time(now.date) + i * DAY).toISOString().slice(0, 10)).filter(
-    (day) => !closed.includes(new Date(time(day)).getUTCDay()) && meals.some((meal) => free(meal, day, now).length),
+    (day) => !closed.includes(weekday(day)) && !dates.includes(day) && meals.some((meal) => free(meal, day, now).length),
   );
 }
 
 /** Keeps the choice of the guest where it is still free. Else the last meal of the day with times left, and its fourth time: 19.00 for dinner from 17.30. */
-export function pick({ meals }: Rules, wish: { day: string; meal?: string; time?: string }, now: { date: string; clock: string }) {
+export function pick({ meals }: Pick<Rules, 'meals'>, wish: { day: string; meal?: string; time?: string }, now: { date: string; clock: string }) {
   const open = meals.filter((meal) => free(meal, wish.day, now).length);
   const meal = open.find(({ name }) => name === wish.meal) ?? open.at(-1)!;
   const left = free(meal, wish.day, now);

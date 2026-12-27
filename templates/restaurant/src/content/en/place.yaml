@@ -1,0 +1,11 @@
+title: On the beach road, next to the fish market
+street: Jl. Pantai Kedonganan 8
+area: Jimbaran, Bali
+postcode: '80361'
+note: Free parking behind the kitchen
+maps: https://www.google.com/maps/search/?api=1&query=Kedonganan+Fish+Market
+# NOTE: invented, check: a point on the beach road in Kedonganan.
+pin: { latitude: -8.7575, longitude: 115.1675 }
+distances:
+  - { place: Airport, distance: 10 min drive }
+  - { place: Seminyak, distance: 30 min drive }

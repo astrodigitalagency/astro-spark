@@ -1,0 +1,38 @@
+---
+// Everything a restaurant owner can edit, with the sample content. For review only. Made from src/fields.ts, the way the dashboard will make its forms.
+import { getEntry } from 'astro:content';
+import { z } from 'astro/zod';
+import Base from 'spark-core/Base.astro';
+import { checkPhotos } from 'spark-core/photos';
+import '../styles/global.css';
+import FieldList from '../components/FieldList.astro';
+import { sections } from '../fields';
+import { photo } from '../photos';
+
+const names = Object.keys(sections) as (keyof typeof sections)[];
+const parts = await Promise.all(
+  names.map(async (name) => {
+    const entry = await getEntry(name, 'en');
+    if (!entry) throw new Error(`No content for ${name}`);
+    checkPhotos(sections[name], entry.data, (file) => photo(file).width, name);
+    return { name, schema: z.toJSONSchema(sections[name]) as any, values: entry.data as Record<string, any> };
+  }),
+);
+---
+
+<Base title="Restaurant, editable fields" description="Everything a restaurant owner can edit, for review." siteName="Restaurant" noindex>
+  <main class="mx-auto max-w-[760px] px-6 py-12">
+    <h1 class="type-h2 text-green">What a restaurant owner can edit</h1>
+    <p class="mt-3 text-mute">Tap a part to open it. On the right: the limit that keeps the design whole.</p>
+    <div class="mt-10 divide-y divide-green border-y border-green">
+      {parts.map(({ name, schema, values }) => (
+        <details id={name}>
+          <summary class="type-h3 cursor-pointer py-4 text-green">{schema.title}</summary>
+          <div class="pb-6">
+            <FieldList fields={schema.properties} values={values} required={schema.required} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </main>
+</Base>

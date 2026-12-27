@@ -14,7 +14,7 @@ export default defineConfig({
         headline: 'A website for your restaurant,\nready to run',
       },
       analytics: process.env.ANALYTICS,
-      review: { '/kit': './src/review/kit.astro' },
+      review: { '/kit': './src/review/kit.astro', '/fields': './src/review/fields.astro' },
     }),
   ],
   vite: { plugins: [tailwindcss()] },

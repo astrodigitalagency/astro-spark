@@ -1,0 +1,45 @@
+# NOTE: invented, check: title and description, and every dish outside From the grill except Prawns on ice.
+seo:
+  title: Menu and prices at Bara Laut, Jimbaran
+  description: Whole snapper, sardines, squid and prawns with prices in rupiah, tax and service included. Lunch and dinner in Jimbaran, Tuesday to Sunday.
+title: The menu
+text: We buy at the fish market at five and cook over coconut charcoal until the boxes are empty.
+photo: { file: sardines-grill.jpg, alt: Sardines in a row on the grill }
+home:
+  title: What is on the grill
+  photo: { file: fish-plate.jpg, alt: A piece of fish in yellow curry sauce with clams }
+note: Prices include tax and service
+groups:
+  - name: From the grill
+    note: Whole snapper and fish of the day at dinner only.
+    photo: { file: fish-plate.jpg, alt: A piece of fish in yellow curry sauce with clams }
+    dishes:
+      - { name: Whole snapper, text: 'Jimbaran spice paste, sambal matah, rice', price: 185000 }
+      - { name: Sardines, text: 'Straight off the grill, lime, chilli salt', price: 75000 }
+      - { name: Fish of the day, text: 'Yellow curry sauce, clams', price: 165000 }
+      - { name: Squid, text: 'Turmeric butter, burnt lime', price: 95000 }
+      - { name: Long beans, text: 'Grated coconut, lime leaf, shallots', price: 45000 }
+  - name: Raw and cold
+    photo: { file: prawns-ice.jpg, alt: Prawns on a plate full of ice }
+    dishes:
+      - { name: Prawns on ice, text: 'Boiled in sea water, two sambals', price: 145000 }
+      - { name: Tuna sambal matah, text: 'Raw tuna, shallots, lemongrass, lime', price: 95000 }
+      - { name: Snapper in coconut, text: 'Raw snapper, coconut milk, green chilli', price: 85000 }
+      - { name: Green papaya, text: 'Peanuts, lime, dried shrimp', price: 55000 }
+      - { name: Cucumber and seaweed, text: 'Rice vinegar, sesame, chilli', price: 45000 }
+  - name: Rice and greens
+    note: Put these in the middle and share.
+    dishes:
+      - { name: Crab fried rice, text: 'Egg, spring onion, crisp shallots', price: 85000 }
+      - { name: Grilled aubergine, text: 'Sweet soy, peanuts, basil', price: 55000 }
+      - { name: Water spinach, text: 'Garlic, chilli, shrimp paste', price: 45000 }
+      - { name: Coconut rice, text: Steamed with pandan leaf, price: 25000 }
+  - name: Drinks
+    photo: { file: cocktail.jpg, alt: An orange cocktail with ice and rosemary }
+    dishes:
+      - { name: Young coconut, text: 'Cold, opened at the table', price: 35000 }
+      - { name: Lime and lemongrass soda, text: 'Made here, not too sweet', price: 40000 }
+      - { name: Iced Kintamani coffee, text: 'Black, with palm sugar on the side', price: 35000 }
+      - { name: Cold beer, text: 'Small bottle, 330 ml', price: 50000 }
+      - { name: Arak and orange, text: 'Balinese arak, orange, lime', price: 110000 }
+      - { name: White wine, text: By the glass, price: 120000 }

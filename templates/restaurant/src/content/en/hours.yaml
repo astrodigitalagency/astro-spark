@@ -1,0 +1,27 @@
+meals:
+  - name: Lunch
+    from: '12:00'
+    until: '15:00'
+    # NOTE: invented, check: the last time to book.
+    last: '14:00'
+    title: Lunch with your feet in the sand
+    text: Cold prawns, a grilled sardine or two, something with ice in it. The fans are on and nobody will bring the bill until you ask.
+    wide: { file: day-terrace.jpg, alt: White tables under a thatched roof beside the beach }
+    small:
+      - { file: prawn-plate.jpg, alt: A waiter holding a plate of grilled prawns }
+      - { file: cocktail.jpg, alt: An orange cocktail with ice and rosemary }
+    note: The menu below, without the whole snapper and the fish of the day.
+  - name: Dinner
+    from: '17:30'
+    until: '22:30'
+    last: '21:00'
+    title: Dinner when the lamps go on
+    text: The grill is hottest at seven. Pick your fish from the ice, say how spicy, and it comes back twenty minutes later with rice and three sambals.
+    wide: { file: sauce-pour.jpg, alt: Lime squeezed over a bowl of fish on a dark table }
+    small:
+      - { file: evening-palms.jpg, alt: A laid table under palm trees with lights at dusk }
+      - { file: evening-deck.jpg, alt: Wooden tables on the deck with the sea behind them }
+    note: The full menu. Pick your fish from the ice and say how spicy.
+closed: [Monday]
+# Nyepi: the whole island is closed. NOTE: invented, check.
+dates: ['2027-03-08']

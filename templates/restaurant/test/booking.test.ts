@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bali, days, free, message, pick, times, whatsappLink } from '../src/booking.ts';
+import { bali, days, free, message, openDays, pick, times, whatsappLink } from '../src/booking.ts';
 
 const lunch = { name: 'Lunch', from: '12:00', until: '15:00', last: '14:00' };
 const dinner = { name: 'Dinner', from: '17:30', until: '22:30', last: '21:00' };
-const rules = { meals: [lunch, dinner], closed: [1] };
+const rules = { meals: [lunch, dinner], closed: ['Monday' as const], dates: ['2027-03-14'], ahead: 5 };
 const early = { date: '2027-03-12', clock: '08:00' }; // a Friday
 
 test('times as in the design', () => {
@@ -21,8 +21,8 @@ test('Bali time, also past midnight', () => {
   assert.deepEqual(bali(new Date('2027-03-12T16:30:00Z')), { date: '2027-03-13', clock: '00:30' });
 });
 
-test('no closed days, and today only while there is a time left', () => {
-  assert.deepEqual(days(rules, early, 5), ['2027-03-12', '2027-03-13', '2027-03-14', '2027-03-16']);
+test('no closed days or dates, and today only while there is a time left', () => {
+  assert.deepEqual(days(rules, early), ['2027-03-12', '2027-03-13', '2027-03-16']);
   assert.equal(days(rules, { ...early, clock: '20:59' })[0], '2027-03-12');
   assert.equal(days(rules, { ...early, clock: '21:00' })[0], '2027-03-13');
 });
@@ -39,4 +39,11 @@ test('starts at dinner at 19.00, keeps a choice that is still free', () => {
   assert.deepEqual(pick(rules, { day: early.date, meal: 'Dinner', time: '12:30' }, early), { day: early.date, meal: 'Dinner', time: '19:00' });
   // Lunch is over: the evening instead.
   assert.deepEqual(pick(rules, { day: early.date, meal: 'Lunch', time: '12:30' }, { ...early, clock: '20:10' }), { day: early.date, meal: 'Dinner', time: '21:00' });
+});
+
+test('open days in words', () => {
+  assert.equal(openDays(['Monday']), 'Tuesday to Sunday');
+  assert.equal(openDays([]), 'every day');
+  assert.equal(openDays(['Thursday']), 'Monday to Wednesday, Friday to Sunday');
+  assert.equal(openDays(['Tuesday', 'Wednesday', 'Thursday']), 'Monday, Friday to Sunday');
 });
