@@ -1,0 +1,72 @@
+---
+// FigCraft "Tabs" and "Dishes" on Home: the first six dishes of every group. One group shows at a time; the arrow keys work too.
+import { rupiah } from '../rupiah';
+import DishRow from './DishRow.astro';
+import MenuTab from './MenuTab.astro';
+
+interface Props {
+  label: string;
+  groups: { name: string; dishes: { name: string; text?: string; price: number; per?: string }[] }[];
+}
+const { label, groups } = Astro.props;
+---
+
+<div data-tabs>
+  {/* On a phone the row of tabs slides. */}
+  <div class="tabs" role="tablist" aria-label={label}>
+    {groups.map(({ name }, i) => <MenuTab active={i === 0} id={`tab-${i}`} aria-controls={`dishes-${i}`} tabindex={i ? -1 : 0}>{name}</MenuTab>)}
+  </div>
+  {
+    groups.map(({ dishes }, i) => (
+      <div role="tabpanel" id={`dishes-${i}`} aria-labelledby={`tab-${i}`} hidden={i > 0} class="appear mt-7 lg:mt-10 min-[120rem]:mt-12">
+        <ul class="border-b border-line">{dishes.slice(0, 6).map(({ name, text, price, per }) => <DishRow name={name} text={text} price={[rupiah(price), per].filter(Boolean).join(' ')} />)}</ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 24px;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Room for the focus ring, which the sliding row would cut off. */
+    margin-block: -6px;
+    padding-block: 6px;
+    @media (min-width: 64rem) {
+      flex-wrap: wrap;
+      gap: 16px 32px;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+  }
+</style>
+
+<script>
+  for (const part of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...part.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const panels = [...part.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const show = (at: number) => {
+      tabs.forEach((tab, i) => {
+        tab.ariaSelected = String(i === at);
+        tab.tabIndex = i === at ? 0 : -1;
+        panels[i].hidden = i !== at;
+      });
+      tabs[at].scrollIntoView({ block: 'nearest', inline: 'center' });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      tab.addEventListener('keydown', ({ key }) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[key];
+        if (!step) return;
+        const next = (i + step + tabs.length) % tabs.length;
+        show(next);
+        tabs[next].focus();
+      });
+    });
+  }
+</script>

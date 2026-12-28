@@ -38,6 +38,19 @@
   }
 }
 
+/* The space around a part of a page. */
+@layer components {
+  .section {
+    padding: 80px var(--edge);
+    @media (min-width: 64rem) {
+      padding-block: 128px;
+    }
+    @media (min-width: 120rem) {
+      padding-block: 160px;
+    }
+  }
+}
+
 /* Text styles, same names as in FigCraft. */
 @layer components {
   .type-display,

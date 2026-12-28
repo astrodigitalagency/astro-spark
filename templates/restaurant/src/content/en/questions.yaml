@@ -2,14 +2,14 @@ title: Good to know
 list:
   - question: Do I need to book?
     answer: For dinner on Friday and Saturday, yes. On other days we keep half the tables for people who walk in.
-  # NOTE: invented, check: the answers about fish, children and peanuts.
-  - question: What if I don’t eat fish?
-    answer: There is rice, greens and grilled aubergine. Tell us when you book and we make you a plate.
-  - question: Can children come?
-    answer: Yes, at lunch and at dinner. We have high chairs and rice without chilli.
   - question: How do I pay?
     answer: Cash, card or QRIS. We only ask for a deposit for groups of ten or more.
+  # NOTE: invented, check: the answers about fish, peanuts and children.
+  - question: What if I don’t eat fish?
+    answer: There is rice, greens and grilled aubergine. Tell us when you book and we make you a plate.
   - question: Can you cook without peanuts?
     answer: Yes, tell us when you order. We do use peanuts in the kitchen, so we cannot promise there is no trace.
+  - question: Can children come?
+    answer: Yes, at lunch and at dinner. We have high chairs and rice without chilli.
   - question: Do you have parking?
     answer: Yes, free, behind the kitchen.

@@ -2,35 +2,38 @@
 // FigCraft "Restaurant/Header": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
 // The open phone menu is not in FigCraft yet: made here after the Villa one.
 import { path } from '../site';
+import { photo } from '../photos';
 import { words } from '../words';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 
 interface Props {
   name: string;
+  /** Shows in place of the name. */
+  logo?: string;
   links: { label: string; href: string }[];
   /** The label of the page we are on. */
   current?: string;
   button: { label: string; href: string };
 }
-const { name, links, current, button } = Astro.props;
+const { name, logo, links, current, button } = Astro.props;
 const { menu, open, close } = words.header;
 ---
 
 <header class="on-dark flex h-[68px] items-center justify-between px-(--edge) text-white lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr] min-[120rem]:h-[104px]">
-  <a class="type-h3 justify-self-start" href={path('/')}>{name}</a>
+  <a class="type-h3 justify-self-start" href={path('/')}>{logo ? <img src={photo(logo).src} alt={name} class="h-10 w-auto" /> : name}</a>
   <nav class="hidden lg:block" aria-label={menu}>
     <ul class="type-label flex gap-9">
       {links.map(({ label, href }) => <li><a class="quiet" href={href} aria-current={label === current ? 'page' : undefined}>{label}</a></li>)}
     </ul>
   </nav>
   <div class="hidden justify-self-end lg:block"><Button header href={button.href}>{button.label}</Button></div>
-  <button type="button" class="icon -mr-2.5 lg:hidden" data-menu-open aria-label={open} aria-haspopup="dialog"><Icon name="list" size={28} /></button>
+  <button type="button" class="icon -mr-2.5" data-menu-open aria-label={open} aria-haspopup="dialog"><Icon name="list" size={28} /></button>
 
   <dialog class="on-dark bg-deep-green text-white" aria-label={menu}>
     <div class="flex min-h-full flex-col">
       <div class="flex h-[68px] items-center justify-between px-6">
-        <span class="type-h3">{name}</span>
+        <span class="type-h3">{logo ? <img src={photo(logo).src} alt={name} class="h-10 w-auto" /> : name}</span>
         <button type="button" class="icon -mr-2.5" data-menu-close aria-label={close}><Icon name="close" size={28} /></button>
       </div>
       <ul class="flex flex-col px-6 pt-8">
@@ -51,6 +54,11 @@ const { menu, open, close } = words.header;
     transition: background-color 200ms ease-out;
     &:is(:hover, :active) {
       background: rgb(255 255 255 / 0.12);
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-menu-open] {
+      display: none;
     }
   }
   dialog {

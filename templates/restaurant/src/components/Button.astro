@@ -1,11 +1,11 @@
 ---
 // FigCraft "Restaurant/Button" and, with whatsapp, "Restaurant/Button WhatsApp". On phones every button is as wide as the text, except the one in the header.
-// White: on photos and green. Outline green: on white and stone. Outline white: next to White. Green, only in the cookie notice: not in FigCraft.
+// White: on photos and green. Outline green: on white and stone. Outline white: next to White.
 import type { HTMLAttributes } from 'astro/types';
 import Icon from './Icon.astro';
 
 interface Props extends HTMLAttributes<'a'> {
-  look?: 'white' | 'green' | 'outline-green' | 'outline-white';
+  look?: 'white' | 'outline-green' | 'outline-white';
   header?: boolean;
   whatsapp?: boolean;
   /** A real button instead of a link. */
@@ -59,11 +59,6 @@ const Tag = type ? 'button' : 'a';
     @media (min-width: 120rem) {
       padding: 20px 32px;
     }
-  }
-  .green {
-    --ground: var(--color-green);
-    --text: var(--color-white);
-    --over: var(--color-deep-green);
   }
   .outline-green {
     --ground: transparent;

@@ -1,0 +1,37 @@
+---
+// FigCraft "Lunch" and "Dinner" on Home: one meal with its photos, hours and the way to the menu.
+// Two looks: light with the wide photo on top, dark with the two tall photos on top.
+import { openDays, showTime, type Weekday } from '../booking';
+import { fill } from '../photos';
+import { links } from '../site';
+import { words } from '../words';
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+
+type Picture = { file: string; alt: string };
+interface Props {
+  meal: { name: string; from: string; until: string; title: string; text: string; wide: Picture; small: Picture[] };
+  closed: Weekday[];
+  ground: 'stone' | 'white' | 'dark';
+  /** Text on the left, photos on the right. */
+  textFirst: boolean;
+}
+const { meal, closed, ground, textFirst } = Astro.props;
+const dark = ground === 'dark';
+const hours = words.hours.replace('{from}', showTime(meal.from)).replace('{until}', showTime(meal.until));
+---
+
+<section class:list={['section flex flex-col gap-9 lg:items-center lg:justify-between', textFirst ? 'lg:flex-row' : 'lg:flex-row-reverse', dark ? 'on-dark bg-deep-green text-white' : ground === 'stone' && 'bg-stone']}>
+  <div class="flex flex-col items-start gap-[22px] lg:w-[34.65%] lg:gap-7 min-[120rem]:gap-8" data-reveal>
+    <h2 class:list={['type-h2', !dark && 'text-green']}>{meal.title}</h2>
+    <p class:list={['type-body-l', dark && 'text-pale-green']}>{meal.text}</p>
+    <p class:list={['type-label', !dark && 'text-green']}>{hours}, {openDays(closed)}</p>
+    <Button look={dark ? 'white' : 'outline-green'} href={links.menu.href}>{words.seeMealMenu.replace('{meal}', meal.name.toLowerCase())}</Button>
+  </div>
+  <div class:list={['flex gap-3 lg:w-[55.7%] lg:gap-4 min-[120rem]:w-[56.7%]', dark ? 'flex-col-reverse' : 'flex-col']} data-reveal>
+    <Photo photo={meal.wide} sizes={fill(meal.wide.file, { width: '53vw', tall: 0.54 }, { width: '100vw', height: 230 })} class={dark ? 'h-[190px] lg:h-[300px] min-[120rem]:h-[380px]' : 'h-[230px] lg:h-[400px] min-[120rem]:h-[520px]'} />
+    <div class="grid grid-cols-2 gap-3 lg:gap-4">
+      {meal.small.map((picture) => <Photo photo={picture} sizes={fill(picture.file, { width: '26vw', tall: 1.33 }, { width: '45vw', height: 240 })} class={dark ? 'h-[240px] lg:h-[480px] min-[120rem]:h-[600px]' : 'h-[190px] lg:h-[300px] min-[120rem]:h-[380px]'} />)}
+    </div>
+  </div>
+</section>

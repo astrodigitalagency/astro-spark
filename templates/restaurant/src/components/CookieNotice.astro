@@ -1,5 +1,5 @@
 ---
-// The layout of FigCraft "Villa/Cookie notice" in the colours and fonts of the restaurant. Only on sites with Google Analytics, which starts after a yes: spark-core/analytics.
+// FigCraft "Restaurant Home · Desktop · Cookie notice" and "· Mobile · Cookie notice". Only on sites with Google Analytics, which starts after a yes: spark-core/analytics.
 // A button with data-cookie-choice (Privacy page) opens the notice again.
 import { path } from '../site';
 import { words } from '../words';
@@ -21,7 +21,7 @@ const { cookies, privacy } = words;
     <p class="type-body-l">{cookies.text}</p>
   </div>
   <div class="grid grid-cols-2 gap-3">
-    <Button type="button" look="green" class="w-full! px-3!" data-choice="yes">{cookies.yes}</Button>
+    <Button type="button" look="outline-green" class="w-full! px-3!" data-choice="yes">{cookies.yes}</Button>
     <Button type="button" look="outline-green" class="w-full! px-3!" data-choice="no">{cookies.no}</Button>
   </div>
   <p class="flex"><a class="type-label text-green underline underline-offset-4" href={path('/privacy/')}>{privacy}</a></p>

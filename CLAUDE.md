@@ -11,10 +11,10 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
   - Fields: `src/fields.ts`. Content: `src/content/en/`, one file per section, and `villas/`: every file there is a page of its own. Fixed words: `src/words.ts`, the privacy text: `src/privacy.ts`.
   - What pages share (villa, contact, links): `src/site.ts`. Every page is `Site.astro` with `Menu.astro` in it.
 
-- `templates/restaurant` (work item ADV3-102, being built): same FigCraft file, components in `Spark Restaurant · Components`. Now: tokens, components, `/kit`, the booking logic (`src/booking.ts`) and the fields with sample content of Home, Menu and the shared parts (`src/fields.ts`, `/fields`). No pages yet; the texts on `/kit` still stand in the kit itself.
+- `templates/restaurant` (work item ADV3-102, being built): same FigCraft file, components in `Spark Restaurant · Components`. Now: tokens, components, `/kit`, the booking logic (`src/booking.ts`) and the fields with sample content of Home, Menu and the shared parts (`src/fields.ts`, `/fields`), and Home. The other pages follow; until then their links end in a 404. The texts on `/kit` stand in the kit itself.
 
 ## Rules
-- Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Restaurant: `pnpm restaurant`, http://localhost:4320/kit. Check before every commit: `pnpm build` and `pnpm test`.
+- Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Restaurant: `pnpm restaurant`, http://localhost:4330/kit. Check before every commit: `pnpm build` and `pnpm test`.
 - Colours and text sizes: `src/styles/tokens.css`, same names as in FigCraft. One Astro component per FigCraft component. Change the token or the component, never one page.
 - Phone text styles (`M`) grow to the desktop ones between 390 and 1440 px; the headline grows on to 1920 (`L Display`). In Restaurant all text grows on to 1920 (`L` styles).
 - `/kit` (all components) and `/fields` (everything an owner can edit) are in `src/review/`: dev only, never in a finished build.

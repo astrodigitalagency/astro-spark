@@ -1,0 +1,93 @@
+---
+// FigCraft "Hero" on every page: header and headline on a photo that is dark at the top and bottom. The text beside the headline goes in the slot.
+import { getImage } from 'astro:assets';
+import { photo as find } from '../photos';
+import { links, read } from '../site';
+import Header from './Header.astro';
+
+interface Props {
+  headline: string;
+  photo: { file: string; alt: string };
+  /** The label of the page we are on. */
+  current?: string;
+}
+const { headline, photo, current } = Astro.props;
+const contact = await read('contact');
+const src = find(photo.file);
+const { width: w, height: h } = src;
+// The box is at least 900 high, so on a narrow screen the photo is wider than the screen.
+const sizes = `max(100vw, ${Math.round((900 * w) / h)}px)`;
+const widths = [1100, 1440, 1920, 2560].filter((width) => width <= w);
+const [avif, jpg, ...tall] = await Promise.all([
+  getImage({ src, widths, sizes, format: 'avif' }),
+  getImage({ src, widths, sizes, format: 'jpg' }),
+  // Phones show only the middle of the photo, so they get that part: less to load.
+  ...[420, 640, 840].filter((width) => width * 2 <= h).map((width) => getImage({ src, width, height: width * 2, fit: 'cover', format: 'avif' })),
+]);
+const phone = tall.map(({ src, options }) => `${src} ${options.width}w`).join(', ');
+---
+
+<section class="hero on-dark">
+  <picture class="photo opening">
+    <source media="(max-width: 480px)" type="image/avif" srcset={phone} sizes="max(100vw, 390px)" />
+    <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+    <img src={jpg.src} srcset={jpg.srcSet.attribute} sizes={sizes} width={w} height={h} alt={photo.alt} class="h-full w-full object-cover min-[120rem]:object-[50%_40%]" fetchpriority="high" />
+  </picture>
+  <Header name={contact.name} logo={contact.logo} links={[links.menu, links.setMenus, links.privateDinners, links.findUs]} current={current} button={links.book} />
+  <div class="mt-auto flex flex-col gap-[22px] px-(--edge) pt-10 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-16 min-[120rem]:pb-18">
+    <h1 class="type-display whitespace-pre-line">{headline}</h1>
+    <div class="flex flex-col gap-[22px] lg:w-[33%] lg:shrink-0 lg:gap-7 min-[120rem]:w-[540px] min-[120rem]:gap-8"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 780px;
+    overflow: hidden;
+    background: var(--color-deep-green);
+    color: var(--color-white);
+    @media (min-width: 64rem) {
+      min-height: 900px;
+    }
+    @media (min-width: 120rem) {
+      min-height: 960px;
+    }
+    /* The two shades. */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 160px;
+      background: linear-gradient(rgb(30 42 36 / 0.8), rgb(30 42 36 / 0));
+      @media (min-width: 64rem) {
+        height: 200px;
+      }
+      @media (min-width: 120rem) {
+        height: 220px;
+      }
+    }
+    &::after {
+      inset: auto 0 0;
+      height: 520px;
+      background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.72) 45%, rgb(30 42 36 / 0.95));
+      @media (min-width: 64rem) {
+        height: 560px;
+        background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.9));
+      }
+      @media (min-width: 120rem) {
+        height: 600px;
+      }
+    }
+  }
+  .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+</style>

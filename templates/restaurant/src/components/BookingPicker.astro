@@ -26,7 +26,8 @@ const said = message(text, { ...table, guests: String(guests) });
 ---
 
 <form class="flex flex-col gap-6 lg:gap-8 min-[120rem]:gap-9" data-booking={JSON.stringify({ rules, text, whatsapp })} autocomplete="off">
-  <div class="grid gap-[22px] lg:grid-cols-2 lg:gap-4">
+  {/* The day is the longer text: "Wednesday 30 September". */}
+  <div class="grid gap-[22px] min-[90rem]:grid-cols-[3fr_2fr] min-[90rem]:gap-4">
     <ChoiceField label={words.booking.day} name="day">{list.map((day) => <option value={day}>{showDay(day)}</option>)}</ChoiceField>
     <ChoiceField label={words.booking.guests} name="guests">
       {Array.from({ length: most }, (_, i) => i + 1).map((n) => <option value={n} selected={n === guests}>{n === 1 ? words.booking.one : words.booking.more.replace('{n}', String(n))}</option>)}
@@ -34,7 +35,8 @@ const said = message(text, { ...table, guests: String(guests) });
   </div>
   <fieldset>
     <legend class="sr-only">{words.booking.meal}</legend>
-    <div class="grid auto-cols-fr grid-flow-col gap-3 lg:gap-4">
+    {/* Three meals do not fit beside each other on a phone. */}
+    <div class:list={['grid gap-3 lg:auto-cols-fr lg:grid-flow-col lg:gap-4', { 'grid-cols-2 lg:grid-cols-none': rules.meals.length === 2 }]}>
       {rules.meals.map((meal) => <MealCard name="meal" value={meal.name} hours={`${showTime(meal.from)} to ${showTime(meal.until)}`} checked={meal.name === table.meal} disabled={!free(meal, table.day, now).length} />)}
     </div>
   </fieldset>

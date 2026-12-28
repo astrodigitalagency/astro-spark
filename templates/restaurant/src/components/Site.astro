@@ -1,0 +1,63 @@
+---
+// The frame around every page: head, footer, and what Google and shared links get.
+import serif from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import sans from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import { photo } from '../photos';
+import { lang, links, path, read, tel } from '../site';
+import { words } from '../words';
+import CookieNotice from './CookieNotice.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The picture for shared links: src/pages/share/[page].jpg.ts */
+  share?: { page: string; alt: string };
+  /** Business data for Google. Without it: the way from Home to this page. */
+  business?: Record<string, unknown>;
+  /** The name of the page in that way. */
+  name?: string;
+  noindex?: boolean;
+}
+const { title, description, share, name = title, noindex } = Astro.props;
+const demo = import.meta.env.DEMO;
+const [contact, place] = await Promise.all([read('contact'), read('place')]);
+const url = (to: string) => new URL(to, Astro.site).href;
+const {
+  business = !noindex && {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: contact.name, item: url(path('/')) },
+      { '@type': 'ListItem', position: 2, name, item: url(Astro.url.pathname) },
+    ],
+  },
+} = Astro.props;
+---
+
+<Base title={title} description={description} siteName={contact.name} lang={lang} icon={photo(contact.icon)} color="#1e2a24" fonts={[serif, sans]} noindex={noindex}
+  share={demo ? { src: path('/share/demo.jpg'), alt: demo.headline.replace('\n', ' ') } : share && { src: path(`/share/${share.page}.jpg`), alt: share.alt }}
+  shared={demo ?? undefined} business={business || undefined}>
+  <slot />
+  <Footer
+    name={contact.name}
+    logo={contact.logo}
+    address={[place.street, `${place.area} ${place.postcode}`]}
+    groups={[
+      { title: words.eat, links: [links.menu, links.setMenus, links.privateDinners] },
+      { title: words.visit, links: [links.findUs, links.questions, links.book] },
+      {
+        title: words.talk,
+        links: [
+          { label: contact.whatsapp, href: tel(contact.whatsapp) },
+          { label: words.whatsapp, href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` },
+          ...(contact.instagram ? [{ label: words.instagram, href: contact.instagram.link }] : []),
+        ],
+      },
+    ]}
+    legal={[links.privacy]}
+    copyright={`© ${new Date().getFullYear()} ${contact.name}`}
+  />
+  {import.meta.env.ANALYTICS && <CookieNotice id={import.meta.env.ANALYTICS} />}
+</Base>

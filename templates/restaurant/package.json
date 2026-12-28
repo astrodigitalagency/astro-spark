@@ -3,10 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "astro dev --port 4320",
+    "dev": "astro dev --port 4330",
     "build": "astro check && astro build",
     "test": "node --test test/*.test.ts",
-    "preview": "astro preview --port 4320"
+    "preview": "astro preview --port 4330"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^6.0.0",

@@ -1,0 +1,11 @@
+---
+// Five stars beside the rating. The text says the number, so they are only a drawing.
+import Icon from './Icon.astro';
+
+interface Props {
+  size: 16 | 20;
+}
+const { size } = Astro.props;
+---
+
+<span class:list={['flex text-green', size === 16 ? 'gap-[3px]' : 'gap-1']}>{Array.from({ length: 5 }, () => <Icon name="star" size={size} />)}</span>

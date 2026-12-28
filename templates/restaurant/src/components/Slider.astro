@@ -1,5 +1,5 @@
 ---
-// Cards in a row that slides, all as high as the tallest one. How it moves: spark-core/slider.
+// Cards that slide on a phone, all as high as the tallest one, and stand three in a row from 1024 px. How it moves: spark-core/slider.
 // The section around it needs --edge as its side padding.
 import 'spark-core/slider.css';
 
@@ -18,11 +18,13 @@ const { id, label, class: className } = Astro.props;
     --card: 290px;
     gap: 12px;
     @media (min-width: 64rem) {
-      --card: 426px;
-      gap: 24px;
-    }
-    @media (min-width: 120rem) {
-      --card: 560px;
+      --card: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 64px 24px;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
     }
   }
 </style>
