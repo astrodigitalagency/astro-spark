@@ -50,7 +50,7 @@ export const photo = (title: string, shape: 'wide' | 'tall' | 'any', width: numb
   z
     .object({
       file: z.string().regex(/^[a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|avif)$/).meta({ title: 'Photo', kind: 'file' }),
-      alt: text('What is on the photo', 120, { help: 'For people who cannot see it, and for Google.' }),
+      alt: text('What is on the photo', 120, { help: 'For Google, and people who can’t see it.' }),
     })
     .meta({ ...about(title, 'photo', extra), shape, width });
 

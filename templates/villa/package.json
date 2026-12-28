@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev --port 4310",
-    "build": "astro check && astro build",
+    "build": "node src/dashboard.ts && astro check && astro build",
+    "dashboard": "node src/dashboard.ts",
     "test": "node --test test/*.test.ts",
     "preview": "astro preview --port 4310"
   },

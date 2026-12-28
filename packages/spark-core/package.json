@@ -9,6 +9,7 @@
     "./Base.astro": "./src/Base.astro",
     "./motion.css": "./src/motion.css",
     "./fields": "./src/fields.ts",
+    "./dashboard": "./src/dashboard.ts",
     "./photos": "./src/photos.ts",
     "./slider": "./src/slider.ts",
     "./slider.css": "./src/slider.css",
