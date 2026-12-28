@@ -6,6 +6,7 @@
     "villa": "pnpm --filter villa dev",
     "restaurant": "pnpm --filter restaurant dev",
     "build": "pnpm -r build",
+    "demos": "pnpm -r build && node demos/build.mjs",
     "test": "pnpm -r test"
   }
 }
