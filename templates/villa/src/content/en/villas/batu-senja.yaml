@@ -74,7 +74,7 @@ bedrooms:
         - { label: Bed, value: 'King, 180 x 200' }
         - { label: Bathroom, value: 'Stone bath and shower' }
         - { label: Also here, value: 'Air conditioning, reading chair' }
-      photo: { file: bed-3.jpg, alt: A bed under a high grass roof, with a red carpet on a wooden floor }
+      photo: { file: bed-3.jpg, alt: 'A bed under a high grass roof, with a red carpet on a wooden floor' }
       second: { file: bath-tall.jpg, alt: The bathroom of the Alang-alang room in brown stone }
     - name: Teak room
       text: Dark wood, a net over the bed and the outdoor shower behind the back door.
