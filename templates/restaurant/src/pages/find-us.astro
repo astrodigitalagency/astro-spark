@@ -1,0 +1,51 @@
+---
+// FigCraft page "06 Spark designs": "Restaurant Find us · Mobile", "· Desktop" and "· Large desktop".
+import { showTime } from '../booking';
+import { links, outside, read } from '../site';
+import { words } from '../words';
+import Button from '../components/Button.astro';
+import Facts from '../components/Facts.astro';
+import Hero from '../components/Hero.astro';
+import Map from '../components/Map.astro';
+import Questions from '../components/Questions.astro';
+import Site from '../components/Site.astro';
+
+const [{ seo, headline, text, photo, parking, ways }, contact, { meals, closed }, place] = await Promise.all([read('findUs'), read('contact'), read('hours'), read('place')]);
+const facts = [
+  ...meals.map(({ name, from, until }) => ({ title: name, text: words.hours.replace('{from}', showTime(from)).replace('{until}', showTime(until)) })),
+  ...(closed.length ? [{ title: closed.join(', '), text: words.closed }] : []),
+  ...(parking ? [{ title: words.parking, text: parking }] : []),
+  { title: contact.whatsapp, text: words.phoneWhatsapp },
+];
+---
+
+<Site title={seo.title} description={seo.description} name={words.findUs} share={{ page: 'find-us', alt: `${headline.replace('\n', ' ')}. ${photo.alt}` }}>
+  <Hero headline={headline} photo={photo} current={words.findUs} low={640} view={['56%', '50%']}>
+    <p class="type-body">{place.street}, {place.area} {place.postcode}.<br />{text}</p>
+    <div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap">
+      <Button href={place.maps} {...outside}>{words.openMaps}</Button>
+      <Button look="outline-white" href={links.book.href}>{links.book.label}</Button>
+    </div>
+  </Hero>
+
+  <main>
+    <Facts list={facts} />
+
+    <section class="section flex flex-col gap-9 bg-stone lg:flex-row lg:justify-between">
+      <div class="lg:w-[57.2%] min-[120rem]:w-[980px]"><Map name={contact.name} place={`${place.pin.latitude},${place.pin.longitude}`} /></div>
+      <div class="flex flex-col gap-7 lg:w-[37.65%] lg:gap-9 min-[120rem]:w-[640px] min-[120rem]:gap-10">
+        <h2 class="type-h2 text-green">{words.gettingHere}</h2>
+        {
+          ways.map(({ name, text }) => (
+            <div class="flex flex-col gap-2">
+              <h3 class="type-h3 text-green">{name}</h3>
+              <p class="type-body-l">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <Questions ground="white" all />
+  </main>
+</Site>

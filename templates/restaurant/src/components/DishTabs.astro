@@ -19,7 +19,7 @@ const { label, groups } = Astro.props;
   {
     groups.map(({ dishes }, i) => (
       <div role="tabpanel" id={`dishes-${i}`} aria-labelledby={`tab-${i}`} hidden={i > 0} class="appear mt-7 lg:mt-10 min-[120rem]:mt-12">
-        <ul class="border-b border-line">{dishes.slice(0, 6).map(({ name, text, price, per }) => <DishRow name={name} text={text} price={[rupiah(price), per].filter(Boolean).join(' ')} />)}</ul>
+        <ul class="border-b border-line">{dishes.slice(0, 6).map(({ name, text, price, per }) => <DishRow name={name} text={text} price={rupiah(price)} per={per} />)}</ul>
       </div>
     ))
   }

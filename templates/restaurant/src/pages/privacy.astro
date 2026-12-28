@@ -1,0 +1,39 @@
+---
+// FigCraft page "06 Spark designs": "Restaurant Privacy · Mobile", "· Desktop" and "· Large desktop". The text: src/privacy.ts
+// "Change my cookie choice" is only there on a site with Google Analytics.
+import Button from '../components/Button.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import { parts, short, updated } from '../privacy';
+import { read } from '../site';
+import { words } from '../words';
+
+const [{ seo }, { business, email, whatsapp }, place] = await Promise.all([read('privacy'), read('contact'), read('place')]);
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated));
+---
+
+<Site title={seo.title} description={seo.description} name={words.privacy} share={{ page: 'privacy', alt: seo.title }}>
+  <Top>
+    <div class="flex flex-col gap-3 px-(--edge) pt-12 pb-10 lg:flex-row lg:items-end lg:justify-between lg:py-18 min-[120rem]:pt-22">
+      <h1 class="type-display">{words.privacy}</h1>
+      <p class="type-body-l text-pale-green">{words.updated.replace('{date}', date)}</p>
+    </div>
+  </Top>
+  <main class="flex flex-col gap-12 px-(--edge) pt-10 pb-20 lg:flex-row lg:items-start lg:justify-between lg:pt-24 lg:pb-32 min-[120rem]:pt-30 min-[120rem]:pb-40">
+    <section class="flex flex-col gap-3 bg-stone p-6 lg:w-[33.1%] lg:shrink-0 lg:gap-4 lg:p-8 min-[120rem]:w-[560px] min-[120rem]:p-10">
+      <h2 class="type-h3 text-green">{words.inShort}</h2>
+      <ul class="type-body-l flex flex-col gap-3 lg:gap-4">{short.map((line) => <li>{line}</li>)}</ul>
+    </section>
+    <div class="flex flex-col gap-9 lg:w-[57.2%] lg:gap-12 min-[120rem]:w-[960px] min-[120rem]:gap-14">
+      {
+        parts({ business, address: `${place.street}, ${place.area} ${place.postcode}`, email, whatsapp }).map(({ title, text }) => (
+          <section class="flex flex-col gap-2.5 lg:gap-3 min-[120rem]:gap-3.5">
+            <h2 class="type-h3 text-green">{title}</h2>
+            {text.map((paragraph, i) => <p class:list={['type-body-l wrap-anywhere', i && 'mt-4 lg:mt-[17px] min-[120rem]:mt-5']}>{paragraph}</p>)}
+          </section>
+        ))
+      }
+      {import.meta.env.ANALYTICS && <Button type="button" look="outline-green" class="self-start" data-cookie-choice>{words.cookies.change}</Button>}
+    </div>
+  </main>
+</Site>

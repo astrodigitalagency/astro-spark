@@ -1,0 +1,35 @@
+---
+// FigCraft "From the grill" and the other groups on Menu, "On the table" on Private dinners: dishes with a photo beside them, or without one the title beside them.
+import { fill } from '../photos';
+import DishRow from './DishRow.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  title: string;
+  note?: string;
+  dishes: { name: string; text?: string; price: string; per?: string }[];
+  photo?: { file: string; alt: string };
+  /** From 1024 px the photo stands on the left. */
+  photoFirst?: boolean;
+  id?: string;
+  class?: string;
+}
+const { title, note, dishes, photo, photoFirst = false, id, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['section flex flex-col gap-9 lg:justify-between', photo && photoFirst ? 'lg:flex-row-reverse' : 'lg:flex-row', className]}>
+  <div class:list={[photo ? 'flex flex-col gap-7 lg:w-[46.7%] lg:gap-10 min-[120rem]:w-[800px] min-[120rem]:gap-12' : 'contents']}>
+    <div class:list={['flex flex-col gap-3 lg:gap-4', !photo && '-mb-2 lg:mb-0 lg:w-[46.7%] min-[120rem]:w-[800px]']}>
+      <h2 class="type-h2 text-green">{title}</h2>
+      {note && <p class:list={['type-body-l', !photo && 'lg:max-w-[440px] min-[120rem]:max-w-none']}>{note}</p>}
+    </div>
+    <ul class:list={['border-b border-line', !photo && 'lg:w-[46.7%] min-[120rem]:w-[800px]']}>{dishes.map((dish) => <DishRow {...dish} />)}</ul>
+  </div>
+  {
+    photo && (
+      <div class="relative h-[400px] lg:h-auto lg:max-h-[900px] lg:min-h-[420px] lg:w-[47.3%]">
+        <Photo photo={photo} sizes={fill(photo.file, { width: '45vw', tall: 1.2 }, { width: '100vw', height: 400 })} widths={[600, 900, 1300, 1920]} class="absolute inset-0" />
+      </div>
+    )
+  }
+</section>

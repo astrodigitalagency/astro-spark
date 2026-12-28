@@ -1,0 +1,11 @@
+---
+// FigCraft "Facts" on Private dinners and Find us: a white strip, two facts in a row on a phone.
+import Fact from './Fact.astro';
+
+interface Props {
+  list: { title: string; text: string }[];
+}
+const { list } = Astro.props;
+---
+
+<dl class="grid grid-cols-2 gap-x-4 gap-y-6 px-(--edge) py-8 lg:flex lg:flex-wrap lg:justify-between lg:gap-x-8 lg:py-9">{list.map((fact) => <Fact {...fact} />)}</dl>

@@ -2,7 +2,7 @@
 // FigCraft "Hero" on every page: header and headline on a photo that is dark at the top and bottom. The text beside the headline goes in the slot.
 import { getImage } from 'astro:assets';
 import { photo as find } from '../photos';
-import { links, read } from '../site';
+import { header } from '../site';
 import Header from './Header.astro';
 
 interface Props {
@@ -10,13 +10,16 @@ interface Props {
   photo: { file: string; alt: string };
   /** The label of the page we are on. */
   current?: string;
+  /** The lower one of the inner pages: its height on a phone. */
+  low?: 600 | 640;
+  /** Which part of the photo stays in view from 1024 and from 1920 px. */
+  view?: [string, string];
 }
-const { headline, photo, current } = Astro.props;
-const contact = await read('contact');
+const { headline, photo, current, low, view = ['50%', '40%'] } = Astro.props;
 const src = find(photo.file);
 const { width: w, height: h } = src;
-// The box is at least 900 high, so on a narrow screen the photo is wider than the screen.
-const sizes = `max(100vw, ${Math.round((900 * w) / h)}px)`;
+// The box is at least 900 or 640 high, so on a narrow screen the photo is wider than the screen.
+const sizes = `max(100vw, ${Math.round(((low ? 720 : 900) * w) / h)}px)`;
 const widths = [1100, 1440, 1920, 2560].filter((width) => width <= w);
 const [avif, jpg, ...tall] = await Promise.all([
   getImage({ src, widths, sizes, format: 'avif' }),
@@ -27,15 +30,15 @@ const [avif, jpg, ...tall] = await Promise.all([
 const phone = tall.map(({ src, options }) => `${src} ${options.width}w`).join(', ');
 ---
 
-<section class="hero on-dark">
+<section class:list={['hero on-dark', { low }]} style={{ '--low': low && `${low}px`, '--view': view[0], '--view-large': view[1] }}>
   <picture class="photo opening">
     <source media="(max-width: 480px)" type="image/avif" srcset={phone} sizes="max(100vw, 390px)" />
     <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
-    <img src={jpg.src} srcset={jpg.srcSet.attribute} sizes={sizes} width={w} height={h} alt={photo.alt} class="h-full w-full object-cover min-[120rem]:object-[50%_40%]" fetchpriority="high" />
+    <img src={jpg.src} srcset={jpg.srcSet.attribute} sizes={sizes} width={w} height={h} alt={photo.alt} class="h-full w-full object-cover lg:object-[50%_var(--view)] min-[120rem]:object-[50%_var(--view-large)]" fetchpriority="high" />
   </picture>
-  <Header name={contact.name} logo={contact.logo} links={[links.menu, links.setMenus, links.privateDinners, links.findUs]} current={current} button={links.book} />
+  <Header {...await header(current)} />
   <div class="mt-auto flex flex-col gap-[22px] px-(--edge) pt-10 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-16 min-[120rem]:pb-18">
-    <h1 class="type-display whitespace-pre-line">{headline}</h1>
+    <h1 class:list={['type-display', low ? 'text-balance lg:whitespace-pre-line' : 'whitespace-pre-line']}>{headline}</h1>
     <div class="flex flex-col gap-[22px] lg:w-[33%] lg:shrink-0 lg:gap-7 min-[120rem]:w-[540px] min-[120rem]:gap-8"><slot /></div>
   </div>
 </section>
@@ -83,6 +86,21 @@ const phone = tall.map(({ src, options }) => `${src} ${options.width}w`).join(',
       @media (min-width: 120rem) {
         height: 600px;
       }
+    }
+  }
+  .low {
+    min-height: var(--low);
+    &::before {
+      height: 200px;
+    }
+    &::after {
+      height: 560px;
+    }
+    @media (min-width: 64rem) {
+      min-height: 640px;
+    }
+    @media (min-width: 120rem) {
+      min-height: 720px;
     }
   }
   .photo {

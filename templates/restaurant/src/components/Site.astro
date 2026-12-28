@@ -5,7 +5,7 @@ import sans from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.w
 import Base from 'spark-core/Base.astro';
 import '../styles/global.css';
 import { photo } from '../photos';
-import { lang, links, path, read, tel } from '../site';
+import { eat, lang, links, path, read, tel } from '../site';
 import { words } from '../words';
 import CookieNotice from './CookieNotice.astro';
 import Footer from './Footer.astro';
@@ -45,7 +45,7 @@ const {
     logo={contact.logo}
     address={[place.street, `${place.area} ${place.postcode}`]}
     groups={[
-      { title: words.eat, links: [links.menu, links.setMenus, links.privateDinners] },
+      { title: words.eat, links: await eat() },
       { title: words.visit, links: [links.findUs, links.questions, links.book] },
       {
         title: words.talk,

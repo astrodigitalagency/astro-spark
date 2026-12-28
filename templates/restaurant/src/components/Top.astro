@@ -1,0 +1,10 @@
+---
+// The top of a page without a photo: header and title on green.
+import { header } from '../site';
+import Header from './Header.astro';
+---
+
+<div class="on-dark bg-deep-green text-white">
+  <Header {...await header()} />
+  <slot />
+</div>

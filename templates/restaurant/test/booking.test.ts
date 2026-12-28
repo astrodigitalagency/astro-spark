@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bali, days, free, message, openDays, pick, times, whatsappLink } from '../src/booking.ts';
+import { askDays, bali, days, free, message, openDays, pick, times, whatsappLink } from '../src/booking.ts';
 
 const lunch = { name: 'Lunch', from: '12:00', until: '15:00', last: '14:00' };
 const dinner = { name: 'Dinner', from: '17:30', until: '22:30', last: '21:00' };
@@ -46,4 +46,9 @@ test('open days in words', () => {
   assert.equal(openDays([]), 'every day');
   assert.equal(openDays(['Thursday']), 'Monday to Wednesday, Friday to Sunday');
   assert.equal(openDays(['Tuesday', 'Wednesday', 'Thursday']), 'Monday, Friday to Sunday');
+});
+
+test('a private dinner is never today', () => {
+  const rules = { meals: [{ name: 'Dinner', from: '17:30', until: '22:30', last: '21:00' }], closed: ['Monday' as const], dates: ['2026-12-30'], ahead: 5 };
+  assert.deepEqual(askDays(rules, { date: '2026-12-27', clock: '09:00' }), ['2026-12-29', '2026-12-31']);
 });

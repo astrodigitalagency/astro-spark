@@ -1,0 +1,25 @@
+---
+// What visitors see while the site is switched off: spark-core/gate shows it in place of every page.
+// FigCraft page "06 Spark designs": "Restaurant Pause page · Mobile", "· Desktop" and "· Large desktop".
+import Base from 'spark-core/Base.astro';
+import '../styles/global.css';
+import Button from '../components/Button.astro';
+import { photo } from '../photos';
+import { lang, outside, read, tel } from '../site';
+import { words } from '../words';
+
+const { name, logo, icon, whatsapp } = await read('contact');
+const { title, text, button } = words.paused;
+---
+
+<Base title={name} description={text.replace('\n', ' ')} siteName={name} lang={lang} icon={photo(icon)} color="#1e2a24" noindex>
+  <main class="on-dark flex min-h-dvh flex-col items-center bg-deep-green px-(--edge) pt-6 pb-10 text-center text-white lg:pt-10 lg:pb-12 min-[120rem]:pt-12 min-[120rem]:pb-14">
+    <p class="type-h3">{logo ? <img src={photo(logo).src} alt={name} class="h-10 w-auto" /> : name}</p>
+    <div class="flex flex-1 flex-col items-center justify-center gap-6 self-stretch py-10 lg:gap-8 min-[120rem]:gap-9">
+      <h1 class="type-display lg:whitespace-pre-line">{title}</h1>
+      <p class="type-body-l text-pale-green lg:whitespace-pre-line">{text}</p>
+      <Button whatsapp href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} {...outside}>{button}</Button>
+    </div>
+    <a class="quiet type-body-l" href={tel(whatsapp)}>{whatsapp}</a>
+  </main>
+</Base>

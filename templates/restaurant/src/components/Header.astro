@@ -1,6 +1,6 @@
 ---
 // FigCraft "Restaurant/Header": see-through over the photo. The full bar starts at 1024 px, below that there is a menu button.
-// The open phone menu is not in FigCraft yet: made here after the Villa one.
+// The open menu on a phone: "Restaurant/Phone menu".
 import { path } from '../site';
 import { photo } from '../photos';
 import { words } from '../words';
@@ -15,8 +15,10 @@ interface Props {
   /** The label of the page we are on. */
   current?: string;
   button: { label: string; href: string };
+  /** Above the button in the phone menu. */
+  note?: string;
 }
-const { name, logo, links, current, button } = Astro.props;
+const { name, logo, links, current, button, note } = Astro.props;
 const { menu, open, close } = words.header;
 ---
 
@@ -36,10 +38,10 @@ const { menu, open, close } = words.header;
         <span class="type-h3">{logo ? <img src={photo(logo).src} alt={name} class="h-10 w-auto" /> : name}</span>
         <button type="button" class="icon -mr-2.5" data-menu-close aria-label={close}><Icon name="close" size={28} /></button>
       </div>
-      <ul class="flex flex-col px-6 pt-8">
+      <ul class="flex flex-col px-6 pt-6">
         {links.map(({ label, href }) => <li><a class="quiet type-h2 inline-block py-2" href={href} aria-current={label === current ? 'page' : undefined}>{label}</a></li>)}
       </ul>
-      <div class="mt-auto px-6 pt-10 pb-8"><Button href={button.href}>{button.label}</Button></div>
+      <div class="mt-auto flex flex-col gap-6 px-6 pt-10 pb-8">{note && <p class="type-body-l text-pale-green">{note}</p>}<Button href={button.href}>{button.label}</Button></div>
     </div>
   </dialog>
 </header>

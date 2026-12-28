@@ -1,0 +1,24 @@
+---
+// FigCraft "Set menus" on Home and Menu.
+import { rupiah } from '../rupiah';
+import { read } from '../site';
+import { words } from '../words';
+import SetMenuCard from './SetMenuCard.astro';
+import Slider from './Slider.astro';
+
+interface Props {
+  ground: 'white' | 'stone';
+}
+const { ground } = Astro.props;
+const { title, text, list } = await read('setMenus');
+---
+
+<section id="set-menus" class:list={['section', ground === 'stone' && 'bg-stone']}>
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10" data-reveal>
+    <h2 class="type-h2 text-green">{title}</h2>
+    <p class="type-body-l lg:max-w-[400px] min-[120rem]:max-w-none">{text}</p>
+  </div>
+  <Slider id="menus" label={words.setMenus} class="mt-9 lg:mt-16 min-[120rem]:mt-20">
+    {list.map(({ name, text, price, per, photo }) => <SetMenuCard name={name} text={text} price={rupiah(price)} unit={per} photo={photo} />)}
+  </Slider>
+</section>

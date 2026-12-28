@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import { showTime } from '../booking';
 import { business } from '../business';
 import { fill, photo } from '../photos';
-import { dots, rupiah } from '../rupiah';
+import { dots } from '../rupiah';
 import { links, outside, path, read, tel } from '../site';
 import { words } from '../words';
 import BookingPicker from '../components/BookingPicker.astro';
@@ -15,17 +15,16 @@ import Fact from '../components/Fact.astro';
 import Hero from '../components/Hero.astro';
 import Map from '../components/Map.astro';
 import MealPart from '../components/MealPart.astro';
+import Moments from '../components/Moments.astro';
 import Photo from '../components/Photo.astro';
-import QuestionRow from '../components/QuestionRow.astro';
+import Questions from '../components/Questions.astro';
 import ReviewRow from '../components/ReviewRow.astro';
-import SetMenuCard from '../components/SetMenuCard.astro';
+import SetMenus from '../components/SetMenus.astro';
 import Site from '../components/Site.astro';
-import Slider from '../components/Slider.astro';
 import Stars from '../components/Stars.astro';
-import TimeOfDay from '../components/TimeOfDay.astro';
 
-const [contact, hours, top, menu, fire, setMenus, booking, reviews, photos, questions, place] = await Promise.all([
-  read('contact'), read('hours'), read('top'), read('menu'), read('fire'), read('setMenus'), read('booking'), read('reviews'), read('photos'), read('questions'), read('place'),
+const [contact, hours, top, menu, fire, booking, reviews, photos, place] = await Promise.all([
+  read('contact'), read('hours'), read('top'), read('menu'), read('fire'), read('booking'), read('reviews'), read('photos'), read('place'),
 ]);
 const { meals, closed, dates } = hours;
 const rating = reviews.rating.toFixed(1);
@@ -80,24 +79,9 @@ const pictures = await Promise.all([top.photo, menu.home.photo, meals[0].wide].m
       </div>
     </section>
 
-    <section class="fire on-dark">
-      <Photo photo={fire.photo} sizes={fill(fire.photo.file, { width: '100vw', tall: 0.59 }, { width: '100vw', height: 441 })} widths={[700, 1100, 1440, 1920, 2560]} class="h-[441px] lg:absolute lg:inset-0 lg:h-full" />
-      <div class="shade"></div>
-      <div class="relative flex flex-col gap-7 px-(--edge) pb-18 lg:gap-12 min-[120rem]:gap-14 min-[120rem]:pb-24" data-reveal>
-        <h2 class="type-h2">{fire.title}</h2>
-        <ul class="grid gap-[26px] lg:grid-cols-3 lg:gap-14 min-[120rem]:gap-12">{fire.moments.map(({ time, text }) => <TimeOfDay time={showTime(time)} text={text} />)}</ul>
-      </div>
-    </section>
+    <Moments {...fire} />
 
-    <section id="set-menus" class="section bg-stone">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10" data-reveal>
-        <h2 class="type-h2 text-green">{setMenus.title}</h2>
-        <p class="type-body-l lg:max-w-[400px] min-[120rem]:max-w-none">{setMenus.text}</p>
-      </div>
-      <Slider id="menus" label={words.setMenus} class="mt-9 lg:mt-16 min-[120rem]:mt-20">
-        {setMenus.list.map(({ name, text, price, per, photo }) => <SetMenuCard name={name} text={text} price={rupiah(price)} unit={per} photo={photo} />)}
-      </Slider>
-    </section>
+    <SetMenus ground="stone" />
 
     <section id="book" class="section on-dark flex flex-col gap-9 bg-deep-green text-white lg:flex-row lg:items-center lg:justify-between">
       <div class="flex flex-col gap-4 lg:w-[39.2%] lg:gap-8 min-[120rem]:w-[700px] min-[120rem]:gap-10">
@@ -132,16 +116,7 @@ const pictures = await Promise.all([top.photo, menu.home.photo, meals[0].wide].m
       }
     </section>
 
-    <section id="questions" class="section bg-stone">
-      <h2 class="type-h2 text-green lg:text-center">{questions.title}</h2>
-      <div class="mt-7 grid items-start lg:mt-14 lg:grid-cols-2 lg:gap-x-12 min-[120rem]:gap-x-16">
-        {questions.list.map((row, i) => <QuestionRow {...row} open={i === 0} />)}
-      </div>
-      {/* From 1024 px both columns start with an open answer. Before the first paint, so nothing jumps. */}
-      <script is:inline>
-        if (matchMedia('(min-width: 64rem)').matches) document.querySelectorAll('#questions details')[1]?.setAttribute('open', '');
-      </script>
-    </section>
+    <Questions ground="stone" />
 
     <section class="section on-dark grid gap-7 bg-deep-green text-white lg:grid-cols-[37.65%_57.2%] lg:grid-rows-[1fr_auto_auto_auto_1fr] lg:justify-between lg:gap-y-0 min-[120rem]:grid-cols-[640px_980px]">
       <h2 class="type-h2 lg:row-start-2">{place.title}</h2>
@@ -160,37 +135,6 @@ const pictures = await Promise.all([top.photo, menu.home.photo, meals[0].wide].m
 </Site>
 
 <style>
-  .fire {
-    position: relative;
-    background: var(--color-deep-green);
-    color: var(--color-white);
-    @media (min-width: 64rem) {
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      min-height: 840px;
-      & > :last-child {
-        padding-top: 128px;
-      }
-    }
-    @media (min-width: 120rem) {
-      min-height: 1040px;
-    }
-  }
-  .shade {
-    position: absolute;
-    inset: 181px 0 auto;
-    height: 260px;
-    background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36));
-    @media (min-width: 64rem) {
-      inset: auto 0 0;
-      height: 620px;
-      background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.9));
-    }
-    @media (min-width: 120rem) {
-      height: 720px;
-    }
-  }
   .photos {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -28,4 +28,14 @@ export const links = {
   book: { label: words.bookTable, href: path('/#book') },
   privacy: { label: words.privacy, href: path('/privacy/') },
 };
+/** The pages in the header and footer. Private dinners is a choice of the owner. */
+export async function eat() {
+  const { show } = await read('privateDinners');
+  return [links.menu, links.setMenus, ...(show ? [links.privateDinners] : [])];
+}
+/** What the header needs. `current` = the label of the page we are on. */
+export async function header(current?: string) {
+  const [contact, booking, list] = await Promise.all([read('contact'), read('booking'), eat()]);
+  return { name: contact.name, logo: contact.logo, links: [...list, links.findUs], current, button: links.book, note: booking.quick };
+}
 export const tel = (number: string) => `tel:${number.replaceAll(' ', '')}`;

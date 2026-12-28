@@ -1,0 +1,98 @@
+---
+// FigCraft "One grill, no gas" on Home and "The evening" on Private dinners: moments of the day on a large photo.
+import { showTime } from '../booking';
+import { fill } from '../photos';
+import Photo from './Photo.astro';
+import TimeOfDay from './TimeOfDay.astro';
+
+interface Props {
+  title: string;
+  photo: { file: string; alt: string };
+  moments: { time: string; text: string }[];
+  /** On a phone the text stands on the photo too, not under it. */
+  over?: boolean;
+}
+const { title, photo, moments, over = false } = Astro.props;
+---
+
+<section class:list={['moments on-dark', { over }]}>
+  <Photo photo={photo} sizes={fill(photo.file, { width: '100vw', tall: 0.59 }, { width: '100vw', height: over ? 860 : 441 })} widths={[700, 1100, 1440, 1920, 2560]} class={over ? 'absolute inset-0 h-full' : 'h-[441px] lg:absolute lg:inset-0 lg:h-full'} />
+  <div class="shade"></div>
+  <div class="text relative flex flex-col gap-7 px-(--edge) lg:gap-12 lg:pb-18 min-[120rem]:gap-14" data-reveal>
+    <h2 class="type-h2">{title}</h2>
+    <ul class="grid gap-[26px] lg:auto-cols-fr lg:grid-flow-col lg:gap-14 min-[120rem]:gap-12">{moments.map(({ time, text }) => <TimeOfDay time={showTime(time)} text={text} />)}</ul>
+  </div>
+</section>
+
+<style>
+  .moments {
+    position: relative;
+    background: var(--color-deep-green);
+    color: var(--color-white);
+    @media (min-width: 64rem) {
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      min-height: 840px;
+    }
+    @media (min-width: 120rem) {
+      min-height: 1040px;
+    }
+  }
+  .text {
+    padding-bottom: 72px;
+    @media (min-width: 64rem) {
+      padding-top: 128px;
+    }
+    @media (min-width: 120rem) {
+      padding-bottom: 96px;
+    }
+  }
+  .shade {
+    position: absolute;
+    inset: 181px 0 auto;
+    height: 260px;
+    background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36));
+    @media (min-width: 64rem) {
+      inset: auto 0 0;
+      height: 620px;
+      background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.9));
+    }
+    @media (min-width: 120rem) {
+      height: 720px;
+    }
+  }
+  .over {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: 860px;
+    @media (min-width: 64rem) {
+      min-height: 840px;
+    }
+    @media (min-width: 120rem) {
+      min-height: 1040px;
+    }
+    & .text {
+      padding-block: 128px 40px;
+      @media (min-width: 64rem) {
+        padding-bottom: 72px;
+      }
+      @media (min-width: 120rem) {
+        padding-bottom: 88px;
+      }
+    }
+    & .shade {
+      inset: auto 0 0;
+      height: 760px;
+      background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.72) 45%, rgb(30 42 36 / 0.95));
+      @media (min-width: 64rem) {
+        height: 700px;
+        background: linear-gradient(rgb(30 42 36 / 0), rgb(30 42 36 / 0.9));
+      }
+      @media (min-width: 120rem) {
+        height: 840px;
+      }
+    }
+  }
+</style>

@@ -67,6 +67,9 @@ export function days({ meals, closed, dates, ahead }: Rules, now: { date: string
   );
 }
 
+/** The days for a private dinner: from tomorrow, because the kitchen needs a day. */
+export const askDays = (rules: Rules, now: { date: string; clock: string }) => days(rules, now).filter((day) => day > now.date);
+
 /** Keeps the choice of the guest where it is still free. Else the last meal of the day with times left, and its fourth time: 19.00 for dinner from 17.30. */
 export function pick({ meals }: Pick<Rules, 'meals'>, wish: { day: string; meal?: string; time?: string }, now: { date: string; clock: string }) {
   const open = meals.filter((meal) => free(meal, wish.day, now).length);
@@ -76,7 +79,7 @@ export function pick({ meals }: Pick<Rules, 'meals'>, wish: { day: string; meal?
 }
 
 /** Fills {guests}, {day} and {time} in the message text of the restaurant. */
-export const message = (text: string, table: { guests: string; day: string; time: string }) =>
-  text.replaceAll('{guests}', table.guests).replaceAll('{day}', showDay(table.day)).replaceAll('{time}', showTime(table.time));
+export const message = (text: string, table: { guests: string; day: string; time?: string }) =>
+  text.replaceAll('{guests}', table.guests).replaceAll('{day}', showDay(table.day)).replaceAll('{time}', showTime(table.time ?? ''));
 
 export const whatsappLink = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;

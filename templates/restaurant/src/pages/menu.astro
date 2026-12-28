@@ -1,0 +1,116 @@
+---
+// FigCraft page "06 Spark designs": "Restaurant Menu · Mobile", "· Desktop" and "· Large desktop".
+import { openDays, showTime } from '../booking';
+import { rupiah } from '../rupiah';
+import { links, read } from '../site';
+import { words } from '../words';
+import Button from '../components/Button.astro';
+import Dishes from '../components/Dishes.astro';
+import Hero from '../components/Hero.astro';
+import SetMenus from '../components/SetMenus.astro';
+import Site from '../components/Site.astro';
+
+const [menu, { meals, closed }, booking] = await Promise.all([read('menu'), read('hours'), read('booking')]);
+// White and stone take turns. The photos stand right, left, right, also when a group without one is between them.
+const ground = (i: number) => (i % 2 ? 'stone' : 'white');
+const photosBefore = (i: number) => menu.groups.slice(0, i).filter(({ photo }) => photo).length;
+---
+
+<Site title={menu.seo.title} description={menu.seo.description} name={words.menu} share={{ page: 'menu', alt: `${menu.title}. ${menu.photo.alt}` }}>
+  <Hero headline={menu.title} photo={menu.photo} current={words.menu} low={600} view={['63%', '86%']}>
+    <p class="type-body">{menu.text}</p>
+    <Button href={links.book.href} class="self-start">{links.book.label}</Button>
+  </Hero>
+
+  <main>
+    <section class="grid gap-12 bg-stone px-(--edge) py-20 lg:auto-cols-fr lg:grid-flow-col lg:gap-18 lg:py-24 min-[120rem]:gap-22 min-[120rem]:py-30">
+      {
+        meals.map(({ name, from, until, note }) => (
+          <div class="flex flex-col gap-3.5 lg:gap-5">
+            <h2 class="type-h2 text-green">{name}</h2>
+            <p class="type-label text-green">{words.hours.replace('{from}', showTime(from)).replace('{until}', showTime(until))}, {openDays(closed)}</p>
+            <p class="type-body-l lg:max-w-[480px] min-[120rem]:max-w-[560px]">{note}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <div class="flex flex-col gap-[18px] pt-8 lg:flex-row lg:justify-between lg:gap-10 lg:px-(--edge) lg:pt-10">
+      <nav aria-label={words.groupMenu}>
+        {/* On a phone the row slides. */}
+        <ul class="groups type-label">{menu.groups.map(({ name }, i) => <li><a class:list={['group-link', { first: !i }]} href={`#group-${i + 1}`}>{name}</a></li>)}</ul>
+      </nav>
+      <p class="type-body px-(--edge) text-mute lg:shrink-0 lg:px-0">{menu.note}</p>
+    </div>
+
+    {
+      menu.groups.map(({ name, note, photo, dishes }, i) => (
+        <Dishes
+          id={`group-${i + 1}`}
+          title={name}
+          note={note}
+          photo={photo}
+          photoFirst={photosBefore(i) % 2 === 1}
+          dishes={dishes.map((dish) => ({ ...dish, price: rupiah(dish.price) }))}
+          class={i ? (ground(i) === 'stone' ? 'bg-stone' : undefined) : 'pt-12! lg:pt-24! min-[120rem]:pt-30!'}
+        />
+      ))
+    }
+
+    <SetMenus ground={ground(menu.groups.length)} />
+
+    <section class="section on-dark flex flex-col gap-4 bg-deep-green text-white lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <h2 class="type-h2 lg:max-w-[520px] min-[120rem]:max-w-[640px]">{booking.title}</h2>
+      <div class="flex flex-col items-start gap-7 lg:w-[33%] lg:shrink-0 min-[120rem]:w-[540px]">
+        <p class="type-body-l text-pale-green">{booking.text}</p>
+        <Button href={links.book.href}>{links.book.label}</Button>
+      </div>
+    </section>
+  </main>
+</Site>
+
+<style>
+  .groups {
+    display: flex;
+    gap: 24px;
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Room for the focus ring, which the sliding row would cut off. */
+    margin-block: -6px;
+    padding-block: 6px;
+    @media (min-width: 64rem) {
+      flex-wrap: wrap;
+      gap: 16px 32px;
+      padding-inline: 0;
+      overflow: visible;
+    }
+  }
+  /* The look of "Restaurant/Menu tab". Links here, because every group is on the page. */
+  .group-link {
+    position: relative;
+    display: block;
+    padding-bottom: 10px;
+    color: var(--color-mute);
+    white-space: nowrap;
+    background: linear-gradient(var(--color-green), var(--color-green)) 0 100% / 0 2px no-repeat;
+    transition: color 200ms ease-out;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -12px -6px -4px;
+    }
+    &.first {
+      color: var(--color-green);
+      background-size: 100% 2px;
+    }
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-green);
+      }
+    }
+    &:active {
+      opacity: 0.7;
+    }
+  }
+</style>

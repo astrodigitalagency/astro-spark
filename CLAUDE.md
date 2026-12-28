@@ -11,7 +11,7 @@ Templates for the Spark client sites of Astro Digital, one per business type, pl
   - Fields: `src/fields.ts`. Content: `src/content/en/`, one file per section, and `villas/`: every file there is a page of its own. Fixed words: `src/words.ts`, the privacy text: `src/privacy.ts`.
   - What pages share (villa, contact, links): `src/site.ts`. Every page is `Site.astro` with `Menu.astro` in it.
 
-- `templates/restaurant` (work item ADV3-102, being built): same FigCraft file, components in `Spark Restaurant · Components`. Now: tokens, components, `/kit`, the booking logic (`src/booking.ts`) and the fields with sample content of every page (`src/fields.ts`, `/fields`), and Home. The other pages follow; until then their links end in a 404. The texts on `/kit` stand in the kit itself.
+- `templates/restaurant` (work item ADV3-102, being built): same FigCraft file, components in `Spark Restaurant · Components`. Now: tokens, components, `/kit`, the booking logic (`src/booking.ts`) and the fields with sample content of every page (`src/fields.ts`, `/fields`), and all pages, with the 404 and the pause page. `privateDinners.yaml`, `show: false` takes that page and its links away. Header, links and contact: `src/site.ts`. The texts on `/kit` stand in the kit itself.
 
 ## Rules
 - Run: `pnpm install`, `pnpm villa`, then http://localhost:4310/kit. Restaurant: `pnpm restaurant`, http://localhost:4330/kit. Check before every commit: `pnpm build` and `pnpm test`.

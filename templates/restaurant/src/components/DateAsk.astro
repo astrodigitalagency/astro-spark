@@ -1,0 +1,58 @@
+---
+// FigCraft "Request" on Private dinners: day and guests become a WhatsApp message. The little brother of BookingPicker.astro.
+import { askDays, bali, message, showDay, whatsappLink, type Rules } from '../booking';
+import { outside } from '../site';
+import { words } from '../words';
+import Button from './Button.astro';
+import ChoiceField from './ChoiceField.astro';
+import WhatsAppMessage from './WhatsAppMessage.astro';
+
+interface Props {
+  rules: Rules;
+  /** Text with {guests} and {day}. */
+  text: string;
+  whatsapp: string;
+  guests: number;
+  least: number;
+  most: number;
+}
+const { rules, text, whatsapp, guests, least, most } = Astro.props;
+// The days of the build. The script below brings them up to date for each visitor.
+const list = askDays(rules, bali());
+const said = message(text, { day: list[0], guests: String(guests) });
+---
+
+<form class="flex flex-col gap-6 lg:gap-8" data-ask={JSON.stringify({ rules, text, whatsapp })} autocomplete="off">
+  <div class="grid gap-[22px] min-[90rem]:grid-cols-[3fr_2fr] min-[90rem]:gap-4">
+    <ChoiceField label={words.booking.day} name="day">{list.map((day) => <option value={day}>{showDay(day)}</option>)}</ChoiceField>
+    <ChoiceField label={words.booking.guests} name="guests">
+      {Array.from({ length: most - least + 1 }, (_, i) => least + i).map((n) => <option value={n} selected={n === guests}>{words.booking.more.replace('{n}', String(n))}</option>)}
+    </ChoiceField>
+  </div>
+  <WhatsAppMessage message={said} note={words.ready} />
+  <Button whatsapp href={whatsappLink(whatsapp, said)} class="self-start" {...outside} data-booking-link>{words.send}</Button>
+</form>
+
+<script>
+  import { askDays, bali, message, showDay, whatsappLink, type Rules } from '../booking';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-ask]')) {
+    const { rules, text, whatsapp } = JSON.parse(form.dataset.ask!) as { rules: Rules; text: string; whatsapp: string };
+    const day = form.elements.namedItem('day') as HTMLSelectElement;
+    const guests = form.elements.namedItem('guests') as HTMLSelectElement;
+    const show = () => {
+      const list = askDays(rules, bali());
+      if (list.join() !== [...day.options].map(({ value }) => value).join()) {
+        const chosen = day.value;
+        day.replaceChildren(...list.map((date) => new Option(showDay(date), date)));
+        if (list.includes(chosen)) day.value = chosen;
+      }
+      const said = message(text, { day: day.value, guests: guests.value });
+      form.querySelector('[data-booking-message]')!.textContent = said;
+      form.querySelector<HTMLAnchorElement>('[data-booking-link]')!.href = whatsappLink(whatsapp, said);
+    };
+    form.addEventListener('change', show);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    show();
+  }
+</script>

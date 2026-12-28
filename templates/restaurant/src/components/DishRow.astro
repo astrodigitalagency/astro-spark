@@ -4,8 +4,10 @@ interface Props {
   name: string;
   text?: string;
   price: string;
+  /** What the price is for, on its own line: "per 100 g". */
+  per?: string;
 }
-const { name, text, price } = Astro.props;
+const { name, text, price, per } = Astro.props;
 ---
 
 <li class="flex items-center justify-between gap-6 border-t border-line py-[18px] lg:py-[22px]">
@@ -13,5 +15,5 @@ const { name, text, price } = Astro.props;
     <h3 class="type-h3 text-green">{name}</h3>
     {text && <p class="type-body text-pretty text-mute">{text}</p>}
   </div>
-  <p class="type-label whitespace-nowrap">{price}</p>
+  <p class="type-label text-right whitespace-nowrap">{price}{per && <span class="type-body mt-1 block font-normal text-mute">{per}</span>}</p>
 </li>

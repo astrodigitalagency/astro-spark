@@ -1,0 +1,40 @@
+---
+// FigCraft "Questions" on Home and Find us. On a phone the first answer is open; from 1024 px the first of both columns, or all of them.
+import { read } from '../site';
+import QuestionRow from './QuestionRow.astro';
+
+interface Props {
+  ground: 'white' | 'stone';
+  /** All answers open from 1024 px. */
+  all?: boolean;
+}
+const { ground, all = false } = Astro.props;
+const { title, list } = await read('questions');
+---
+
+<section id="questions" class:list={['section', ground === 'stone' && 'bg-stone']}>
+  <h2 class="type-h2 text-green lg:text-center">{title}</h2>
+  <div class:list={['mt-7 grid items-start lg:mt-14 lg:grid-cols-2 lg:gap-x-12 min-[120rem]:gap-x-16', { all }]} data-open={all ? list.length : 2}>
+    {list.map((row, i) => <QuestionRow {...row} open={i === 0} />)}
+  </div>
+</section>
+
+<style>
+  .all > :global(:last-child) {
+    border-bottom: 1px solid var(--color-line);
+  }
+  @media (min-width: 64rem) {
+    .all > :global(:nth-last-child(2):nth-child(odd)) {
+      border-bottom: 1px solid var(--color-line);
+    }
+  }
+</style>
+
+<script>
+  // A file, not a script in the page: the security headers of the live site refuse those.
+  if (matchMedia('(min-width: 64rem)').matches) {
+    for (const part of document.querySelectorAll<HTMLElement>('[data-open]')) {
+      for (const row of [...part.querySelectorAll('details')].slice(0, Number(part.dataset.open))) row.open = true;
+    }
+  }
+</script>

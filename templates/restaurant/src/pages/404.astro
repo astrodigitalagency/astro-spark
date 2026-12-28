@@ -1,0 +1,23 @@
+---
+// FigCraft page "06 Spark designs": "Restaurant 404 · Mobile", "· Desktop" and "· Large desktop".
+import Button from '../components/Button.astro';
+import Site from '../components/Site.astro';
+import Top from '../components/Top.astro';
+import { links, path, read } from '../site';
+import { words } from '../words';
+
+const [{ title, text }, contact] = await Promise.all([read('missing'), read('contact')]);
+---
+
+<Site title={`${words.notFound}, ${contact.name}`} description={text} noindex>
+  <Top>
+    <main class="flex flex-col items-center gap-6 px-(--edge) pt-26 pb-30 text-center lg:gap-8 lg:pt-38 lg:pb-46 min-[120rem]:gap-9 min-[120rem]:pt-46 min-[120rem]:pb-56">
+      <h1 class="type-display">{title}</h1>
+      <p class="type-body-l text-pale-green">{text}</p>
+      <div class="flex flex-col gap-3 self-stretch lg:flex-row lg:justify-center">
+        <Button href={links.menu.href}>{words.seeMenu}</Button>
+        <Button look="outline-white" href={path('/')}>{words.backHome}</Button>
+      </div>
+    </main>
+  </Top>
+</Site>

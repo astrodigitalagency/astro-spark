@@ -1,0 +1,48 @@
+---
+// Private dinners. Only there when the owner shows it: privateDinners.yaml, show.
+// FigCraft page "06 Spark designs": "Restaurant Private dinners · Mobile", "· Desktop" and "· Large desktop".
+import { rupiah } from '../rupiah';
+import { links, read } from '../site';
+import { words } from '../words';
+import Button from '../components/Button.astro';
+import DateAsk from '../components/DateAsk.astro';
+import Dishes from '../components/Dishes.astro';
+import Facts from '../components/Facts.astro';
+import Hero from '../components/Hero.astro';
+import Moments from '../components/Moments.astro';
+import Site from '../components/Site.astro';
+
+export async function getStaticPaths() {
+  const { show } = await read('privateDinners');
+  return show ? [{ params: { privateDinners: 'private-dinners' } }] : [];
+}
+
+const [page, contact, { meals, closed, dates }, booking] = await Promise.all([read('privateDinners'), read('contact'), read('hours'), read('booking')]);
+const { seo, headline, text, photo, least, most, party, price, per, note, facts, evening, table, ask } = page;
+const rules = { meals: meals.map(({ name, from, until, last }) => ({ name, from, until, last })), closed, dates, ahead: booking.ahead };
+const people = least === most ? words.booking.more.replace('{n}', String(least)) : words.people.replace('{least}', String(least)).replace('{most}', String(most));
+---
+
+<Site title={seo.title} description={seo.description} name={words.privateDinners} share={{ page: 'private-dinners', alt: `${headline.replace('\n', ' ')}. ${photo.alt}` }}>
+  <Hero headline={headline} photo={photo} current={words.privateDinners} low={640} view={['54%', '52%']}>
+    <p class="type-body">{text}</p>
+    <div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap">
+      <Button href="#ask">{words.askDate}</Button>
+      <Button look="outline-white" href={links.menu.href}>{words.seeMenu}</Button>
+    </div>
+  </Hero>
+
+  <main>
+    <Facts list={[{ title: people, text: party }, { title: `${rupiah(price)} ${per}`, text: note }, ...facts.map(({ name, text }) => ({ title: name, text }))]} />
+    <Moments {...evening} over />
+    <Dishes title={table.title} note={table.note} photo={table.photo} dishes={table.dishes.map((dish) => ({ ...dish, price: words.included }))} class="bg-stone" />
+
+    <section id="ask" class="section on-dark flex flex-col gap-9 bg-deep-green text-white lg:flex-row lg:justify-between">
+      <div class="flex flex-col gap-4 lg:w-[39.2%] lg:gap-8 min-[120rem]:w-[640px]">
+        <h2 class="type-h2 lg:max-w-[420px] min-[120rem]:max-w-[540px]">{ask.title}</h2>
+        <p class="type-body-l text-pale-green">{booking.text}</p>
+      </div>
+      <div class="lg:w-[45.2%] min-[120rem]:w-[800px]"><DateAsk rules={rules} text={ask.message} whatsapp={contact.whatsapp} guests={ask.guests} least={least} most={most} /></div>
+    </section>
+  </main>
+</Site>

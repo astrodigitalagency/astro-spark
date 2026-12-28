@@ -104,6 +104,7 @@ export const sections = {
   booking: group('Book a table', {
     title: text('Title', 36),
     text: paragraph('Text', 110),
+    quick: text('Text in the phone menu', 60, { help: 'Above the button Book a table, such as how fast you answer.' }).optional(),
     photo: photo('Photo', 'any', 1300),
     most: count('Most guests', 2, 40, { help: 'Larger groups write to you themselves.' }),
     guests: count('Guests at the start', 1, 40),
