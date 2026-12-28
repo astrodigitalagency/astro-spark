@@ -1,0 +1,12 @@
+# NOTE: invented, check: title and description, and the texts of Getting here except the minutes.
+seo:
+  title: Find Bara Laut in Jimbaran, map and opening hours
+  description: Next to the fish market on Jl. Pantai Kedonganan in Jimbaran, 10 minutes from the airport. Opening hours, free parking, map and answers to questions.
+headline: "On the beach road,\nby the fish market"
+text: Look for the smoke.
+photo: { file: boats.jpg, alt: Fishing boats on the grass above the beach }
+parking: Free, behind the kitchen
+ways:
+  - { name: From the airport, text: 10 minutes by car or taxi. }
+  - { name: From Seminyak, text: '30 minutes by car. Leave a little earlier at sunset, the road is busy then.' }
+  - { name: By taxi or app, text: 'Show the driver “Bara Laut, Kedonganan”. The restaurant is next to the fish market.' }

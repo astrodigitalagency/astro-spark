@@ -1,0 +1,38 @@
+show: true
+# NOTE: invented, check: title and description.
+seo:
+  title: Private dinners by the sea in Jimbaran, Bara Laut
+  description: One long table under a tree by the sea in Jimbaran, for 10 to 24 people. Fish from the grill, drinks and candles included. Ask for your date on WhatsApp.
+headline: "Dinner under\nthe tree"
+text: One long table outside, with the sea behind it. The evening is yours, from sunset until the last candle.
+photo: { file: tree-tables.jpg, alt: Tables under a large tree by the sea at dusk }
+least: 10
+most: 24
+party: One table, one party
+price: 550000
+per: per person
+note: Tax and service included
+facts:
+  - { name: Drinks and candles, text: Included in the price }
+  - { name: Deposit, text: For groups of ten or more }
+# NOTE: invented, check: the evening and what is on the table.
+evening:
+  title: How the evening goes
+  photo: { file: evening-deck.jpg, alt: Wooden tables on the deck with the sea behind them }
+  moments:
+    - { time: '17:30', text: You come in through the garden. First drinks while the sun goes down. }
+    - { time: '19:00', text: The fish comes off the grill and goes in the middle of the table. }
+    - { time: '22:30', text: Last round. The candles burn until you leave. }
+table:
+  title: What is on the table
+  note: Tell us a day ahead what you do not eat.
+  photo: { file: platter.jpg, alt: A plate with langoustines and prawns }
+  dishes:
+    - { name: Whole fish from the grill, text: 'Jimbaran spice paste, or only salt and lime' }
+    - { name: Prawns and squid, text: 'Sambal matah, turmeric butter' }
+    - { name: Rice and greens, text: 'Coconut rice, long beans, water spinach' }
+    - { name: Drinks, text: 'Beer, soda, young coconut, coffee' }
+ask:
+  title: Ask if your evening is free
+  guests: 12
+  message: Hi Bara Laut, is the table under the tree free on {day}, for {guests} people?

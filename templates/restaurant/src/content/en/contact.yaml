@@ -1,8 +1,7 @@
 name: Bara Laut
 # NOTE: invented, check: the icon, a white B on the green of the site.
 icon: icon.png
-# NOTE: invented, check: the business has the name of the restaurant; the email.
+# NOTE: invented, check: the business has the name of the restaurant.
 business: Bara Laut
 whatsapp: +62 812 0000 0000
-email: halo@baralaut.example
 instagram: { link: https://www.instagram.com/, name: '@baralaut.example' }

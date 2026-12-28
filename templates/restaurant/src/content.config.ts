@@ -17,4 +17,8 @@ export const collections = {
   photos: defineCollection({ loader: file('photos'), schema: sections.photos }),
   questions: defineCollection({ loader: file('questions'), schema: sections.questions }),
   place: defineCollection({ loader: file('place'), schema: sections.place }),
+  privateDinners: defineCollection({ loader: file('privateDinners'), schema: sections.privateDinners }),
+  findUs: defineCollection({ loader: file('findUs'), schema: sections.findUs }),
+  privacy: defineCollection({ loader: file('privacy'), schema: sections.privacy }),
+  missing: defineCollection({ loader: file('missing'), schema: sections.missing }),
 };

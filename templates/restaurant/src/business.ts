@@ -16,7 +16,7 @@ export function business(contact: Data<'contact'>, hours: Data<'hours'>, place: 
     url: page.url,
     image: page.photos,
     telephone: contact.whatsapp,
-    email: contact.email,
+    ...(contact.email && { email: contact.email }),
     hasMenu: page.menu,
     acceptsReservations: true,
     currenciesAccepted: 'IDR',
