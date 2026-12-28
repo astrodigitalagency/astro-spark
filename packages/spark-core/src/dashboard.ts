@@ -18,6 +18,8 @@ export interface Part {
   fields: string[];
   /** Numbers that can't be higher than another field. */
   atMost?: Record<string, string>;
+  /** A list with `periods` in each thing: together they have to cover every day of the year once. */
+  wholeYear?: string;
 }
 export interface Design {
   /** Shown on the card of the site. */
@@ -33,8 +35,9 @@ export interface Design {
 /** Every file:field a part, a photo or a text points to. */
 const used = ({ photo, parts }: Design) => [
   photo,
-  ...Object.values(parts).flatMap(({ about, photo, fields, atMost = {} }) => [
+  ...Object.values(parts).flatMap(({ about, photo, fields, atMost = {}, wholeYear }) => [
     ...fields,
+    ...(wholeYear ? [wholeYear] : []),
     ...(photo ? [photo] : []),
     ...[...about.matchAll(/\{([^|}]+)/g)].map(([, field]) => field),
     ...Object.entries(atMost).flat(),

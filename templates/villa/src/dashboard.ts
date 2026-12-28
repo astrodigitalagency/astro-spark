@@ -18,7 +18,7 @@ const design: Design = {
   parts: {
     prices: {
       name: 'Prices', about: '{villa:rates.seasons|season|seasons}', where: 'On Home, below the photos.', icon: 'tag', page: 'home',
-      fields: ['villa:rates.title', 'villa:rates.included', 'villa:rates.seasons'],
+      fields: ['villa:rates.seasons', 'villa:rates.title', 'villa:rates.included'], wholeYear: 'villa:rates.seasons',
     },
     photos: {
       name: 'Photos', about: '{gallery:groups.photos|photo|photos}', where: 'On Home and on the page Photos.', icon: 'photo', page: 'gallery',
@@ -46,7 +46,7 @@ const design: Design = {
     },
     location: {
       name: 'Location', about: 'Address and distances', where: 'On the page Location, and in short on Home.', icon: 'pin', page: 'location',
-      fields: ['location:headline', 'location:ways', 'location:talk', 'location:photo', 'villa:location.title', 'villa:location.text', 'villa:location.street', 'villa:location.area', 'villa:location.postcode', 'villa:location.distances'],
+      fields: ['location:headline', 'location:talk', 'villa:location.title', 'villa:location.text', 'villa:location.street', 'villa:location.area', 'villa:location.postcode', 'location:ways', 'villa:location.distances', 'location:photo'],
     },
     questions: { name: 'Questions', about: '{questions:list|question|questions}', where: 'On Home, near the end.', icon: 'question', page: 'home', fields: ['questions:title', 'questions:list'] },
   },
