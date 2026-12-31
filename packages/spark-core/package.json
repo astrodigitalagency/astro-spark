@@ -1,6 +1,6 @@
 {
   "name": "spark-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js"
@@ -21,6 +21,7 @@
     "astro": "^7.5.3"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8"
+    "@astrojs/sitemap": "^3.7.8",
+    "yaml": "^2.9.1"
   }
 }

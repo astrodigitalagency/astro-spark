@@ -16,6 +16,9 @@ importers:
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   templates/restaurant:
     dependencies:

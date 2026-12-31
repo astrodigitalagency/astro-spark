@@ -1,6 +1,8 @@
 // What every client site gets when it is built: sitemap, robots.txt and the headers of Cloudflare Pages.
 import { mkdir, readdir, rename, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
+import { fetchPhotos } from './fetch-photos.js';
 
 /** Only what the site uses: its own files, and Google's map after a tap. Styles in the page itself are allowed, scripts are not. */
 /** @param {boolean} analytics Google Analytics, from https://developers.google.com/tag-platform/security/guides/csp */
@@ -50,10 +52,11 @@ ${folder}/_astro/*
  * @param {string} options.address Where the site is live: a domain, or a folder of a domain. In dev it is always at the root.
  * @param {{ name: string; title: string; description: string; headline: string }} [options.demo] For our own demo only: a shared link shows these texts instead of those of the sample, and the whole site stays out of search engines. A client site has none.
  * @param {string} [options.analytics] The number of Google Analytics, G-... Without it there is no cookie notice.
+ * @param {string} [options.photos] Where the photos of this client are in our store: https://assets.astrodigital.agency/clients/<name of the site in the dashboard>. A photo that is not in src/assets/photos comes from there. Our own demos have none.
  * @param {Record<string, string>} [options.review] Pages for building and review only, address: file. Never in a finished build.
  * @returns {import('astro').AstroIntegration[]}
  */
-export default function spark({ address, demo, analytics, review = {} }) {
+export default function spark({ address, demo, analytics, photos, review = {} }) {
   const { origin, pathname } = new URL(address);
   const folder = pathname.replace(/\/$/, '');
   return [
@@ -61,7 +64,13 @@ export default function spark({ address, demo, analytics, review = {} }) {
     {
       name: 'spark-core',
       hooks: {
-        'astro:config:setup': ({ command, injectRoute, updateConfig }) => {
+        'astro:config:setup': async ({ command, config, injectRoute, updateConfig, logger }) => {
+          // Before anything looks in the folder. A preview shows what is built already.
+          if (photos && command !== 'preview') {
+            const [content, folder] = ['content/', 'assets/photos/'].map((path) => fileURLToPath(new URL(path, config.srcDir)));
+            const found = await fetchPhotos(photos, content, folder);
+            if (found.length) logger.info(`From the photo store: ${found.join(', ')}`);
+          }
           // Small scripts as files, never inside the page: the policy above refuses those.
           updateConfig({
             site: origin,
