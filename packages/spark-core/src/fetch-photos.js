@@ -43,7 +43,8 @@ export async function fetchPhotos(store, content, folder) {
   for (let i = 0; i < missing.length; i += 10) {
     await Promise.all(
       missing.slice(i, i + 10).map(async (file) => {
-        const photo = await get(`${store}/${file}`);
+        // Cloudflare keeps "not there" for some minutes. A new address each time asks the store itself.
+        const photo = await get(`${store}/${file}?${Date.now()}`);
         if (typeof photo === 'string') return wrong.push(`${file} (${photo})`);
         await mkdir(dirname(join(folder, file)), { recursive: true });
         await writeFile(join(folder, file), photo);

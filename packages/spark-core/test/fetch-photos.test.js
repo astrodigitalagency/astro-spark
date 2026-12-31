@@ -9,8 +9,9 @@ import { fetchPhotos, photosIn } from '../src/fetch-photos.js';
 let store, server, asked;
 before(async () => {
   let busy = true;
-  server = createServer(({ url }, response) => {
-    asked.push(url);
+  server = createServer((request, response) => {
+    asked.push(request.url);
+    const [url] = request.url.split('?');
     if (url === '/clients/villa/slow.jpg' && busy) return (busy = false), response.writeHead(503).end();
     if (url === '/clients/villa/page.jpg') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<p>');
     if (/new|slow/.test(url)) return response.writeHead(200, { 'Content-Type': 'image/jpeg' }).end(`photo ${url}`);
@@ -42,6 +43,14 @@ test('gets only what the repo does not have, once, and tries again when the stor
   assert.equal(await readFile(join(at[2], 'new-1.jpg'), 'utf8'), 'photo /clients/villa/new-1.jpg');
   assert.equal(asked.length, 3);
   assert.deepEqual(await fetchPhotos(...at), []);
+});
+
+test('asks the store itself, never an old answer that was kept on the way', async () => {
+  const at = await site('- file: gone.jpg\n');
+  await assert.rejects(fetchPhotos(...at));
+  await new Promise((later) => setTimeout(later, 5));
+  await assert.rejects(fetchPhotos(...at));
+  assert.equal(new Set(asked).size, 2);
 });
 
 test('stops with every name that is not a photo in the store', async () => {
